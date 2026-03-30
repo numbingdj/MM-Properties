@@ -1,0 +1,102 @@
+.cta {
+    padding: 40px 0;
+    background: linear-gradient(135deg, #fff5f0 0%, #fff8f5 100%);
+    border-top: 1px solid rgba(255, 107, 53, 0.1);
+    border-bottom: 1px solid rgba(255, 107, 53, 0.1);
+}
+
+.dark {
+    background: linear-gradient(135deg, #0a1628 0%, #1a2d4a 100%);
+}
+
+.dark .headline {
+    color: #fff;
+}
+
+.inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.headline {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.primaryBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: var(--gradient-orange);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    transition: var(--transition);
+    box-shadow: var(--shadow-orange);
+    white-space: nowrap;
+}
+
+.primaryBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 35px rgba(255, 107, 53, 0.4);
+}
+
+.whatsappBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: transparent;
+    border: 2px solid #25d366;
+    color: #25d366;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.dark .whatsappBtn {
+    color: #25d366;
+    border-color: #25d366;
+}
+
+.whatsappBtn:hover {
+    background: #25d366;
+    color: #fff;
+}
+
+@media (max-width: 768px) {
+    .inner {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .headline {
+        font-size: 18px;
+    }
+
+    .actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .primaryBtn,
+    .whatsappBtn {
+        justify-content: center;
+        width: 100%;
+    }
+}

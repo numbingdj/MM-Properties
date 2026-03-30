@@ -1,0 +1,187 @@
+.footer {
+    background: var(--primary);
+    color: #fff;
+    padding: 80px 0 0;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+}
+
+.top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.logoIcon {
+    font-size: 28px;
+    color: var(--secondary);
+}
+
+.logoText {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.5px;
+}
+
+.logoAccent {
+    color: var(--secondary);
+}
+
+.brandDesc {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+    max-width: 400px;
+}
+
+.contactInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.contactItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+}
+
+.contactItem svg {
+    color: var(--secondary);
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.contactItem a:hover {
+    color: var(--secondary);
+}
+
+.linksTitle {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: #fff;
+}
+
+.linksList {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.linksList a {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 15px;
+    transition: var(--transition);
+}
+
+.linksList a:hover {
+    color: var(--secondary);
+    padding-left: 4px;
+}
+
+.ctaDesc {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.whatsappBtnFull {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px;
+    background: transparent;
+    border: 2px solid #25d366;
+    color: #25d366;
+    font-weight: 600;
+    font-size: 15px;
+    border-radius: var(--radius-full);
+    transition: var(--transition);
+}
+
+.whatsappBtnFull:hover {
+    background: #25d366;
+    color: #fff;
+}
+
+.bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px 0;
+}
+
+.copyright {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 14px;
+}
+
+.rera {
+    margin-top: 4px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.socialAuth {
+    display: flex;
+    gap: 16px;
+}
+
+.socialAuth a {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 18px;
+    transition: var(--transition);
+}
+
+.socialAuth a:hover {
+    background: var(--secondary);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 1024px) {
+    .top {
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+    }
+}
+
+@media (max-width: 600px) {
+    .top {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .bottom {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+}
