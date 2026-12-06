@@ -49,7 +49,7 @@ export default function HowItWorks() {
             <div className="container">
                 <div className="section-header">
                     <span className="section-badge">Your Journey</span>
-                    <h2 className="section-title">How PropSmart Works</h2>
+                    <h2 className="section-title">How MM Properties Works</h2>
                     <p className="section-subtitle">
                         6 simple steps from your first call to housewarming. We handle the complexity so you don&apos;t have to.
                     </p>

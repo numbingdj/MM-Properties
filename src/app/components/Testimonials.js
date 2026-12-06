@@ -11,7 +11,7 @@ const testimonials = [
         name: "Rahul Desai",
         role: "IT Professional",
         location: "Bought 2 BHK in Borivali West",
-        quote: "I was bombarded with calls after registering on a portal. PropSmart was a breath of fresh air. They showed me 4 pre-vetted projects in Borivali, provided a legal report, and saved me ₹4.5 Lakhs in negotiation.",
+        quote: "I was bombarded with calls after registering on a portal. MM Properties was a breath of fresh air. They showed me 4 pre-vetted projects in Borivali, provided a legal report, and saved me ₹4.5 Lakhs in negotiation.",
         rating: 5
     },
     {
@@ -19,7 +19,7 @@ const testimonials = [
         name: "Priyanka Sharma",
         role: "Banker",
         location: "Bought 3 BHK in Malad West",
-        quote: "Being a first-time homebuyer, the process was intimidating. The PropSmart team basically held our hands through the entire journey. Their floor plan analysis helped us avoid a Vastu-defective layout.",
+        quote: "Being a first-time homebuyer, the process was intimidating. The MM Properties team basically held our hands through the entire journey. Their floor plan analysis helped us avoid a Vastu-defective layout.",
         rating: 5
     },
     {
@@ -55,9 +55,9 @@ export default function Testimonials() {
             <div className="container">
                 <div className="section-header">
                     <span className="section-badge">Client Stories</span>
-                    <h2 className="section-title">Don't Just Take Our Word For It</h2>
+                    <h2 className="section-title">Don&apos;t Just Take Our Word For It</h2>
                     <p className="section-subtitle">
-                        Hear from families we've helped navigate the complex Mumbai real estate market.
+                        Hear from families we&apos;ve helped navigate the complex Mumbai real estate market.
                     </p>
                 </div>
 
@@ -81,7 +81,7 @@ export default function Testimonials() {
                                         <FiStar key={i} className={styles.starIcon} />
                                     ))}
                                 </div>
-                                <p className={styles.quote}>"{testimonials[currentIndex].quote}"</p>
+                                <p className={styles.quote}>&ldquo;{testimonials[currentIndex].quote}&rdquo;</p>
                                 <div className={styles.authorInfo}>
                                     <div className={styles.authorAvatar}>
                                         {testimonials[currentIndex].name.charAt(0)}

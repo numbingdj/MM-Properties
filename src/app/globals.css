@@ -1,49 +1,49 @@
 /* ========================================
-   PROPSMART MUMBAI — PREMIUM DESIGN SYSTEM
+   MM PROPERTIES — PREMIUM DESIGN SYSTEM
    ======================================== */
 
 /* Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap');
 
 :root {
   /* Premium Color Palette */
-  --primary: #0c1829;
-  --primary-light: #162d50;
-  --secondary: #e8642d;
-  --secondary-hover: #d45623;
-  --gold: #d4a847;
-  --gold-light: #fdf6e8;
-  --text: #1c2340;
-  --text-light: #64748b;
-  --text-lighter: #94a3b8;
-  --bg: #fafbfd;
-  --bg-off: #f4f6fa;
-  --bg-dark: #0c1829;
-  --bg-card: #ffffff;
-  --border: #e2e8f0;
-  --border-light: #f1f5f9;
-  --success: #0d9668;
-  --success-light: rgba(13, 150, 104, 0.06);
+  --primary: #18312d;
+  --primary-light: #294941;
+  --secondary: #c86440;
+  --secondary-hover: #aa5032;
+  --gold: #caa66a;
+  --gold-light: #f4ede1;
+  --text: #1f2927;
+  --text-light: #66716e;
+  --text-lighter: #87918e;
+  --bg: #faf9f6;
+  --bg-off: #f2f0ea;
+  --bg-dark: #18312d;
+  --bg-card: #fff;
+  --border: #dedfd8;
+  --border-light: #ebece6;
+  --success: #39725b;
+  --success-light: rgba(57, 114, 91, 0.08);
 
   /* Premium Gradients */
-  --gradient-hero: linear-gradient(160deg, #0c1829 0%, #1a3355 40%, #0f2340 100%);
-  --gradient-orange: linear-gradient(135deg, #e8642d 0%, #d45623 100%);
-  --gradient-gold: linear-gradient(135deg, #d4a847 0%, #c49930 100%);
-  --gradient-card: linear-gradient(180deg, #ffffff 0%, #f8f9fc 100%);
-  --gradient-divider: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.06), transparent);
+  --gradient-hero: linear-gradient(135deg, #18312d 0%, #24483f 100%);
+  --gradient-orange: linear-gradient(135deg, #c86440 0%, #b95636 100%);
+  --gradient-gold: linear-gradient(135deg, #caa66a 0%, #b78f50 100%);
+  --gradient-card: linear-gradient(180deg, #fff 0%, #fcfbf8 100%);
+  --gradient-divider: linear-gradient(90deg, transparent, rgba(24, 49, 45, 0.12), transparent);
 
   /* Layered Shadow System */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 1px 3px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.04), 0 16px 48px rgba(0, 0, 0, 0.08);
-  --shadow-xl: 0 4px 6px rgba(0, 0, 0, 0.04), 0 24px 64px rgba(0, 0, 0, 0.12);
-  --shadow-orange: 0 4px 12px rgba(232, 100, 45, 0.25);
-  --shadow-orange-hover: 0 8px 24px rgba(232, 100, 45, 0.35);
+  --shadow-sm: 0 1px 2px rgba(24, 49, 45, 0.04), 0 8px 24px rgba(24, 49, 45, 0.03);
+  --shadow-md: 0 12px 32px rgba(24, 49, 45, 0.08);
+  --shadow-lg: 0 20px 56px rgba(24, 49, 45, 0.12);
+  --shadow-xl: 0 28px 72px rgba(24, 49, 45, 0.16);
+  --shadow-orange: 0 10px 24px rgba(200, 100, 64, 0.18);
+  --shadow-orange-hover: 0 14px 32px rgba(200, 100, 64, 0.24);
 
   /* Radius System */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
   --radius-xl: 20px;
   --radius-2xl: 24px;
   --radius-full: 9999px;
@@ -53,11 +53,11 @@
   --transition-fast: all 0.15s ease;
 
   /* Typography */
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'DM Serif Display', Georgia, serif;
 
   /* Layout */
-  --max-width: 1200px;
+  --max-width: 1180px;
 }
 
 /* Reset */
@@ -135,7 +135,7 @@ ol {
 }
 
 .section {
-  padding: 88px 0;
+  padding: 112px 0;
 }
 
 .section-dark {
@@ -148,8 +148,9 @@ ol {
 }
 
 .section-header {
-  text-align: center;
-  margin-bottom: 56px;
+  max-width: 720px;
+  margin: 0 0 48px;
+  text-align: left;
 }
 
 .section-badge {
@@ -157,18 +158,22 @@ ol {
   align-items: center;
   gap: 6px;
   padding: 6px 16px;
-  background: var(--gold-light);
+  background: transparent;
   color: var(--secondary);
   border-radius: var(--radius-full);
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: 16px;
+  letter-spacing: 0.14em;
+  margin-bottom: 14px;
 }
 
 .section-title {
-  font-size: clamp(28px, 3.5vw, 44px);
+  max-width: 660px;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 0.98;
+  font-weight: 400;
+  letter-spacing: -0.035em;
   color: var(--primary);
   margin-bottom: 16px;
 }
@@ -178,10 +183,10 @@ ol {
 }
 
 .section-subtitle {
-  font-size: 16px;
+  max-width: 580px;
+  margin: 18px 0 0;
+  font-size: 17px;
   color: var(--text-light);
-  max-width: 600px;
-  margin: 0 auto;
   line-height: 1.7;
 }
 
@@ -197,8 +202,8 @@ ol {
   background: var(--gradient-orange);
   color: #fff;
   font-size: 15px;
-  font-weight: 600;
-  border-radius: var(--radius-md);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
   transition: var(--transition);
   box-shadow: var(--shadow-orange);
   white-space: nowrap;
@@ -218,8 +223,8 @@ ol {
   background: transparent;
   color: #fff;
   font-size: 15px;
-  font-weight: 600;
-  border-radius: var(--radius-md);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
   border: 1.5px solid rgba(255, 255, 255, 0.25);
   transition: var(--transition);
   white-space: nowrap;
@@ -239,8 +244,8 @@ ol {
   background: transparent;
   color: var(--secondary);
   font-size: 15px;
-  font-weight: 600;
-  border-radius: var(--radius-md);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
   border: 1.5px solid rgba(232, 100, 45, 0.3);
   transition: var(--transition);
 }
@@ -264,8 +269,8 @@ ol {
    ======================================== */
 .whatsapp-float {
   position: fixed;
-  bottom: 24px;
-  right: 24px;
+  bottom: 26px;
+  right: 26px;
   width: 56px;
   height: 56px;
   background: #25d366;
@@ -336,23 +341,85 @@ ol {
 }
 
 /* ========================================
+   GLOBAL ACCESSIBILITY & INTERACTION UX
+   ======================================== */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 9999;
+  transform: translateY(-160%);
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  background: #fff;
+  color: var(--primary);
+  box-shadow: var(--shadow-lg);
+  font-weight: 700;
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+:focus-visible {
+  outline: 3px solid rgba(232, 100, 45, 0.55);
+  outline-offset: 3px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgba(232, 100, 45, 0.22);
+  color: var(--primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ========================================
    RESPONSIVE
    ======================================== */
 @media (max-width: 768px) {
   .section {
-    padding: 56px 0;
+    padding: 72px 0;
   }
 
   .section-header {
-    margin-bottom: 40px;
+    margin-bottom: 36px;
   }
 
   .container {
     padding: 0 16px;
   }
 
+  .section-title {
+    font-size: clamp(38px, 12vw, 48px);
+  }
+
+  .section-subtitle {
+    font-size: 15px;
+  }
+
   .whatsapp-float {
-    bottom: 84px;
+    bottom: 92px;
     /* Above mobile sticky bar */
   }
 }

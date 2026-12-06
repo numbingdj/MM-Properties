@@ -11,17 +11,17 @@ export default function Footer() {
                     <div className={styles.brandCol}>
                         <a href="/" className={styles.logo}>
                             <span className={styles.logoIcon}>⬡</span>
-                            <span className={styles.logoText}>PropSmart<span className={styles.logoAccent}> Mumbai</span></span>
+                            <span className={styles.logoText}>MM<span className={styles.logoAccent}> Properties</span></span>
                         </a>
                         <p className={styles.brandDesc}>
-                            Mumbai's smartest property consulting service. We help you find, evaluate, and negotiate the perfect home in the Western Suburbs with zero guesswork.
+                            Mumbai&apos;s smartest property consulting service. We help you find, evaluate, and negotiate the perfect home in the Western Suburbs with zero guesswork.
                         </p>
                         <div className={styles.contactInfo}>
                             <div className={styles.contactItem}>
                                 <FiPhone /> <a href="tel:+91XXXXXXXXXX">+91 XXXXX XXXXX</a>
                             </div>
                             <div className={styles.contactItem}>
-                                <FiMail /> <a href="mailto:hello@propsmartmumbai.com">hello@propsmartmumbai.com</a>
+                                <FiMail /> <a href="mailto:hello@mmproperty.in">hello@mmproperty.in</a>
                             </div>
                             <div className={styles.contactItem}>
                                 <FiMapPin /> <span>Borivali West, Mumbai, Maharashtra 400092</span>
@@ -68,7 +68,7 @@ export default function Footer() {
 
                 <div className={styles.bottom}>
                     <div className={styles.copyright}>
-                        <p>&copy; {new Date().getFullYear()} PropSmart Mumbai. All rights reserved.</p>
+                        <p>&copy; {new Date().getFullYear()} MM Properties. All rights reserved.</p>
                         <p className={styles.rera}>MahaRERA Registration No: A518XXXXXXXX</p>
                     </div>
                     <div className={styles.socialAuth}>

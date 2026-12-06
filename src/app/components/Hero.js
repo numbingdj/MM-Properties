@@ -55,7 +55,6 @@ function AnimatedCounter({ value, suffix = '', prefix = '' }) {
 export default function Hero() {
     const [step, setStep] = useState(1);
     const [submitted, setSubmitted] = useState(false);
-    const [slotsLeft] = useState(Math.floor(Math.random() * 3) + 2);
     const { register, handleSubmit, watch, formState: { errors } } = useForm();
     const watchLocation = watch('location');
     const watchBudget = watch('budget');
@@ -66,7 +65,7 @@ export default function Hero() {
 
     const onSubmit = (data) => {
         console.log('Lead captured:', data);
-        localStorage.setItem('propsmart_lead', JSON.stringify({ ...data, timestamp: new Date().toISOString() }));
+        localStorage.setItem('mmproperty_lead', JSON.stringify({ ...data, timestamp: new Date().toISOString() }));
         setSubmitted(true);
     };
 
@@ -95,10 +94,8 @@ export default function Hero() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.1 }}
                     >
-                        Find Your
-                        <span className={styles.highlight}> Perfect Home </span>
-                        in Mumbai&apos;s
-                        <br />Western Suburbs
+                        Find the right home,
+                        <span className={styles.highlight}> with less guesswork.</span>
                     </motion.h1>
 
                     <motion.p
@@ -107,8 +104,8 @@ export default function Hero() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.2 }}
                     >
-                        Expert property consulting from Dahisar to Malad. We help you discover hidden gems,
-                        negotiate smarter, and buy with total confidence.
+                        Independent property guidance across Mumbai&apos;s western suburbs—from Dahisar to Malad.
+                        Compare, verify, and negotiate with a specialist beside you.
                     </motion.p>
 
                     <motion.div
@@ -138,12 +135,12 @@ export default function Hero() {
                         {!submitted && (
                             <div className={styles.urgencyBar}>
                                 <span className={styles.urgencyDot} />
-                                Only <strong>{slotsLeft} consultation slots</strong> left today
+                                <strong>Free consultation</strong> • No obligation
                             </div>
                         )}
                         <div className={styles.formHeader}>
                             <h3 className={styles.formTitle}>
-                                {submitted ? '✅ Thank You!' : 'Get Your Personalised Property Shortlist'}
+                                {submitted ? '✅ Thank You!' : 'Build your property shortlist'}
                             </h3>
                             {!submitted && (
                                 <p className={styles.formSubtitle}>
@@ -249,6 +246,7 @@ export default function Hero() {
                                                 <label className={styles.label}><FiUser /> Your Name</label>
                                                 <input
                                                     type="text"
+                                                    autoComplete="name"
                                                     placeholder="Full name"
                                                     {...register('name', { required: true })}
                                                     className={styles.input}
@@ -259,6 +257,9 @@ export default function Hero() {
                                                 <label className={styles.label}><FiPhone /> Phone Number</label>
                                                 <input
                                                     type="tel"
+                                                    inputMode="tel"
+                                                    autoComplete="tel"
+                                                    maxLength={10}
                                                     placeholder="+91 XXXXX XXXXX"
                                                     {...register('phone', {
                                                         required: true,

@@ -1,7 +1,7 @@
 export default function sitemap() {
     return [
         {
-            url: 'https://propsmartmumbai.com',
+            url: 'https://mmproperty.in',
             lastModified: new Date(),
             changeFrequency: 'weekly',
             priority: 1,

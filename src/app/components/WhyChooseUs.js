@@ -9,7 +9,7 @@ export default function WhyChooseUs() {
         <section className="section" id="why-us">
             <div className="container">
                 <div className="section-header">
-                    <span className="section-badge">The PropSmart Advantage</span>
+                    <span className="section-badge">The MM Properties Advantage</span>
                     <h2 className="section-title">Why We Are Different</h2>
                     <p className="section-subtitle">
                         Most platforms just list properties. We give you the intelligence and on-ground support to make the right choice.
@@ -29,7 +29,7 @@ export default function WhyChooseUs() {
                                 <th>Features</th>
                                 <th className={styles.highlightCol}>
                                     <div className={styles.recommendedBadge}>★ RECOMMENDED</div>
-                                    PropSmart Mumbai
+                                    MM Properties
                                 </th>
                                 <th>Online Portals (99acres, etc.)</th>
                                 <th>Local Brokers</th>
@@ -57,7 +57,7 @@ export default function WhyChooseUs() {
                             <tr>
                                 <td className={styles.featureTitle}>Legal & RERA Checks</td>
                                 <td className={styles.highlightCell}><FiCheck className={styles.checkIcon} /> Handled by legal experts</td>
-                                <td><FiX className={styles.crossIcon} /> Buyer's responsibility</td>
+                                <td><FiX className={styles.crossIcon} /> Buyer&apos;s responsibility</td>
                                 <td><FiX className={styles.crossIcon} /> Rare</td>
                             </tr>
                             <tr>

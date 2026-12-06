@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { FiSearch, FiMenu, FiX, FiPhone } from 'react-icons/fi';
+import { FiMenu, FiX, FiPhone } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import styles from './Navbar.module.css';
 
@@ -23,6 +23,18 @@ export default function Navbar() {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
+    useEffect(() => {
+        const handleKeyDown = (event) => {
+            if (event.key === 'Escape') setMenuOpen(false);
+        };
+        window.addEventListener('keydown', handleKeyDown);
+        document.body.style.overflow = menuOpen ? 'hidden' : '';
+        return () => {
+            window.removeEventListener('keydown', handleKeyDown);
+            document.body.style.overflow = '';
+        };
+    }, [menuOpen]);
+
     const handleNavClick = (e, href) => {
         e.preventDefault();
         setMenuOpen(false);
@@ -35,10 +47,10 @@ export default function Navbar() {
             <div className={styles.container}>
                 <a href="/" className={styles.logo}>
                     <span className={styles.logoIcon}>⬡</span>
-                    <span className={styles.logoText}>PropSmart<span className={styles.logoAccent}> Mumbai</span></span>
+                    <span className={styles.logoText}>MM<span className={styles.logoAccent}> Properties</span></span>
                 </a>
 
-                <div className={`${styles.navLinks} ${menuOpen ? styles.navLinksOpen : ''}`}>
+                <div id="primary-navigation" className={`${styles.navLinks} ${menuOpen ? styles.navLinksOpen : ''}`}>
                     {navLinks.map(link => (
                         <a
                             key={link.href}
@@ -50,7 +62,7 @@ export default function Navbar() {
                         </a>
                     ))}
                     <div className={styles.mobileActions}>
-                        <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20PropSmart!%20I'm%20looking%20for%20property%20in%20Mumbai." className={styles.whatsappBtn}>
+                        <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20MM%20Properties!%20I'm%20looking%20for%20property%20in%20Mumbai." className={styles.whatsappBtn}>
                             <FaWhatsapp /> Chat on WhatsApp
                         </a>
                         <a href="#lead-form" className={`btn-primary ${styles.mobileCta}`} onClick={(e) => handleNavClick(e, '#lead-form')}>
@@ -73,7 +85,10 @@ export default function Navbar() {
                     <button
                         className={styles.menuBtn}
                         onClick={() => setMenuOpen(!menuOpen)}
-                        aria-label="Toggle menu"
+                        aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+                        aria-expanded={menuOpen}
+                        aria-controls="primary-navigation"
+                        type="button"
                     >
                         {menuOpen ? <FiX /> : <FiMenu />}
                     </button>

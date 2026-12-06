@@ -1,36 +1,111 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# PropSmart Mumbai / MM Properties
+
+A Next.js website for MM Properties, a Mumbai real-estate consulting service focused on the Dahisar–Malad Western Suburbs corridor.
+
+## Features
+
+- Responsive property consulting landing page
+- Service, location, process, testimonial, FAQ, and contact sections
+- WhatsApp lead CTA
+- Mobile sticky action bar
+- SEO metadata and JSON-LD structured data
+- Mumbai real-estate keyword targeting
+- Modular CSS per page component
+
+## Tech Stack
+
+- Next.js 14 (App Router)
+- React 18
+- Tailwind CSS 4
+- Framing Motion
+- React Hook Form
+- React Icons
+- ESLint
+
+> Note: Some components use CSS Modules while Tailwind is also configured through PostCSS.
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18 or newer
+- npm
+
+### Installation
+
+```bash
+npm install
+```
+
+### Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Production Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+### Lint
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run lint
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```text
+src/
+  app/
+    components/       # Landing-page sections and UI components
+    globals.css       # Global styles
+    layout.js         # Root layout and SEO metadata
+    page.js           # Home page composition
+    sitemap.js        # Sitemap configuration
+public/               # Static images and public assets
+```
 
-## Deploy on Vercel
+Additional technical documentation is available in [`docs/`](./docs/).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Key Pages and Sections
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The home page is assembled in `src/app/page.js` from reusable components such as:
+
+- `Navbar`
+- `Hero`
+- `Services`
+- `MumbaiLocations`
+- `HowItWorks`
+- `Testimonials`
+- `FAQ`
+- `Footer`
+- `MobileStickyBar`
+
+## Configuration Notes
+
+- Business metadata is maintained in `src/app/layout.js`.
+- The current home page, layout, and sitemap use the MM Properties brand.
+- Replace placeholder phone numbers, email addresses, verification codes, and social profiles before public deployment.
+- Add final Open Graph and social preview assets to `public/` when available.
+
+## Deployment
+
+The project can be deployed on any platform that supports Next.js. For Vercel:
+
+1. Import the repository.
+2. Set the root directory to this project folder.
+3. Use the default Next.js build settings.
+4. Add production environment variables if/when external integrations are added.
+
+## Documentation
+
+- [Architecture](./docs/ARCHITECTURE.md)
+- [Development Guide](./docs/DEVELOPMENT.md)
+- [UI/UX Guidelines](./docs/UI_UX_GUIDELINES.md)
+- [UI Preview Assets](./docs/previews/README.md)

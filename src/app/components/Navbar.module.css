@@ -278,3 +278,25 @@
         display: none;
     }
 }
+
+@media (min-width: 901px) {
+  .navbar {
+    padding: 20px 0;
+  }
+
+  .scrolled {
+    background: rgba(250, 249, 246, 0.94);
+  }
+
+  .navLinks {
+    gap: 26px;
+  }
+
+  .navLink {
+    font-size: 13px;
+  }
+
+  .ctaBtn {
+    border-radius: var(--radius-sm);
+  }
+}

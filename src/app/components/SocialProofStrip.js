@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import styles from './SocialProofStrip.module.css';
 
 const proofs = [
-    { text: '"PropSmart saved us ₹5 Lakhs on our Borivali flat!"', author: 'Rahul D., Borivali' },
+    { text: '"MM Properties saved us ₹5 Lakhs on our Borivali flat!"', author: 'Rahul D., Borivali' },
     { text: '"Best property advisor in Western suburbs"', author: 'Priya S., Malad' },
     { text: '"They found us a hidden gem we never would have discovered"', author: 'Amit P., Kandivali' },
     { text: '"Transparent, honest, and genuinely caring"', author: 'Sneha M., Dahisar' },

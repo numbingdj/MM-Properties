@@ -113,3 +113,16 @@
         padding: 24px;
     }
 }
+
+@media (min-width: 701px) {
+  .grid { gap: 16px; }
+  .card {
+    border-radius: var(--radius-md);
+    padding: 36px;
+    background: #fff;
+  }
+  .cardTitle,
+  .cardDesc {
+    max-width: 440px;
+  }
+}

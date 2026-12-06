@@ -128,3 +128,14 @@
         padding: 20px;
     }
 }
+
+@media (min-width: 1025px) {
+  .grid { gap: 16px; }
+  .card {
+    border-radius: var(--radius-md);
+    background: #fff;
+  }
+  .emoji {
+    filter: grayscale(0.2);
+  }
+}

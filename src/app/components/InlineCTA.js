@@ -20,7 +20,7 @@ export default function InlineCTA({
                         }}>
                             Book Free Call <FiArrowRight />
                         </a>
-                        <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20PropSmart!%20I'm%20looking%20for%20property%20in%20Mumbai." className={styles.whatsappBtn} target="_blank" rel="noopener noreferrer">
+                        <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20MM%20Properties!%20I'm%20looking%20for%20property%20in%20Mumbai." className={styles.whatsappBtn} target="_blank" rel="noopener noreferrer">
                             <FaWhatsapp /> WhatsApp Us
                         </a>
                     </div>

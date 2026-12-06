@@ -14,17 +14,17 @@ import MobileStickyBar from './components/MobileStickyBar';
 
 export default function Home() {
   return (
-    <main>
+    <main id="main-content">
       <Navbar />
       <Hero />
       <SocialProofStrip />
       <TrustedBy />
       <HowItWorks />
-      <InlineCTA headline="Still exploring? Talk to an expert — it's free" />
+      <InlineCTA headline="Not sure where to begin? Start with a free property consultation" />
       <Services />
       <MumbaiLocations />
       <WhyChooseUs />
-      <InlineCTA headline="Ready to find your dream home? We'll do the hard work" variant="dark" />
+      <InlineCTA headline="Ready to make a considered property decision?" variant="dark" />
       <Testimonials />
       <FAQ />
       <Footer />
@@ -32,7 +32,7 @@ export default function Home() {
 
       {/* Global Floating WhatsApp button */}
       <a
-        href="https://wa.me/91XXXXXXXXXX?text=Hi%20PropSmart!%20I'm%20looking%20for%20property%20in%20Mumbai."
+        href="https://wa.me/91XXXXXXXXXX?text=Hi%20MM%20Properties!%20I'm%20looking%20for%20property%20in%20Mumbai."
         className="whatsapp-float"
         aria-label="Chat on WhatsApp"
         target="_blank"

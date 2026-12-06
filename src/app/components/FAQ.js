@@ -12,7 +12,7 @@ const faqs = [
     },
     {
         question: "Why shouldn't I just go directly to the builder's sales office?",
-        answer: "A builder's sales team's job is to sell you their project at the highest possible price. They won't tell you about construction delays, legal issues, or better projects next door. PropSmart consultants represent YOU. We compare multiple projects objectively, highlight the red flags, and negotiate a better deal using bulk-buying power."
+        answer: "A builder's sales team's job is to sell you their project at the highest possible price. They won't tell you about construction delays, legal issues, or better projects next door. MM Properties consultants represent YOU. We compare multiple projects objectively, highlight the red flags, and negotiate a better deal using bulk-buying power."
     },
     {
         question: "Which areas in the Western Suburbs do you cover?",
@@ -42,7 +42,7 @@ export default function FAQ() {
                     <span className="section-badge">FAQs</span>
                     <h2 className="section-title">Common Questions</h2>
                     <p className="section-subtitle">
-                        Everything you need to know about working with PropSmart Mumbai.
+                        Everything you need to know about working with MM Properties.
                     </p>
                 </div>
 
@@ -50,9 +50,12 @@ export default function FAQ() {
                     {faqs.map((faq, i) => (
                         <div key={i} className={`${styles.faqItem} ${openIndex === i ? styles.open : ''}`}>
                             <button
+                                id={`faq-question-${i}`}
                                 className={styles.questionBtn}
                                 onClick={() => toggleFAQ(i)}
                                 aria-expanded={openIndex === i}
+                                aria-controls={`faq-answer-${i}`}
+                                type="button"
                             >
                                 <span>{faq.question}</span>
                                 <FiChevronDown className={`${styles.chevron} ${openIndex === i ? styles.rotate : ''}`} />
@@ -61,6 +64,9 @@ export default function FAQ() {
                             <AnimatePresence>
                                 {openIndex === i && (
                                     <motion.div
+                                        id={`faq-answer-${i}`}
+                                        role="region"
+                                        aria-labelledby={`faq-question-${i}`}
                                         initial={{ height: 0, opacity: 0 }}
                                         animate={{ height: 'auto', opacity: 1 }}
                                         exit={{ height: 0, opacity: 0 }}
