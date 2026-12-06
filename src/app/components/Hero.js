@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { motion } from 'framer-motion';
-import { FiArrowRight, FiCheck, FiMapPin, FiHome, FiDollarSign, FiUser, FiPhone } from 'react-icons/fi';
+import { FiArrowRight, FiCheck, FiMapPin, FiHome, FiDollarSign, FiUser, FiPhone, FiMail } from 'react-icons/fi';
 import { HiOutlineShieldCheck } from 'react-icons/hi';
 import styles from './Hero.module.css';
 
@@ -55,6 +55,8 @@ function AnimatedCounter({ value, suffix = '', prefix = '' }) {
 export default function Hero() {
     const [step, setStep] = useState(1);
     const [submitted, setSubmitted] = useState(false);
+    const [submitting, setSubmitting] = useState(false);
+    const [submitError, setSubmitError] = useState('');
     const { register, handleSubmit, watch, formState: { errors } } = useForm();
     const watchLocation = watch('location');
     const watchBudget = watch('budget');
@@ -63,10 +65,27 @@ export default function Hero() {
     const canProceedStep1 = watchLocation && watchBudget;
     const canProceedStep2 = watchBhk;
 
-    const onSubmit = (data) => {
-        console.log('Lead captured:', data);
-        localStorage.setItem('mmproperty_lead', JSON.stringify({ ...data, timestamp: new Date().toISOString() }));
-        setSubmitted(true);
+    const onSubmit = async (data) => {
+        setSubmitting(true);
+        setSubmitError('');
+
+        try {
+            const response = await fetch('/api/leads', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ...data, website: '' }),
+            });
+
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || 'Could not submit your request.');
+
+            localStorage.setItem('mmproperty_lead', JSON.stringify({ ...data, timestamp: new Date().toISOString() }));
+            setSubmitted(true);
+        } catch (error) {
+            setSubmitError(error.message);
+        } finally {
+            setSubmitting(false);
+        }
     };
 
     return (
@@ -153,7 +172,7 @@ export default function Hero() {
                             <div className={styles.successMsg}>
                                 <div className={styles.successIcon}>🎉</div>
                                 <p>We&apos;ll call you within <strong>30 minutes</strong> to understand your requirements.</p>
-                                <a href="https://wa.me/91XXXXXXXXXX" className={styles.whatsappLink}>
+                                <a href="https://wa.me/919969401763" className={styles.whatsappLink}>
                                     Or chat with us on WhatsApp →
                                 </a>
                             </div>
@@ -260,7 +279,7 @@ export default function Hero() {
                                                     inputMode="tel"
                                                     autoComplete="tel"
                                                     maxLength={10}
-                                                    placeholder="+91 XXXXX XXXXX"
+                                                    placeholder="99694 01763"
                                                     {...register('phone', {
                                                         required: true,
                                                         pattern: /^[6-9]\d{9}$/
@@ -269,12 +288,27 @@ export default function Hero() {
                                                 />
                                                 {errors.phone && <span className={styles.error}>Enter valid 10-digit number</span>}
                                             </div>
+                                            <div className={styles.inputGroup}>
+                                                <label className={styles.label}><FiMail /> Email Address <span>(optional)</span></label>
+                                                <input
+                                                    type="email"
+                                                    inputMode="email"
+                                                    autoComplete="email"
+                                                    placeholder="you@example.com"
+                                                    {...register('email', {
+                                                        pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+                                                    })}
+                                                    className={styles.input}
+                                                />
+                                                {errors.email && <span className={styles.error}>Enter a valid email address</span>}
+                                            </div>
                                             <div className={styles.btnRow}>
                                                 <button type="button" className={styles.backBtn} onClick={() => setStep(2)}>Back</button>
-                                                <button type="submit" className={styles.submitBtn}>
-                                                    Book Free Consultation <FiArrowRight />
+                                                <button type="submit" className={styles.submitBtn} disabled={submitting}>
+                                                    {submitting ? 'Submitting...' : 'Book Free Consultation'} <FiArrowRight />
                                                 </button>
                                             </div>
+                                            {submitError && <p className={styles.errorMsg}>{submitError}</p>}
                                             <p className={styles.privacy}>🔒 Your info is safe. Zero spam, guaranteed.</p>
                                         </motion.div>
                                     )}

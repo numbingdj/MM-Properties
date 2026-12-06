@@ -32,7 +32,7 @@ export default function Home() {
 
       {/* Global Floating WhatsApp button */}
       <a
-        href="https://wa.me/91XXXXXXXXXX?text=Hi%20MM%20Properties!%20I'm%20looking%20for%20property%20in%20Mumbai."
+        href="https://wa.me/919969401763?text=Hi%20MM%20Properties!%20I'm%20looking%20for%20property%20in%20Mumbai."
         className="whatsapp-float"
         aria-label="Chat on WhatsApp"
         target="_blank"

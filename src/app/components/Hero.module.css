@@ -373,6 +373,17 @@
     font-weight: 500;
 }
 
+.errorMsg {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border: 1px solid rgba(220, 38, 38, 0.16);
+    border-radius: var(--radius-sm);
+    background: rgba(220, 38, 38, 0.05);
+    color: #b91c1c;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
 .privacy {
     text-align: center;
     font-size: 12px;

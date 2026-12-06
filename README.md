@@ -109,3 +109,4 @@ The project can be deployed on any platform that supports Next.js. For Vercel:
 - [Development Guide](./docs/DEVELOPMENT.md)
 - [UI/UX Guidelines](./docs/UI_UX_GUIDELINES.md)
 - [UI Preview Assets](./docs/previews/README.md)
+- [Lead Email Setup](./docs/EMAIL_SETUP.md)

@@ -20,7 +20,7 @@ export default function MobileStickyBar() {
 
     return (
         <div className={styles.bar}>
-            <a href="tel:+91XXXXXXXXXX" className={styles.callBtn}>
+            <a href="tel:+919969401763" className={styles.callBtn}>
                 <FiPhone /> Call Now
             </a>
             <a href="#lead-form" className={styles.consultBtn} onClick={(e) => {

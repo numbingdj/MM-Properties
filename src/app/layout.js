@@ -2,6 +2,9 @@ import "./globals.css";
 
 export const metadata = {
   metadataBase: new URL('https://mmproperty.in'),
+  alternates: {
+    canonical: '/',
+  },
   title: {
     default: 'MM Properties — Intelligent Property Consulting | Western Suburbs Expert',
     template: '%s | MM Properties'
@@ -37,7 +40,7 @@ export const metadata = {
     title: 'MM Properties — Intelligent Property Consulting | Western Suburbs Expert',
     description: 'Mumbai\'s smartest property consulting service. Expert guidance for buying flats in Dahisar, Borivali, Kandivali & Malad.',
     images: [{
-      url: '/og-image.jpg',
+      url: '/og-image.svg',
       width: 1200,
       height: 630,
       alt: 'MM Properties - Intelligent Property Consulting',
@@ -47,7 +50,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'MM Properties — Intelligent Property Consulting',
     description: 'Expert guidance for buying property in Mumbai\'s Western Suburbs. 500+ families helped.',
-    images: ['/og-image.jpg'],
+    images: ['/og-image.svg'],
   },
   robots: {
     index: true,
@@ -60,8 +63,8 @@ export const metadata = {
       'max-snippet': -1,
     },
   },
-  verification: {
-    google: 'your-google-verification-code',
+  icons: {
+    icon: '/icon.svg',
   },
 };
 
@@ -71,10 +74,11 @@ const jsonLd = {
   name: 'MM Properties',
   description: 'Mumbai\'s smartest property consulting service specializing in Western Suburbs - Dahisar, Borivali, Kandivali & Malad.',
   url: 'https://mmproperty.in',
-  telephone: '+91-XXXXXXXXXX',
-  email: 'hello@mmproperty.in',
+  telephone: '+91-9969401763',
+  email: 'mmprops7@gmail.com',
   address: {
     '@type': 'PostalAddress',
+    streetAddress: 'Shop No. 3, Shelter Bldg. No. 2, Opp. Sudhindra Nagar, Dahisar (E)',
     addressLocality: 'Mumbai',
     addressRegion: 'Maharashtra',
     addressCountry: 'IN',
@@ -100,12 +104,7 @@ const jsonLd = {
   },
   priceRange: '₹₹₹',
   sameAs: [],
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.9',
-    reviewCount: '127',
-    bestRating: '5',
-  },
+  identifier: 'MahaRERA A51800020919',
 };
 
 export default function RootLayout({ children }) {

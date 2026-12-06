@@ -62,7 +62,7 @@ export default function Navbar() {
                         </a>
                     ))}
                     <div className={styles.mobileActions}>
-                        <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20MM%20Properties!%20I'm%20looking%20for%20property%20in%20Mumbai." className={styles.whatsappBtn}>
+                        <a href="https://wa.me/919969401763?text=Hi%20MM%20Properties!%20I'm%20looking%20for%20property%20in%20Mumbai." className={styles.whatsappBtn}>
                             <FaWhatsapp /> Chat on WhatsApp
                         </a>
                         <a href="#lead-form" className={`btn-primary ${styles.mobileCta}`} onClick={(e) => handleNavClick(e, '#lead-form')}>
@@ -72,7 +72,7 @@ export default function Navbar() {
                 </div>
 
                 <div className={styles.actions}>
-                    <a href="tel:+91XXXXXXXXXX" className={styles.phoneBtn}>
+                    <a href="tel:+919969401763" className={styles.phoneBtn}>
                         <FiPhone />
                     </a>
                     <a
