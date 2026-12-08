@@ -2,7 +2,7 @@ export const SITE_CONFIG = {
   brandName: 'MM Properties',
   legalName: 'MM Properties',
   tagline: 'Intelligent Property Consulting for Mumbai’s Western Suburbs',
-  url: 'https://mmproperty.in',
+  url: 'https://www.mmproperty.in',
   phoneDisplay: '+91 99694 01763',
   phoneE164: '+91-9969401763',
   phoneHref: 'tel:+919969401763',
