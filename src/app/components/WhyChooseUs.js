@@ -38,19 +38,19 @@ export default function WhyChooseUs() {
                         <tbody>
                             <tr>
                                 <td className={styles.featureTitle}>Unbiased Property Advice</td>
-                                <td className={styles.highlightCell}><FiCheck className={styles.checkIcon} /> Yes, 100% data-backend</td>
+                                <td className={styles.highlightCell}><FiCheck className={styles.checkIcon} /> Yes, 100% data-backed</td>
                                 <td><FiX className={styles.crossIcon} /> Algorithms push paid ads</td>
                                 <td><FiX className={styles.crossIcon} /> Push inventory they hold</td>
                             </tr>
                             <tr>
                                 <td className={styles.featureTitle}>Detailed Property Reports</td>
-                                <td className={styles.highlightCell}><FiCheck className={styles.checkIcon} /> 80+ data points assessed</td>
+                                <td className={styles.highlightCell}><FiCheck className={styles.checkIcon} /> 80-point structured audit</td>
                                 <td><FiX className={styles.crossIcon} /> Basic amenities list</td>
                                 <td><FiX className={styles.crossIcon} /> Verbal promises only</td>
                             </tr>
                             <tr>
                                 <td className={styles.featureTitle}>Expert Negotiation</td>
-                                <td className={styles.highlightCell}><FiCheck className={styles.checkIcon} /> Saves ₹5L+ on average</td>
+                                <td className={styles.highlightCell}><FiCheck className={styles.checkIcon} /> Data-led negotiation support</td>
                                 <td><FiX className={styles.crossIcon} /> DIY negotiation</td>
                                 <td><FiX className={styles.crossIcon} /> Often works for builder</td>
                             </tr>

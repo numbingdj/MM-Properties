@@ -32,7 +32,7 @@ const steps = [
     {
         icon: <FiDollarSign />,
         title: 'Smart Negotiation',
-        desc: 'We negotiate on your behalf using market data to secure the best deal — saving you up to ₹5-10 Lakhs.',
+        desc: 'We benchmark comparable registered transactions and negotiate on your behalf to secure transparent, fair terms.',
         color: '#f59e0b'
     },
     {
