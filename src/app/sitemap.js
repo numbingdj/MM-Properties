@@ -4,7 +4,7 @@ import { GUIDES } from '@/data/guides';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 export default function sitemap() {
-  const coreDate = new Date('2026-12-08');
+  const coreDate = new Date('2026-12-12');
 
   const staticRoutes = [
     { url: SITE_CONFIG.url, lastModified: coreDate, changeFrequency: 'weekly', priority: 1.0 },

@@ -57,15 +57,15 @@ export const GUIDES = [
   },
   {
     slug: 'mumbai-stamp-duty-registration-charges',
-    title: 'Mumbai Stamp Duty, Registration Fees & GST on Property (2026 Buyer Guide)',
+    title: 'Stamp Duty and Registration Charges in Mumbai (2026 Rates & GST Guide)',
     shortTitle: 'Mumbai Stamp Duty & GST Guide',
     category: 'Costs & Finance',
-    readTime: '5 min read',
-    datePublished: '2026-12-08',
-    dateModified: '2026-12-08',
-    metaTitle: 'Mumbai Stamp Duty, Registration & GST Rates — Buyer Cost Guide',
+    readTime: '6 min read',
+    datePublished: '2026-12-12',
+    dateModified: '2026-12-12',
+    metaTitle: 'Stamp Duty and Registration Charges in Mumbai (2026 Rates & GST)',
     metaDescription:
-      'Understand Maharashtra stamp duty rates in Mumbai (including women buyer concession), registration fee caps, and GST rules on under-construction vs OC flats.',
+      'Check exact stamp duty in Mumbai (6% male/joint vs 5% sole female concession), ₹30,000 registration fee cap, sample flat calculations, and GST on under-construction vs OC flats.',
     quickAnswer:
       'In Mumbai (BMC jurisdiction), residential property purchases attract Maharashtra Stamp Duty (typically 6% for male buyers and 5% for sole female buyers, subject to prevailing state notifications and surcharges), a registration fee capped at ₹30,000 for properties above ₹30 lakh, and GST (1% affordable / 5% non-affordable without ITC) only on under-construction units without an Occupation Certificate.',
     keywords: ['Mumbai stamp duty 2026', 'Maharashtra registration fee Mumbai', 'GST on under construction flat Mumbai'],
@@ -83,6 +83,21 @@ export const GUIDES = [
             ['Registration Fee', '1% of value, capped at ₹30,000 for properties above ₹30 Lakh', 'All registered sale agreements'],
             ['GST (Non-Affordable Housing)', '5% without Input Tax Credit (1% for qualifying affordable units)', 'Under-construction flats WITHOUT OC only'],
             ['GST (Ready-to-Move with OC)', '0% (No GST applicable after Occupation Certificate)', 'Ready OC-received primary & resale flats'],
+          ],
+        },
+      },
+      {
+        heading: 'Sample Mumbai Stamp Duty & Registration Calculation (₹1 Cr vs ₹1.5 Cr Flat)',
+        paragraphs: [
+          'Below is an illustrative government charge estimate for residential properties inside BMC Mumbai limits. Ready-to-move flats with an Occupation Certificate (OC) or resale flats attract 0% GST, while non-affordable under-construction flats attract 5% GST.',
+        ],
+        table: {
+          headers: ['Flat Value', 'Buyer Type', 'Stamp Duty', 'Registration Fee', 'GST (OC / Under-Const.)'],
+          rows: [
+            ['₹1.00 Crore', 'Male / Joint Male-Female (6%)', '₹6,00,000', '₹30,000', '₹0 (OC) / ₹5,00,000 (5%)'],
+            ['₹1.00 Crore', 'Sole Female Owner (5%)', '₹5,00,000', '₹30,000', '₹0 (OC) / ₹5,00,000 (5%)'],
+            ['₹1.50 Crore', 'Male / Joint Male-Female (6%)', '₹9,00,000', '₹30,000', '₹0 (OC) / ₹7,50,000 (5%)'],
+            ['₹1.50 Crore', 'Sole Female Owner (5%)', '₹7,50,000', '₹30,000', '₹0 (OC) / ₹7,50,000 (5%)'],
           ],
         },
       },
@@ -192,19 +207,34 @@ export const GUIDES = [
   },
   {
     slug: 'redevelopment-flat-buying-checklist-mumbai',
-    title: 'Buying a Flat in a Mumbai Redevelopment Project: 8 Critical Checks',
-    shortTitle: 'Redevelopment Buying Checklist',
+    title: 'Is MahaRERA Applicable to Redevelopment Projects in Mumbai? Rules & Buyer Checklist',
+    shortTitle: 'MahaRERA & Redevelopment Guide',
     category: 'Legal & Compliance',
-    readTime: '6 min read',
-    datePublished: '2026-12-08',
-    dateModified: '2026-12-08',
-    metaTitle: 'Buying a Redevelopment Flat in Mumbai — Legal & RERA Checklist',
+    readTime: '7 min read',
+    datePublished: '2026-12-12',
+    dateModified: '2026-12-12',
+    metaTitle: 'Is MahaRERA Applicable to Redevelopment in Mumbai? Rules & Checklist',
     metaDescription:
-      'Essential legal, financial, and RERA checks before booking a sale-component flat in a Mumbai cooperative housing society redevelopment project.',
+      'Find out when MahaRERA is mandatory for Mumbai redevelopment projects (>500 sq.m. or >8 units), rehab vs sale-component rules, and 8 checks before booking.',
     quickAnswer:
-      'In mature Mumbai suburbs like Borivali West, Kandivali West, Malad, and Andheri West, most new flats come from cooperative society redevelopment. Before booking a sale-component flat, verify the registered Development Agreement (DA), Conveyance Deed in the society’s name, tenant/member vacation status, IOD/CC stage, and the developer’s liquidity to fund member rent.',
-    keywords: ['redevelopment flat buying Mumbai', 'society redevelopment checklist Mumbai', 'Borivali redevelopment flats'],
+      'Yes—MahaRERA registration is mandatory for Mumbai society redevelopment projects whenever the plot exceeds 500 sq. meters OR the project builds more than 8 apartments (including existing rehab and new sale units), and whenever new free-sale flats are marketed to buyers. Pure rehab-only reconstruction with zero new sale component is treated differently under RERA.',
+    keywords: ['maharera applicable to redevelopment', 'redevelopment flat buying Mumbai', 'society redevelopment checklist Mumbai', 'Borivali redevelopment flats'],
     sections: [
+      {
+        heading: 'When is MahaRERA mandatory for a redevelopment project in Mumbai?',
+        paragraphs: [
+          'Under the Real Estate (Regulation and Development) Act (RERA) and Maharashtra rules, any redevelopment project that creates new sale-component flats for third-party buyers and exceeds 500 sq. meters of land area or 8 total apartments must register with MahaRERA before advertising or accepting booking money.',
+          'For existing cooperative society members receiving only reconstructed rehab homes (with no commercial sale to new buyers), the developer-society relationship is primarily governed by the registered Development Agreement—though any sale-wing inventory offered to outside buyers requires active MahaRERA registration.',
+        ],
+        table: {
+          headers: ['Redevelopment Scenario', 'MahaRERA Applicable?', 'What Buyers / Members Should Verify'],
+          rows: [
+            ['Sale-component flats sold to new buyers (>500 sq.m. or >8 units)', 'Yes — Mandatory', 'Active MahaRERA number, IOD/CC floor limit, revised completion date'],
+            ['Small plot redevelopment (≤500 sq.m. AND ≤8 total units)', 'Exempt by threshold', 'Municipal IOD/CC/OC, Development Agreement & clear title search'],
+            ['Existing society members (rehab component only)', 'Governed by Development Agreement', 'Registered DA, bank guarantee/transit rent security & society conveyance'],
+          ],
+        },
+      },
       {
         heading: 'Why redevelopment flats need extra due diligence',
         paragraphs: [
@@ -222,6 +252,11 @@ export const GUIDES = [
     relatedAreas: ['borivali', 'kandivali', 'andheri-west'],
     relatedServices: ['legal-verification', 'property-reports'],
     faqs: [
+      {
+        question: 'Is MahaRERA registration mandatory for redevelopment projects in Mumbai?',
+        answer:
+          'Yes, whenever a redevelopment project has a sale component marketed to new buyers and exceeds 500 sq. meters of land area or 8 apartments across phases. Never pay a booking token for a sale-component redevelopment flat without verifying active MahaRERA registration and Commencement Certificate floor coverage.',
+      },
       {
         question: 'Should I avoid buying a redevelopment flat before demolition?',
         answer:

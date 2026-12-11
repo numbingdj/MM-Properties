@@ -4,9 +4,9 @@ import Breadcrumbs from '../components/Breadcrumbs';
 import { SITE_CONFIG, getWhatsAppUrl } from '@/lib/site-config';
 
 export const metadata = {
-  title: 'About MM Properties & MahaRERA Verification',
+  title: 'About MM Properties — MahaRERA Real Estate Consultant in Dahisar, Mumbai',
   description:
-    'Learn about MM Properties (MahaRERA A51800020919), our buyer-side consulting model in Dahisar East, Mumbai, and how we protect Western Suburbs homebuyers.',
+    'Meet MM Properties (MahaRERA A51800020919), a buyer-side real estate agent & consultant in Dahisar East serving Borivali, Kandivali, Malad, Goregaon & Mira Road.',
   alternates: { canonical: '/about' },
 };
 

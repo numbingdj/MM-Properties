@@ -9,6 +9,7 @@ import MumbaiLocations from './components/MumbaiLocations';
 import WhyChooseUs from './components/WhyChooseUs';
 import Testimonials from './components/Testimonials';
 import FAQ from './components/FAQ';
+import ResourcesPreview from './components/ResourcesPreview';
 import Footer from './components/Footer';
 import MobileStickyBar from './components/MobileStickyBar';
 import WhatsAppFloat from './components/WhatsAppFloat';
@@ -32,6 +33,7 @@ export default function Home() {
         <WhyChooseUs />
         <InlineCTA headline="Ready to make a considered property decision?" variant="dark" />
         <Testimonials />
+        <ResourcesPreview />
         <FAQ />
       </main>
       <Footer />

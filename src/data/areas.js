@@ -4,11 +4,11 @@ export const AREAS = [
     name: 'Dahisar',
     corridor: 'Core Corridor',
     tagline: 'Gateway to Mumbai’s Western Suburbs with Metro Lines 2A & 7 interchange',
-    metaTitle: 'Flats in Dahisar Mumbai — Buyer Guidance & Property Checks',
+    metaTitle: 'Real Estate Agent & Flats in Dahisar East & West, Mumbai',
     metaDescription:
-      'Independent property consulting for Dahisar East & West. Compare new & resale flats, Metro 2A/7 connectivity, carpet area efficiency, and MahaRERA checks.',
+      'Looking for flats or a MahaRERA-registered real estate agent in Dahisar East & West? Visit our Dahisar (E) office or compare Metro 2A/7 projects, carpet area & legal checks.',
     quickAnswer:
-      'Dahisar connects Mumbai’s Western Suburbs to Thane and Mira-Bhayander via the Western Express Highway, Western Railway, and the Metro Line 2A & Line 7 interchange. Buyers typically evaluate Dahisar East for highway/metro proximity and Dahisar West for quieter residential pockets near Link Road.',
+      'MM Properties is based directly in Dahisar (East) and assists homebuyers across Dahisar East and West. Dahisar connects Mumbai’s Western Suburbs via the Western Express Highway, Western Railway, and the Metro Line 2A & Line 7 interchange—buyers evaluate Dahisar East for highway/metro proximity and Dahisar West for quieter Link Road residential pockets.',
     eastVsWest: [
       {
         pocket: 'Dahisar East',
@@ -38,6 +38,11 @@ export const AREAS = [
     formats: ['1 BHK Starter Homes', '2 BHK Family Flats', '3 BHK Upgraded Towers', 'Resale Cooperative Societies'],
     nearbySlugs: ['borivali', 'mira-road', 'kandivali'],
     faqs: [
+      {
+        question: 'Where is MM Properties located in Dahisar?',
+        answer:
+          'Our office is at Shop No. 3, Shelter Bldg. No. 2, Opp. Sudhindra Nagar, Dahisar (E), Mumbai 400068 (open Monday to Saturday, 9:00 AM – 8:00 PM). You can visit by appointment or call +91 99694 01763 to compare verified new and resale flats across Dahisar East and West.',
+      },
       {
         question: 'Is Dahisar East or Dahisar West better for buying a flat?',
         answer:
