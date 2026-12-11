@@ -29,7 +29,10 @@ export default function Footer() {
                 <FiMail /> <a href={SITE_CONFIG.emailHref}>{SITE_CONFIG.email}</a>
               </div>
               <div className={styles.contactItem}>
-                <FiMapPin /> <span>{SITE_CONFIG.address.display}</span>
+                <FiMapPin />{' '}
+                <a href={SITE_CONFIG.googleProfileUrl} target="_blank" rel="noopener noreferrer">
+                  {SITE_CONFIG.address.display}
+                </a>
               </div>
             </div>
           </div>
@@ -95,6 +98,9 @@ export default function Footer() {
             </p>
           </div>
           <div className={styles.socialAuth}>
+            <a href={SITE_CONFIG.googleProfileUrl} target="_blank" rel="noopener noreferrer" aria-label="MM Properties Google Business Profile">
+              <FiMapPin />
+            </a>
             <a href={SITE_CONFIG.phoneHref} aria-label="Call MM Properties">
               <FiPhone />
             </a>

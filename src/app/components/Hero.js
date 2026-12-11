@@ -20,45 +20,30 @@ export default function Hero() {
 
       <div className={`container ${styles.container}`}>
         <div className={styles.content}>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+          <div>
             <div className={styles.trustBadge}>
               <HiOutlineShieldCheck />
               <span>MahaRERA Verified Consultant &bull; A51800020919</span>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.h1
-            className={styles.title}
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-          >
-            Find the right home,
-            <span className={styles.highlight}> with less guesswork.</span>
-          </motion.h1>
+          <h1 className={styles.title}>
+            Find the right home in
+            <span className={styles.highlight}> Mumbai&rsquo;s Western Suburbs.</span>
+          </h1>
 
-          <motion.p
-            className={styles.subtitle}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            Independent property guidance across Mumbai&apos;s Western Suburbs—from Dahisar and Borivali to Kandivali, Malad, and Andheri West. Compare, verify, and negotiate with a specialist beside you.
-          </motion.p>
+          <p className={styles.subtitle}>
+            Independent real estate guidance across Dahisar, Borivali, Kandivali, Malad, Goregaon, and Andheri West. Compare, verify, and negotiate with a specialist beside you.
+          </p>
 
-          <motion.div
-            className={styles.statsGrid}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
+          <div className={styles.statsGrid}>
             {stats.map((stat) => (
               <div key={stat.label} className={styles.statItem}>
                 <div className={styles.statValue}>{stat.value}</div>
                 <div className={styles.statLabel}>{stat.label}</div>
               </div>
             ))}
-          </motion.div>
+          </div>
         </div>
 
         <motion.div

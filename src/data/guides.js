@@ -303,6 +303,74 @@ export const GUIDES = [
       },
     ],
   },
+  {
+    slug: 'resale-flat-buying-checklist-mumbai',
+    title: 'Resale Flat Buying Checklist in Mumbai: Documents, Society NOC & Legal Verification',
+    shortTitle: 'Resale Flat Checklist',
+    category: 'Legal & RERA',
+    readTime: '7 min read',
+    datePublished: '2026-12-12',
+    dateModified: '2026-12-12',
+    metaTitle: 'Resale Flat Buying Checklist Mumbai — Documents, NOC & Charges',
+    metaDescription:
+      'Complete checklist for buying a resale flat in Mumbai: Share Certificate, Chain of Agreements, Index II, OC, Conveyance Deed, Society NOC & ₹25,000 transfer cap.',
+    quickAnswer:
+      'Before paying a booking token on a resale flat in a Mumbai cooperative housing society, verify the complete Chain of Agreements with corresponding Index II receipts, original Share Certificate, building Occupation Certificate (OC), Society Conveyance Deed (or Deemed Conveyance), Bank NOC/loan closure status, and an official Society No-Dues & Transfer NOC. Ready OC-backed resale flats carry 0% GST, and cooperative society transfer premiums within Mumbai municipal limits are capped at ₹25,000 under MCS Act Section 79A / Model Bye-Law No. 38.',
+    keywords: [
+      'resale flat buying checklist Mumbai',
+      'documents required to buy resale flat in Mumbai',
+      'cooperative housing society NOC Mumbai',
+      'society transfer charges Mumbai 25000',
+    ],
+    sections: [
+      {
+        heading: '10 Essential Documents to Verify Before Buying a Mumbai Resale Flat',
+        table: {
+          headers: ['Document', 'Why It Matters', 'What to Check'],
+          rows: [
+            ['Original Share Certificate', 'Proves membership & ownership share in the housing society', 'Verify seller name matches exactly on both front and back endorsement history'],
+            ['Complete Chain of Agreements', 'Establishes unbroken legal title from first purchaser onward', 'Collect stamped, registered agreements for every past transfer, not only the last sale'],
+            ['Index II Extracts', 'Official sub-registrar summary proving registration & stamp duty payment', 'Confirm registration number, date, area, and party names match each agreement'],
+            ['Occupation Certificate (OC)', 'Confirms building completion complies with municipal/BMC approvals', 'Check full wing/floor OC; missing OC triggers bank loan & water-supply risks'],
+            ['Conveyance / Deemed Conveyance', 'Confirms land title belongs to the cooperative society rather than developer', 'Critical before any future society redevelopment or major mortgage refinancing'],
+            ['Society No-Dues & NOC', 'Clears pending maintenance, property tax, sinking fund & approves transfer', 'Check arrears, pending major repair levies, and parking allotment rules in writing'],
+            ['Encumbrance & Title Search', 'Checks court stay orders, unpaid mortgages, or third-party claims', 'Have an independent property advocate run a 13–30 year title search report'],
+            ['Bank Loan Closure / LOD', 'Needed if seller currently has an active home loan on the flat', 'Review List of Documents (LOD), outstanding principal letter, and direct bank payoff flow'],
+            ['Seller KYC, PAN & TDS Proof', 'Required for registration and Income Tax compliance', 'For properties ≥ ₹50 Lakh, deduct & deposit 1% Section 194-IA TDS on seller PAN'],
+            ['Approved Plan & Car Parking Letter', 'Verifies flat modifications and allotted parking legality', 'Check if open terrace/balcony enclosures violate BMC/society rules'],
+          ],
+        },
+      },
+      {
+        heading: 'Statutory Taxes & Society Transfer Fee Rules in Mumbai Resales',
+        bullets: [
+          'Zero GST: Completed resale apartments do not attract GST (0%), unlike under-construction properties.',
+          'Stamp Duty & Registration: Pay applicable Mumbai stamp duty (based on higher of Agreement Value or Ready Reckoner Value) plus ₹30,000 capped registration fee (confirm IGR circulars before challan generation).',
+          '₹25,000 Transfer Premium Cap: Under the August 9, 2001 Government Resolution issued under Section 79A of the MCS Act, 1960 and Model Bye-Law No. 38, cooperative housing societies in Mumbai municipal limits cannot charge more than ₹25,000 as transfer premium (plus nominal entrance/administrative fees).',
+          'Redevelopment Status Check: In older societies across Dahisar West, Borivali West, Kandivali West, and Andheri West, check Annual General Meeting (AGM) minutes for any active redevelopment resolutions before buying.',
+        ],
+      },
+    ],
+    relatedAreas: ['dahisar', 'borivali', 'kandivali'],
+    relatedServices: ['legal-verification', 'property-reports', 'fair-price-analysis'],
+    faqs: [
+      {
+        question: 'Can a Mumbai housing society charge 1% of flat value or ₹1–2 lakh as transfer fee?',
+        answer:
+          'No. Under Government orders issued under Section 79A of the Maharashtra Co-operative Societies Act, 1960 and Model Bye-Law No. 38, transfer premium in Municipal Corporation areas like Mumbai is capped at ₹25,000 (excluding family gift/nomination transfers which are exempt). Societies cannot legally collect percentage-based premiums or forced donations.',
+      },
+      {
+        question: 'Do I have to pay GST when buying a resale flat in Mumbai?',
+        answer:
+          'No. Secondary resale purchases in completed residential societies attract 0% GST. You pay applicable Maharashtra Stamp Duty, Registration charges, and legal/society transfer fees.',
+      },
+      {
+        question: 'What if the seller has lost an old link agreement in the chain?',
+        answer:
+          'Do not pay a token until an independent property lawyer verifies certified copies from the sub-registrar office, police NCR/missing-document affidavit trail, and bank APF acceptability.',
+      },
+    ],
+  },
 ];
 
 export const GUIDES_BY_SLUG = Object.fromEntries(GUIDES.map((g) => [g.slug, g]));

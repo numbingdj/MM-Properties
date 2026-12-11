@@ -6,7 +6,7 @@ import JsonLd from '@/app/components/JsonLd';
 import { SERVICES, SERVICES_BY_SLUG } from '@/data/services';
 import { AREAS } from '@/data/areas';
 import { buildServiceJsonLd, buildFaqJsonLd } from '@/lib/seo/schema';
-import { getWhatsAppUrl } from '@/lib/site-config';
+import { buildOpenGraph, getWhatsAppUrl } from '@/lib/site-config';
 
 export function generateStaticParams() {
   return SERVICES.map((service) => ({ slug: service.slug }));
@@ -19,11 +19,11 @@ export function generateMetadata({ params }) {
     title: service.metaTitle,
     description: service.metaDescription,
     alternates: { canonical: `/services/${service.slug}` },
-    openGraph: {
+    openGraph: buildOpenGraph({
       title: `${service.metaTitle} | MM Properties`,
       description: service.metaDescription,
-      url: `/services/${service.slug}`,
-    },
+      path: `/services/${service.slug}`,
+    }),
   };
 }
 

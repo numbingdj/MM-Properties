@@ -50,6 +50,16 @@
 }
 
 .answerWrapper {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.28s ease;
+}
+
+.answerOpen {
+    grid-template-rows: 1fr;
+}
+
+.answerInner {
     overflow: hidden;
 }
 

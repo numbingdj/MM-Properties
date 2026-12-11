@@ -29,7 +29,8 @@ export const SITE_CONFIG = {
   corridorSummary: 'Dahisar, Borivali, Kandivali, Malad, Goregaon, Mira Road, Bhayander & Andheri West',
   ogImage: '/og-image.png',
   logoPath: '/icon.svg',
-  sameAs: [],
+  googleProfileUrl: 'https://share.google/HiCWXBu84atiUQueC',
+  sameAs: ['https://share.google/HiCWXBu84atiUQueC'],
 };
 
 export function getWhatsAppUrl(message = "Hi MM Properties! I'm looking for property guidance in Mumbai.") {
@@ -40,4 +41,26 @@ export function absoluteUrl(path = '/') {
   if (!path) return SITE_CONFIG.url;
   if (path.startsWith('http://') || path.startsWith('https://')) return path;
   return `${SITE_CONFIG.url}${path.startsWith('/') ? path : `/${path}`}`;
+}
+
+export function buildOpenGraph({ title, description, path, type = 'website', publishedTime, modifiedTime }) {
+  const og = {
+    type,
+    locale: 'en_IN',
+    url: absoluteUrl(path),
+    siteName: SITE_CONFIG.brandName,
+    title,
+    description,
+    images: [
+      {
+        url: SITE_CONFIG.ogImage,
+        width: 1200,
+        height: 630,
+        alt: title,
+      },
+    ],
+  };
+  if (publishedTime) og.publishedTime = publishedTime;
+  if (modifiedTime) og.modifiedTime = modifiedTime;
+  return og;
 }

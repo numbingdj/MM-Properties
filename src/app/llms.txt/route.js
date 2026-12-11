@@ -19,6 +19,7 @@ export function GET() {
     `- Phone: ${SITE_CONFIG.phoneDisplay}`,
     `- Email: ${SITE_CONFIG.email}`,
     `- Office: ${SITE_CONFIG.address.display}`,
+    `- Google Business Profile: ${SITE_CONFIG.googleProfileUrl}`,
     `- Hours: ${SITE_CONFIG.officeHours.display}`,
     '',
     '## Core Pages',

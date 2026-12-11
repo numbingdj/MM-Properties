@@ -35,6 +35,11 @@ const featuredGuides = [
     desc: 'Compare Western Railway fast-train access, Metro 2A/7 & micro-market trade-offs.',
     href: '/guides/dahisar-vs-borivali-vs-kandivali-buyers-guide',
   },
+  {
+    title: 'Resale Flat Buying Checklist in Mumbai',
+    desc: 'Verify Share Certificate, Chain of Agreements, OC, Conveyance & ₹25,000 transfer cap.',
+    href: '/guides/resale-flat-buying-checklist-mumbai',
+  },
 ];
 
 export default function ResourcesPreview() {
@@ -66,7 +71,7 @@ export default function ResourcesPreview() {
           ))}
         </div>
 
-        <div className="content-grid-3" style={{ marginBottom: 0 }}>
+        <div className="content-grid-2" style={{ marginBottom: 0 }}>
           {featuredGuides.map((guide) => (
             <article key={guide.href} className="content-card">
               <span className="section-badge" style={{ padding: 0, marginBottom: 0 }}>

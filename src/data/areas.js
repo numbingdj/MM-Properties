@@ -59,16 +59,16 @@ export const AREAS = [
           'For primary (developer) bookings, our advisory fee is borne by the developer while we represent your interests in shortlisting, price comparison, and checks. For resale transactions, standard market brokerage applies alongside structured legal coordination.',
       },
     ],
-    lastModified: '2026-12-08',
+    lastModified: '2026-12-12',
   },
   {
     slug: 'borivali',
     name: 'Borivali',
     corridor: 'Core Corridor',
     tagline: 'Established residential hub bordered by Sanjay Gandhi National Park & major transit',
-    metaTitle: 'Flats in Borivali Mumbai — Independent Property Advisory',
+    metaTitle: 'Real Estate Agent & Flats in Borivali East & West, Mumbai',
     metaDescription:
-      'Compare flats in Borivali East & West with fair price analysis, carpet-area checks, and MahaRERA due diligence from MM Properties.',
+      'Compare flats or work with a MahaRERA real estate agent in Borivali East & West (IC Colony, Shimpoli, Magathane) with fair price & legal checks.',
     quickAnswer:
       'Borivali is one of Mumbai’s most established Western Suburbs, combining fast-train Western Railway connectivity, Metro Lines 2A and 7, and green cover near Sanjay Gandhi National Park. Buyers compare Borivali West’s mature social infrastructure against Borivali East’s WEH-facing residential developments.',
     eastVsWest: [
@@ -116,16 +116,16 @@ export const AREAS = [
           'We run a Fair Price Analysis comparing your shortlisted unit against recent comparable transactions, carpet area efficiency, and all-inclusive cost add-ons before you negotiate.',
       },
     ],
-    lastModified: '2026-12-08',
+    lastModified: '2026-12-12',
   },
   {
     slug: 'kandivali',
     name: 'Kandivali',
     corridor: 'Core Corridor',
     tagline: 'Balanced East & West residential corridors anchored by Thakur Village, Mahavir Nagar & Charkop',
-    metaTitle: 'Flats in Kandivali Mumbai — East & West Property Guidance',
+    metaTitle: 'Real Estate Agent & Flats in Kandivali East & West, Mumbai',
     metaDescription:
-      'Evaluate flats in Kandivali East & West (Thakur Village, Mahavir Nagar, Charkop) with RERA verification, pricing benchmarks, and legal guidance.',
+      'Find flats with a MahaRERA real estate consultant in Kandivali East & West (Thakur Village, Mahavir Nagar, Charkop) with RERA & pricing checks.',
     quickAnswer:
       'Kandivali offers distinct residential micro-markets on both sides of the railway line: Kandivali East features large master-planned townships like Thakur Village and Thakur Complex along WEH, while Kandivali West offers vibrant established pockets including Mahavir Nagar and Charkop.',
     eastVsWest: [
@@ -168,16 +168,16 @@ export const AREAS = [
           'Alongside society share certificate and dues clearance, buyers should verify society conveyance, MHADA/leasehold transfer requirements if applicable, and any pending redevelopment resolutions.',
       },
     ],
-    lastModified: '2026-12-08',
+    lastModified: '2026-12-12',
   },
   {
     slug: 'malad',
     name: 'Malad',
     corridor: 'Core Corridor',
     tagline: 'Commercial IT employment hub paired with established residential pockets',
-    metaTitle: 'Flats in Malad Mumbai — Residential Micro-Markets & Advisory',
+    metaTitle: 'Real Estate Agent & Flats in Malad East & West, Mumbai',
     metaDescription:
-      'Shortlist and verify flats in Malad East & West near Mindspace, Evershine Nagar, Orlem and Rani Sati Marg with MM Properties.',
+      'Shortlist and verify flats with a MahaRERA property consultant in Malad East & West near Mindspace, Evershine Nagar, Orlem & Rani Sati Marg.',
     quickAnswer:
       'Malad combines major corporate and IT employment hubs around Mindspace and Goregaon borders with sought-after residential pockets like Orlem, Evershine Nagar, and Rani Sati Marg. Proximity to Metro Lines 2A and 7 makes Malad attractive for working professionals and families seeking shorter commutes.',
     eastVsWest: [
@@ -220,16 +220,16 @@ export const AREAS = [
           'Check MahaRERA registration, actual construction pace versus promised possession dates, Commencement Certificate floors approved, and whether major PSU/private banks have approved the project.',
       },
     ],
-    lastModified: '2026-12-08',
+    lastModified: '2026-12-12',
   },
   {
     slug: 'goregaon',
     name: 'Goregaon',
     corridor: 'Expansion Corridor',
     tagline: 'Corporate parks, Film City green edge & central Western Suburbs connectivity',
-    metaTitle: 'Flats in Goregaon Mumbai — East & West Property Advisory',
+    metaTitle: 'Real Estate Agent & Flats in Goregaon East & West, Mumbai',
     metaDescription:
-      'Independent property evaluation in Goregaon East & West (NESCO, Gokuldham, Bangur Nagar, Pahadi) with legal and pricing verification.',
+      'Independent real estate advisory for flats in Goregaon East & West (NESCO, Gokuldham, Bangur Nagar) with RERA, legal and price verification.',
     quickAnswer:
       'Goregaon sits at the commercial and residential crossroads of Mumbai’s Western Suburbs, linking NESCO/IT hubs, Gokuldham, and Film City in the East with Bangur Nagar, Jawahar Nagar, and Link Road residences in the West. It connects via Western Railway, Metro Line 7, Metro Line 2A, and Jogeshwari-Vikhroli Link Road (JVLR).',
     eastVsWest: [
@@ -271,16 +271,16 @@ export const AREAS = [
           'Many Goregaon West pockets involve MHADA or society redevelopment schemes, making title chain verification, RERA compliance, and builder financial stability especially important.',
       },
     ],
-    lastModified: '2026-12-08',
+    lastModified: '2026-12-12',
   },
   {
     slug: 'mira-road',
     name: 'Mira Road',
     corridor: 'Expansion Corridor',
     tagline: 'Value-oriented residential corridor expanding with Metro Line 9 connectivity',
-    metaTitle: 'Flats in Mira Road — Buyer Due Diligence & Price Comparison',
+    metaTitle: 'Real Estate Agent & Flats in Mira Road East & West',
     metaDescription:
-      'Compare flats in Mira Road East & West with objective project, RERA, water/infra, and pricing analysis from MM Properties.',
+      'Compare flats with a MahaRERA real estate consultant in Mira Road East & West using OC/water verification, carpet-area checks & fair pricing.',
     quickAnswer:
       'Mira Road offers larger carpet-area layouts and lower entry ticket sizes just north of Dahisar, making it popular among first-time buyers and space-upgraders. The upcoming Metro Line 9 extension from Dahisar East connects Mira-Bhayander directly to Mumbai’s Western Suburbs metro network.',
     eastVsWest: [
@@ -322,16 +322,16 @@ export const AREAS = [
           'Metro Line 9 extends Metro Line 7 northward from Dahisar East through Mira Road toward Subhash Chandra Bose Stadium in Bhayander, improving rapid transit links into Mumbai.',
       },
     ],
-    lastModified: '2026-12-08',
+    lastModified: '2026-12-12',
   },
   {
     slug: 'bhayander',
     name: 'Bhayander',
     corridor: 'Expansion Corridor',
     tagline: 'Value housing & station-adjacent communities in the northern Western corridor',
-    metaTitle: 'Flats in Bhayander East & West — Property Buying Guide',
+    metaTitle: 'Real Estate Agent & Flats in Bhayander East & West',
     metaDescription:
-      'Evaluate residential properties in Bhayander East & West with transparent RERA checks, building verification, and buyer-first advice.',
+      'Evaluate flats in Bhayander East & West with a MahaRERA property consultant—transparent OC checks, conveyance verification & price analysis.',
     quickAnswer:
       'Bhayander provides budget-friendly residential options across Bhayander East and West, anchored by Bhayander Western Railway Station and the upcoming Metro Line 9 terminus corridor. Buyers prioritize careful verification of Occupation Certificates, building age, and municipal infrastructure.',
     eastVsWest: [
@@ -373,16 +373,16 @@ export const AREAS = [
           'Leading banks finance properties in Bhayander provided the building holds a valid Occupation Certificate (OC), clear title chain, and approved municipal plans—which our legal checklist verifies upfront.',
       },
     ],
-    lastModified: '2026-12-08',
+    lastModified: '2026-12-12',
   },
   {
     slug: 'andheri-west',
     name: 'Andheri West',
     corridor: 'Premium Corridor',
     tagline: 'Prime lifestyle, media & commercial hub linking Versova, Lokhandwala & DN Nagar',
-    metaTitle: 'Flats in Andheri West Mumbai — Advisory & Due Diligence',
+    metaTitle: 'Real Estate Agent & Flats in Andheri West, Mumbai',
     metaDescription:
-      'Independent buyer-side guidance for flats in Andheri West (Lokhandwala, Versova, DN Nagar, Four Bungalows) including redevelopment and pricing checks.',
+      'Buyer-side real estate consultant for flats in Andheri West (Lokhandwala, Versova, DN Nagar) covering redevelopment audits, carpet efficiency & pricing.',
     quickAnswer:
       'Andheri West is a premier residential, entertainment, and commercial district encompassing Lokhandwala, Versova, Seven Bungalows, Four Bungalows, and DN Nagar. Connected by Metro Line 1 (Versova–Ghatkopar) and Metro Line 2A (Dahisar–DN Nagar), it demands rigorous carpet-area and legal due diligence given high ticket sizes.',
     eastVsWest: [
@@ -424,7 +424,7 @@ export const AREAS = [
           'Yes. Metro Line 2A runs along Link Road connecting DN Nagar in Andheri West directly northward through Goregaon, Malad, Kandivali, and Borivali to Dahisar.',
       },
     ],
-    lastModified: '2026-12-08',
+    lastModified: '2026-12-12',
   },
 ];
 

@@ -5,7 +5,7 @@ import Breadcrumbs from '@/app/components/Breadcrumbs';
 import JsonLd from '@/app/components/JsonLd';
 import { AREAS, AREAS_BY_SLUG } from '@/data/areas';
 import { buildServiceJsonLd, buildFaqJsonLd } from '@/lib/seo/schema';
-import { getWhatsAppUrl } from '@/lib/site-config';
+import { buildOpenGraph, getWhatsAppUrl } from '@/lib/site-config';
 
 export function generateStaticParams() {
   return AREAS.map((area) => ({ slug: area.slug }));
@@ -18,11 +18,11 @@ export function generateMetadata({ params }) {
     title: area.metaTitle,
     description: area.metaDescription,
     alternates: { canonical: `/areas/${area.slug}` },
-    openGraph: {
+    openGraph: buildOpenGraph({
       title: `${area.metaTitle} | MM Properties`,
       description: area.metaDescription,
-      url: `/areas/${area.slug}`,
-    },
+      path: `/areas/${area.slug}`,
+    }),
   };
 }
 
@@ -152,7 +152,7 @@ export default function AreaPage({ params }) {
               </div>
             </div>
             <div className="content-card">
-              <h3>Helpful Tools &amp; Services</h3>
+              <h3>Helpful Tools, Guides &amp; Services</h3>
               <div className="tag-pills" style={{ marginBottom: 0 }}>
                 <Link href="/services/fair-price-analysis" className="tag-pill">
                   Fair Price Analysis
@@ -165,6 +165,15 @@ export default function AreaPage({ params }) {
                 </Link>
                 <Link href="/tools/carpet-area-calculator" className="tag-pill">
                   Carpet Area Calculator
+                </Link>
+                <Link href="/guides/maharera-verification-checklist-mumbai" className="tag-pill">
+                  MahaRERA Check Guide
+                </Link>
+                <Link href="/guides/redevelopment-flat-buying-checklist-mumbai" className="tag-pill">
+                  Redevelopment &amp; RERA Rules
+                </Link>
+                <Link href="/guides/resale-flat-buying-checklist-mumbai" className="tag-pill">
+                  Resale Flat Checklist
                 </Link>
               </div>
             </div>

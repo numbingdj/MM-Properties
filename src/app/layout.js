@@ -36,23 +36,23 @@ export const metadata = {
     locale: 'en_IN',
     url: SITE_CONFIG.url,
     siteName: SITE_CONFIG.brandName,
-    title: 'MM Properties — Intelligent Property Consulting | Mumbai Western Suburbs',
+    title: 'Real Estate Consultant & Agent in Dahisar, Borivali, Mumbai | MM Properties',
     description:
-      'Independent buyer-side property consulting across Mumbai’s Western Suburbs with MahaRERA-registered guidance.',
+      'MahaRERA-registered real estate agent & buyer-side property consultant in Dahisar (E), Borivali, Kandivali, Malad & Goregaon. Compare flats, fair price checks & legal verification.',
     images: [
       {
         url: SITE_CONFIG.ogImage,
         width: 1200,
         height: 630,
-        alt: 'MM Properties — Intelligent Property Consulting for Mumbai Western Suburbs',
+        alt: 'MM Properties — Real Estate Consultant in Dahisar, Borivali & Mumbai Western Suburbs',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'MM Properties — Intelligent Property Consulting',
+    title: 'Real Estate Consultant & Agent in Dahisar, Borivali, Mumbai | MM Properties',
     description:
-      'Independent property consulting across Mumbai’s Western Suburbs, with MahaRERA-registered guidance.',
+      'MahaRERA-registered real estate agent & property consultant across Dahisar, Borivali, Kandivali, Malad & Goregaon.',
     images: [SITE_CONFIG.ogImage],
   },
   robots: {

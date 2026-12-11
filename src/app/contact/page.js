@@ -56,6 +56,17 @@ export default function ContactPage({ searchParams }) {
                 <p>
                   <strong>Registration:</strong> {SITE_CONFIG.mahareraLabel}
                 </p>
+                <p>
+                  <strong>Google Profile:</strong>{' '}
+                  <a
+                    href={SITE_CONFIG.googleProfileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: 'var(--secondary)', fontWeight: 700, textDecoration: 'underline' }}
+                  >
+                    View MM Properties on Google &rarr;
+                  </a>
+                </p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '8px' }}>
                   <a
                     href={getWhatsAppUrl('Hi MM Properties! I would like to schedule a property consultation.')}

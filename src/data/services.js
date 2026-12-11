@@ -133,7 +133,7 @@ export const SERVICES = [
     slug: 'smart-negotiation',
     title: 'Smart Negotiation',
     shortDesc: 'Data-backed offer structuring & developer/seller negotiation representation.',
-    metaTitle: 'Smart Property Negotiation Support in Mumbai | MM Properties',
+    metaTitle: 'Smart Property Negotiation Support in Mumbai',
     metaDescription:
       'Structured offer preparation and negotiation support for Mumbai primary and resale flat purchases—covering price, payment terms, and fee waivers.',
     quickAnswer:

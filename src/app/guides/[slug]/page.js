@@ -7,7 +7,7 @@ import { GUIDES, GUIDES_BY_SLUG } from '@/data/guides';
 import { AREAS_BY_SLUG } from '@/data/areas';
 import { SERVICES_BY_SLUG } from '@/data/services';
 import { buildArticleJsonLd, buildFaqJsonLd } from '@/lib/seo/schema';
-import { SITE_CONFIG, getWhatsAppUrl } from '@/lib/site-config';
+import { SITE_CONFIG, buildOpenGraph, getWhatsAppUrl } from '@/lib/site-config';
 
 export function generateStaticParams() {
   return GUIDES.map((guide) => ({ slug: guide.slug }));
@@ -19,15 +19,16 @@ export function generateMetadata({ params }) {
   return {
     title: guide.metaTitle,
     description: guide.metaDescription,
+    keywords: guide.keywords,
     alternates: { canonical: `/guides/${guide.slug}` },
-    openGraph: {
-      type: 'article',
+    openGraph: buildOpenGraph({
       title: `${guide.metaTitle} | MM Properties`,
       description: guide.metaDescription,
-      url: `/guides/${guide.slug}`,
+      path: `/guides/${guide.slug}`,
+      type: 'article',
       publishedTime: guide.datePublished,
       modifiedTime: guide.dateModified,
-    },
+    }),
   };
 }
 

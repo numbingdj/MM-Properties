@@ -48,6 +48,25 @@ export function buildOrganizationGraph() {
       propertyID: 'MahaRERA',
       value: SITE_CONFIG.mahareraId,
     },
+    hasMap: SITE_CONFIG.googleProfileUrl,
+    knowsAbout: [
+      'Mumbai Real Estate',
+      'MahaRERA Registration Verification',
+      'RERA Carpet Area Calculation',
+      'Maharashtra Stamp Duty and Registration',
+      'Redevelopment Flats in Mumbai',
+      'Dahisar Real Estate',
+      'Borivali Real Estate',
+      'Kandivali Real Estate',
+      'Malad Real Estate',
+    ],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: SITE_CONFIG.phoneE164,
+      contactType: 'customer service',
+      areaServed: 'IN',
+      availableLanguage: ['English', 'Hindi', 'Marathi'],
+    },
     priceRange: '₹₹₹',
   };
 

@@ -57,6 +57,18 @@ export default function AboutPage() {
                   Enter registration number <strong>{SITE_CONFIG.mahareraId}</strong> to confirm active registration details.
                 </li>
                 <li>Confirm office address in Dahisar (East), Mumbai 400068.</li>
+                <li>
+                  View our verified location &amp; updates on{' '}
+                  <a
+                    href={SITE_CONFIG.googleProfileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: 'var(--secondary)', textDecoration: 'underline' }}
+                  >
+                    Google Business Profile
+                  </a>
+                  .
+                </li>
               </ul>
             </article>
           </div>
