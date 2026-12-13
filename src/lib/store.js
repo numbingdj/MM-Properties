@@ -381,13 +381,17 @@ export async function createFlat(input) {
   };
 
   if (hasDatabase()) {
-    await ensureDbSchema(SEED_FNS);
-    const sql = getSql();
-    await sql`
-      INSERT INTO flats (id, slug, data, published, created_at, updated_at)
-      VALUES (${newFlat.id}, ${newFlat.slug}, ${JSON.stringify(newFlat)}::jsonb, ${newFlat.published}, ${now}, ${now})
-    `;
-    return newFlat;
+    try {
+      await ensureDbSchema(SEED_FNS);
+      const sql = getSql();
+      await sql`
+        INSERT INTO flats (id, slug, data, published, created_at, updated_at)
+        VALUES (${newFlat.id}, ${newFlat.slug}, ${JSON.stringify(newFlat)}::jsonb, ${newFlat.published}, ${now}, ${now})
+      `;
+      return newFlat;
+    } catch (err) {
+      if (!isLocalNetworkFallback(err)) throw err;
+    }
   }
 
   const flats = await readStoreFile('flats.json');
@@ -400,24 +404,28 @@ export async function updateFlat(id, updates) {
   const now = new Date().toISOString();
 
   if (hasDatabase()) {
-    await ensureDbSchema(SEED_FNS);
-    const sql = getSql();
-    const rows = await sql`SELECT data FROM flats WHERE id = ${id} LIMIT 1`;
-    if (!rows[0]) return null;
-    const updated = {
-      ...rows[0].data,
-      ...updates,
-      id,
-      updatedAt: now,
-    };
-    await sql`
-      UPDATE flats
-      SET data = ${JSON.stringify(updated)}::jsonb,
-          published = ${updated.published !== false},
-          updated_at = ${now}
-      WHERE id = ${id}
-    `;
-    return updated;
+    try {
+      await ensureDbSchema(SEED_FNS);
+      const sql = getSql();
+      const rows = await sql`SELECT data FROM flats WHERE id = ${id} LIMIT 1`;
+      if (!rows[0]) return null;
+      const updated = {
+        ...rows[0].data,
+        ...updates,
+        id,
+        updatedAt: now,
+      };
+      await sql`
+        UPDATE flats
+        SET data = ${JSON.stringify(updated)}::jsonb,
+            published = ${updated.published !== false},
+            updated_at = ${now}
+        WHERE id = ${id}
+      `;
+      return updated;
+    } catch (err) {
+      if (!isLocalNetworkFallback(err)) throw err;
+    }
   }
 
   const flats = await readStoreFile('flats.json');
@@ -437,13 +445,17 @@ export async function updateFlat(id, updates) {
 
 export async function deleteFlat(id) {
   if (hasDatabase()) {
-    await ensureDbSchema(SEED_FNS);
-    const sql = getSql();
-    const rows = await sql`DELETE FROM flats WHERE id = ${id} RETURNING data`;
-    if (!rows[0]) return false;
-    const flat = rows[0].data;
-    await deleteBlobUrlsIfManaged([flat.imageUrl, ...(flat.galleryImages || [])]);
-    return true;
+    try {
+      await ensureDbSchema(SEED_FNS);
+      const sql = getSql();
+      const rows = await sql`DELETE FROM flats WHERE id = ${id} RETURNING data`;
+      if (!rows[0]) return false;
+      const flat = rows[0].data;
+      await deleteBlobUrlsIfManaged([flat.imageUrl, ...(flat.galleryImages || [])]);
+      return true;
+    } catch (err) {
+      if (!isLocalNetworkFallback(err)) throw err;
+    }
   }
 
   const flats = await readStoreFile('flats.json');
@@ -621,13 +633,17 @@ export async function createBlog(input) {
   };
 
   if (hasDatabase()) {
-    await ensureDbSchema(SEED_FNS);
-    const sql = getSql();
-    await sql`
-      INSERT INTO blogs (id, slug, data, published, date_published)
-      VALUES (${newBlog.id}, ${newBlog.slug}, ${JSON.stringify(newBlog)}::jsonb, ${newBlog.published}, ${today})
-    `;
-    return newBlog;
+    try {
+      await ensureDbSchema(SEED_FNS);
+      const sql = getSql();
+      await sql`
+        INSERT INTO blogs (id, slug, data, published, date_published)
+        VALUES (${newBlog.id}, ${newBlog.slug}, ${JSON.stringify(newBlog)}::jsonb, ${newBlog.published}, ${today})
+      `;
+      return newBlog;
+    } catch (err) {
+      if (!isLocalNetworkFallback(err)) throw err;
+    }
   }
 
   const blogs = await readStoreFile('blogs.json');
@@ -640,24 +656,28 @@ export async function updateBlog(id, updates) {
   const today = formatDateISO();
 
   if (hasDatabase()) {
-    await ensureDbSchema(SEED_FNS);
-    const sql = getSql();
-    const rows = await sql`SELECT data FROM blogs WHERE id = ${id} LIMIT 1`;
-    if (!rows[0]) return null;
-    const updated = {
-      ...rows[0].data,
-      ...updates,
-      id,
-      dateModified: today,
-    };
-    await sql`
-      UPDATE blogs
-      SET data = ${JSON.stringify(updated)}::jsonb,
-          published = ${updated.published !== false},
-          updated_at = NOW()
-      WHERE id = ${id}
-    `;
-    return updated;
+    try {
+      await ensureDbSchema(SEED_FNS);
+      const sql = getSql();
+      const rows = await sql`SELECT data FROM blogs WHERE id = ${id} LIMIT 1`;
+      if (!rows[0]) return null;
+      const updated = {
+        ...rows[0].data,
+        ...updates,
+        id,
+        dateModified: today,
+      };
+      await sql`
+        UPDATE blogs
+        SET data = ${JSON.stringify(updated)}::jsonb,
+            published = ${updated.published !== false},
+            updated_at = NOW()
+        WHERE id = ${id}
+      `;
+      return updated;
+    } catch (err) {
+      if (!isLocalNetworkFallback(err)) throw err;
+    }
   }
 
   const blogs = await readStoreFile('blogs.json');
@@ -677,12 +697,16 @@ export async function updateBlog(id, updates) {
 
 export async function deleteBlog(id) {
   if (hasDatabase()) {
-    await ensureDbSchema(SEED_FNS);
-    const sql = getSql();
-    const rows = await sql`DELETE FROM blogs WHERE id = ${id} RETURNING data`;
-    if (!rows[0]) return false;
-    await deleteBlobUrlsIfManaged([rows[0].data.coverImage]);
-    return true;
+    try {
+      await ensureDbSchema(SEED_FNS);
+      const sql = getSql();
+      const rows = await sql`DELETE FROM blogs WHERE id = ${id} RETURNING data`;
+      if (!rows[0]) return false;
+      await deleteBlobUrlsIfManaged([rows[0].data.coverImage]);
+      return true;
+    } catch (err) {
+      if (!isLocalNetworkFallback(err)) throw err;
+    }
   }
 
   const blogs = await readStoreFile('blogs.json');

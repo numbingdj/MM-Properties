@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "src/app/api/schedules/trending-blog/route.js": {
+      "experimentalTriggers": [
+        {
+          "type": "schedule/v1beta"
+        }
+      ],
+      "maxDuration": 60
+    }
+  },
+  "schedules": {
+    "trending-real-estate-blog": {
+      "schedule": "0 9 * * 1,4",
+      "timezone": "Asia/Kolkata",
+      "function": "api/schedules/trending-blog"
+    }
+  }
+}

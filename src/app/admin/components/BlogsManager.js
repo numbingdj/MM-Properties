@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { FiPlus, FiEdit2, FiTrash2, FiExternalLink, FiEye, FiEyeOff, FiImage } from 'react-icons/fi';
+import { FiPlus, FiEdit2, FiTrash2, FiExternalLink, FiEye, FiEyeOff, FiImage, FiTrendingUp } from 'react-icons/fi';
 import ImageUploader from './ImageUploader';
 import AiBlogAssistant from './AiBlogAssistant';
 import styles from '../admin.module.css';
@@ -39,7 +39,28 @@ export default function BlogsManager({ blogs, onRefresh }) {
   const [preview, setPreview] = useState(false);
   const [search, setSearch] = useState('');
   const [saving, setSaving] = useState(false);
+  const [autoPublishing, setAutoPublishing] = useState(false);
+  const [autoMsg, setAutoMsg] = useState('');
   const [feedback, setFeedback] = useState('');
+
+  const handleAutoPublishTrending = async () => {
+    setAutoPublishing(true);
+    setAutoMsg('');
+    try {
+      const res = await fetch('/api/admin/blogs/auto-publish', { method: 'POST' });
+      const data = await res.json();
+      if (!res.ok) {
+        setAutoMsg(`Error: ${data.error || 'Could not auto-publish.'}`);
+      } else {
+        setAutoMsg(`Published "${data.blog?.title}" for trending keyword "${data.selectedKeyword}".`);
+        await onRefresh();
+      }
+    } catch {
+      setAutoMsg('Network error while running auto-blog generator.');
+    } finally {
+      setAutoPublishing(false);
+    }
+  };
 
   const openCreate = () => {
     setEditingId(null);
@@ -146,18 +167,45 @@ export default function BlogsManager({ blogs, onRefresh }) {
         <div>
           <h1 className={styles.pageTitle}>Blogs & Buyer Guides</h1>
           <p className={styles.pageSub}>
-            Publish SEO-ready articles that appear immediately on /guides alongside core MM Properties guides.
+            Publish SEO-ready articles or let the scheduled CRON (Mon &amp; Thu, 9:00 AM IST) research &amp; auto-publish trending Mumbai real estate topics.
           </p>
         </div>
-        <button
-          type="button"
-          className="btn-primary"
-          onClick={showForm ? () => setShowForm(false) : openCreate}
-          style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
-        >
-          <FiPlus /> {showForm ? 'Close Editor' : 'Write New Blog'}
-        </button>
+        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            className="btn-outline"
+            disabled={autoPublishing}
+            onClick={handleAutoPublishTrending}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+          >
+            <FiTrendingUp /> {autoPublishing ? 'Researching Trends & Publishing...' : 'Auto-Publish Trending Blog'}
+          </button>
+          <button
+            type="button"
+            className="btn-primary"
+            onClick={showForm ? () => setShowForm(false) : openCreate}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+          >
+            <FiPlus /> {showForm ? 'Close Editor' : 'Write New Blog'}
+          </button>
+        </div>
       </div>
+
+      {autoMsg && (
+        <div
+          className={styles.panel}
+          style={{
+            padding: '12px 16px',
+            marginBottom: '16px',
+            background: autoMsg.startsWith('Error') ? '#fef3f2' : 'var(--success-light)',
+            color: autoMsg.startsWith('Error') ? '#b42318' : 'var(--success)',
+            fontWeight: 600,
+            fontSize: '14px',
+          }}
+        >
+          {autoMsg}
+        </div>
+      )}
 
       {showForm && (
         <form onSubmit={handleSubmit} className={styles.panel}>
