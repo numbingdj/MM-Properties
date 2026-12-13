@@ -7,7 +7,7 @@ import { buildCollectionPageJsonLd } from '@/lib/seo/schema';
 import { getWhatsAppUrl } from '@/lib/site-config';
 
 export const metadata = {
-  title: 'Buyer-Side Property Advisory Services in Mumbai',
+  title: 'Property Advisory Services in Mumbai',
   description:
     'Explore MM Properties services: Guided Home Buying, 80-Point Property Reports, Fair Price Analysis, Smart Negotiation, and Legal Verification Guidance.',
   alternates: { canonical: '/services' },

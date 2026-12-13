@@ -6,9 +6,9 @@ import { GUIDES } from '@/data/guides';
 import { buildCollectionPageJsonLd } from '@/lib/seo/schema';
 
 export const metadata = {
-  title: 'Mumbai Home-Buying Guides & RERA Checklists',
+  title: 'Mumbai Home-Buying Guides & Checklists',
   description:
-    'Practical Mumbai real-estate guides: MahaRERA verification, Stamp Duty & GST rules, Dahisar vs Borivali vs Kandivali comparison, carpet area, and redevelopment checklists.',
+    'Practical Mumbai real-estate guides covering MahaRERA checks, Stamp Duty & GST, Dahisar vs Borivali comparison, carpet area, resale & redevelopment rules.',
   alternates: { canonical: '/guides' },
 };
 

@@ -6,8 +6,8 @@ export const GUIDES = [
     category: 'Legal & Compliance',
     readTime: '6 min read',
     datePublished: '2026-12-08',
-    dateModified: '2026-12-08',
-    metaTitle: 'How to Check MahaRERA Registration & Project Status in Mumbai',
+    dateModified: '2026-12-12',
+    metaTitle: 'How to Check MahaRERA Status in Mumbai',
     metaDescription:
       'Step-by-step guide to verifying a Mumbai project and real estate agent on maharera.maharashtra.gov.in—CC floors, litigations, extensions, and red flags.',
     quickAnswer:
@@ -63,9 +63,9 @@ export const GUIDES = [
     readTime: '6 min read',
     datePublished: '2026-12-12',
     dateModified: '2026-12-12',
-    metaTitle: 'Stamp Duty and Registration Charges in Mumbai (2026 Rates & GST)',
+    metaTitle: 'Mumbai Stamp Duty & GST Rates (2026)',
     metaDescription:
-      'Check exact stamp duty in Mumbai (6% male/joint vs 5% sole female concession), ₹30,000 registration fee cap, sample flat calculations, and GST on under-construction vs OC flats.',
+      'Check 2026 Mumbai stamp duty (6% male/joint vs 5% sole female), ₹30,000 registration cap, ₹1 Cr–₹1.5 Cr cost examples, and GST rules.',
     quickAnswer:
       'In Mumbai (BMC jurisdiction), residential property purchases attract Maharashtra Stamp Duty (typically 6% for male buyers and 5% for sole female buyers, subject to prevailing state notifications and surcharges), a registration fee capped at ₹30,000 for properties above ₹30 lakh, and GST (1% affordable / 5% non-affordable without ITC) only on under-construction units without an Occupation Certificate.',
     keywords: ['Mumbai stamp duty 2026', 'Maharashtra registration fee Mumbai', 'GST on under construction flat Mumbai'],
@@ -130,8 +130,8 @@ export const GUIDES = [
     category: 'Micro-Market Comparison',
     readTime: '7 min read',
     datePublished: '2026-12-08',
-    dateModified: '2026-12-08',
-    metaTitle: 'Dahisar vs Borivali vs Kandivali — Mumbai Homebuyer Comparison',
+    dateModified: '2026-12-12',
+    metaTitle: 'Dahisar vs Borivali vs Kandivali Guide',
     metaDescription:
       'Compare Dahisar, Borivali, and Kandivali across connectivity, Metro Lines 2A & 7, flat inventory types, and buyer due diligence considerations.',
     quickAnswer:
@@ -171,8 +171,8 @@ export const GUIDES = [
     category: 'Pricing & Layouts',
     readTime: '5 min read',
     datePublished: '2026-12-08',
-    dateModified: '2026-12-08',
-    metaTitle: 'RERA Carpet Area vs Built-Up Area in Mumbai Flats',
+    dateModified: '2026-12-12',
+    metaTitle: 'RERA Carpet vs Built-Up Area in Mumbai',
     metaDescription:
       'Learn how RERA defines carpet area in Mumbai, how loading percentage affects effective price per sq. ft., and how to compare two flats fairly.',
     quickAnswer:
@@ -213,9 +213,9 @@ export const GUIDES = [
     readTime: '7 min read',
     datePublished: '2026-12-12',
     dateModified: '2026-12-12',
-    metaTitle: 'Is MahaRERA Applicable to Redevelopment in Mumbai? Rules & Checklist',
+    metaTitle: 'MahaRERA Rules for Mumbai Redevelopment',
     metaDescription:
-      'Find out when MahaRERA is mandatory for Mumbai redevelopment projects (>500 sq.m. or >8 units), rehab vs sale-component rules, and 8 checks before booking.',
+      'Check when MahaRERA is mandatory for Mumbai redevelopment (over 500 sq.m. or 8 units), rehab vs sale-wing rules & 8 checks before booking.',
     quickAnswer:
       'Yes—MahaRERA registration is mandatory for Mumbai society redevelopment projects whenever the plot exceeds 500 sq. meters OR the project builds more than 8 apartments (including existing rehab and new sale units), and whenever new free-sale flats are marketed to buyers. Pure rehab-only reconstruction with zero new sale component is treated differently under RERA.',
     keywords: ['maharera applicable to redevelopment', 'redevelopment flat buying Mumbai', 'society redevelopment checklist Mumbai', 'Borivali redevelopment flats'],
@@ -271,8 +271,8 @@ export const GUIDES = [
     category: 'Costs & Finance',
     readTime: '5 min read',
     datePublished: '2026-12-08',
-    dateModified: '2026-12-08',
-    metaTitle: 'Hidden Charges When Buying a Flat in Mumbai — Full Checklist',
+    dateModified: '2026-12-12',
+    metaTitle: 'Hidden Charges Buying a Flat in Mumbai',
     metaDescription:
       'Identify floor rise, PLC, parking fees, advance maintenance, club charges, and legal fees before finalizing your Mumbai flat budget.',
     quickAnswer:
@@ -311,9 +311,9 @@ export const GUIDES = [
     readTime: '7 min read',
     datePublished: '2026-12-12',
     dateModified: '2026-12-12',
-    metaTitle: 'Resale Flat Buying Checklist Mumbai — Documents, NOC & Charges',
+    metaTitle: 'Resale Flat Buying Checklist Mumbai',
     metaDescription:
-      'Complete checklist for buying a resale flat in Mumbai: Share Certificate, Chain of Agreements, Index II, OC, Conveyance Deed, Society NOC & ₹25,000 transfer cap.',
+      'Checklist for buying a resale flat in Mumbai: Share Certificate, Chain of Agreements, Index II, OC, Conveyance Deed, Society NOC & ₹25,000 cap.',
     quickAnswer:
       'Before paying a booking token on a resale flat in a Mumbai cooperative housing society, verify the complete Chain of Agreements with corresponding Index II receipts, original Share Certificate, building Occupation Certificate (OC), Society Conveyance Deed (or Deemed Conveyance), Bank NOC/loan closure status, and an official Society No-Dues & Transfer NOC. Ready OC-backed resale flats carry 0% GST, and cooperative society transfer premiums within Mumbai municipal limits are capped at ₹25,000 under MCS Act Section 79A / Model Bye-Law No. 38.',
     keywords: [

@@ -6,7 +6,7 @@ import CarpetAreaCalculator from './CarpetAreaCalculator';
 import { buildWebApplicationJsonLd, buildFaqJsonLd } from '@/lib/seo/schema';
 
 export const metadata = {
-  title: 'RERA Carpet Area & Loading Percentage Calculator',
+  title: 'RERA Carpet & Loading Calculator',
   description:
     'Calculate exact loading percentage, carpet-area efficiency, and true effective rate per RERA carpet sq. ft. for Mumbai flats.',
   alternates: { canonical: '/tools/carpet-area-calculator' },

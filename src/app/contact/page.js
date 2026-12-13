@@ -5,15 +5,13 @@ import ConsultationForm from '../components/ConsultationForm';
 import { SITE_CONFIG, getWhatsAppUrl } from '@/lib/site-config';
 
 export const metadata = {
-  title: 'Contact MM Properties — Book a Free Property Consultation',
+  title: { absolute: 'Contact MM Properties — Book Free Property Consultation' },
   description:
     'Book a free Mumbai property consultation or visit our Dahisar East office. Call +91 99694 01763 or message on WhatsApp.',
   alternates: { canonical: '/contact' },
 };
 
-export default function ContactPage({ searchParams }) {
-  const prefillArea = typeof searchParams?.area === 'string' ? searchParams.area : '';
-
+export default function ContactPage() {
   return (
     <PageShell>
       <section className="section">
@@ -29,7 +27,7 @@ export default function ContactPage({ searchParams }) {
 
           <div className="content-grid-2" style={{ alignItems: 'start' }}>
             <div>
-              <ConsultationForm defaultLocation={prefillArea} leadSource="contact_page_form" />
+              <ConsultationForm leadSource="contact_page_form" />
             </div>
 
             <div style={{ display: 'grid', gap: '20px' }}>

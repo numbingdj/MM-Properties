@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useForm } from 'react-hook-form';
 import { motion } from 'framer-motion';
@@ -22,12 +22,22 @@ export default function ConsultationForm({ defaultLocation = '', leadSource = 'c
     register,
     handleSubmit,
     watch,
+    setValue,
     formState: { errors },
   } = useForm({
     defaultValues: {
       location: defaultLocation,
     },
   });
+
+  useEffect(() => {
+    if (defaultLocation || typeof window === 'undefined') return;
+    const raw = window.location.hash.startsWith('#') ? window.location.hash.slice(1) : window.location.search.slice(1);
+    const area = new URLSearchParams(raw).get('area');
+    if (area && locations.includes(area)) {
+      setValue('location', area);
+    }
+  }, [defaultLocation, setValue]);
 
   const watchLocation = watch('location');
   const watchBudget = watch('budget');

@@ -3,7 +3,7 @@ export const SERVICES = [
     slug: 'guided-home-buying',
     title: 'Guided Home Buying',
     shortDesc: 'End-to-end property search, site visits, project comparison & documentation support.',
-    metaTitle: 'Guided Home Buying in Mumbai Western Suburbs',
+    metaTitle: 'Guided Home Buying in Mumbai Suburbs',
     metaDescription:
       'Structured buyer-side home search across Dahisar, Borivali, Kandivali & Malad—from requirement mapping and curated site visits to RERA checks and booking.',
     quickAnswer:
@@ -44,9 +44,9 @@ export const SERVICES = [
     slug: 'property-reports',
     title: 'Property Reports',
     shortDesc: 'Structured multi-point evaluation covering layout, legal status, location & hidden costs.',
-    metaTitle: 'Mumbai Property Intelligence Reports — 80-Point Pre-Purchase Check',
+    metaTitle: '80-Point Mumbai Property Reports',
     metaDescription:
-      'Get a structured 80-point property report before paying a token in Mumbai: carpet area efficiency, MahaRERA filings, legal clearances, builder history & true cost sheet.',
+      'Get an 80-point property report before paying a token in Mumbai: carpet area efficiency, MahaRERA filings, legal clearances & true cost sheet.',
     quickAnswer:
       'An MM Properties Report is a pre-commitment audit covering 80 structured evaluation checkpoints across 8 categories: RERA & statutory approvals, title & land status, builder track record, carpet area & floor plan efficiency, all-inclusive cost sheet, construction & specifications, micro-market connectivity, and resale/rental liquidity.',
     idealFor: [
@@ -94,9 +94,9 @@ export const SERVICES = [
     slug: 'fair-price-analysis',
     title: 'Fair Price Analysis',
     shortDesc: 'Transaction-backed price benchmarking & hidden-cost breakdown so you never overpay.',
-    metaTitle: 'Fair Price Analysis for Mumbai Flats — Real Rate Benchmarking',
+    metaTitle: 'Fair Price Analysis for Mumbai Flats',
     metaDescription:
-      'Verify whether a Mumbai flat is fairly priced using comparable registered transaction benchmarks, carpet-area efficiency, and true all-inclusive cost analysis.',
+      'Verify whether a Mumbai flat is fairly priced using comparable registered transaction rates, RERA carpet efficiency, and true all-inclusive costs.',
     quickAnswer:
       'Fair Price Analysis compares a quoted flat price against recent comparable registered transactions in the exact Mumbai micro-market, adjusts for RERA carpet efficiency, floor rise, and orientation, and strips away marketing discounts to reveal the real effective rate per sq. ft.',
     idealFor: [
@@ -133,7 +133,7 @@ export const SERVICES = [
     slug: 'smart-negotiation',
     title: 'Smart Negotiation',
     shortDesc: 'Data-backed offer structuring & developer/seller negotiation representation.',
-    metaTitle: 'Smart Property Negotiation Support in Mumbai',
+    metaTitle: 'Smart Flat Price Negotiation Mumbai',
     metaDescription:
       'Structured offer preparation and negotiation support for Mumbai primary and resale flat purchases—covering price, payment terms, and fee waivers.',
     quickAnswer:
@@ -172,7 +172,7 @@ export const SERVICES = [
     slug: 'legal-verification',
     title: 'Legal Verification Guidance',
     shortDesc: 'Coordinating MahaRERA, title search, agreement & society due diligence checks.',
-    metaTitle: 'Property Legal Verification & MahaRERA Checks in Mumbai',
+    metaTitle: 'Property Legal & MahaRERA Checks',
     metaDescription:
       'Coordinate RERA verification, title search reports, IOD/CC/OC review, and agreement-for-sale checks with qualified professionals before buying in Mumbai.',
     quickAnswer:

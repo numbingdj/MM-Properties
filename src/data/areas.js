@@ -4,9 +4,9 @@ export const AREAS = [
     name: 'Dahisar',
     corridor: 'Core Corridor',
     tagline: 'Gateway to Mumbai’s Western Suburbs with Metro Lines 2A & 7 interchange',
-    metaTitle: 'Real Estate Agent & Flats in Dahisar East & West, Mumbai',
+    metaTitle: 'Real Estate Agent & Flats in Dahisar',
     metaDescription:
-      'Looking for flats or a MahaRERA-registered real estate agent in Dahisar East & West? Visit our Dahisar (E) office or compare Metro 2A/7 projects, carpet area & legal checks.',
+      'Looking for flats or a MahaRERA real estate agent in Dahisar East & West? Visit our Dahisar (E) office for Metro 2A/7 projects, pricing & legal checks.',
     quickAnswer:
       'MM Properties is based directly in Dahisar (East) and assists homebuyers across Dahisar East and West. Dahisar connects Mumbai’s Western Suburbs via the Western Express Highway, Western Railway, and the Metro Line 2A & Line 7 interchange—buyers evaluate Dahisar East for highway/metro proximity and Dahisar West for quieter Link Road residential pockets.',
     eastVsWest: [
@@ -66,7 +66,7 @@ export const AREAS = [
     name: 'Borivali',
     corridor: 'Core Corridor',
     tagline: 'Established residential hub bordered by Sanjay Gandhi National Park & major transit',
-    metaTitle: 'Real Estate Agent & Flats in Borivali East & West, Mumbai',
+    metaTitle: 'Real Estate Agent & Flats in Borivali',
     metaDescription:
       'Compare flats or work with a MahaRERA real estate agent in Borivali East & West (IC Colony, Shimpoli, Magathane) with fair price & legal checks.',
     quickAnswer:
@@ -123,7 +123,7 @@ export const AREAS = [
     name: 'Kandivali',
     corridor: 'Core Corridor',
     tagline: 'Balanced East & West residential corridors anchored by Thakur Village, Mahavir Nagar & Charkop',
-    metaTitle: 'Real Estate Agent & Flats in Kandivali East & West, Mumbai',
+    metaTitle: 'Real Estate Agent & Flats in Kandivali',
     metaDescription:
       'Find flats with a MahaRERA real estate consultant in Kandivali East & West (Thakur Village, Mahavir Nagar, Charkop) with RERA & pricing checks.',
     quickAnswer:
@@ -175,7 +175,7 @@ export const AREAS = [
     name: 'Malad',
     corridor: 'Core Corridor',
     tagline: 'Commercial IT employment hub paired with established residential pockets',
-    metaTitle: 'Real Estate Agent & Flats in Malad East & West, Mumbai',
+    metaTitle: 'Real Estate Agent & Flats in Malad',
     metaDescription:
       'Shortlist and verify flats with a MahaRERA property consultant in Malad East & West near Mindspace, Evershine Nagar, Orlem & Rani Sati Marg.',
     quickAnswer:
@@ -227,7 +227,7 @@ export const AREAS = [
     name: 'Goregaon',
     corridor: 'Expansion Corridor',
     tagline: 'Corporate parks, Film City green edge & central Western Suburbs connectivity',
-    metaTitle: 'Real Estate Agent & Flats in Goregaon East & West, Mumbai',
+    metaTitle: 'Real Estate Agent & Flats in Goregaon',
     metaDescription:
       'Independent real estate advisory for flats in Goregaon East & West (NESCO, Gokuldham, Bangur Nagar) with RERA, legal and price verification.',
     quickAnswer:
@@ -278,7 +278,7 @@ export const AREAS = [
     name: 'Mira Road',
     corridor: 'Expansion Corridor',
     tagline: 'Value-oriented residential corridor expanding with Metro Line 9 connectivity',
-    metaTitle: 'Real Estate Agent & Flats in Mira Road East & West',
+    metaTitle: 'Real Estate Agent & Flats in Mira Road',
     metaDescription:
       'Compare flats with a MahaRERA real estate consultant in Mira Road East & West using OC/water verification, carpet-area checks & fair pricing.',
     quickAnswer:
@@ -329,7 +329,7 @@ export const AREAS = [
     name: 'Bhayander',
     corridor: 'Expansion Corridor',
     tagline: 'Value housing & station-adjacent communities in the northern Western corridor',
-    metaTitle: 'Real Estate Agent & Flats in Bhayander East & West',
+    metaTitle: 'Real Estate Agent & Flats in Bhayander',
     metaDescription:
       'Evaluate flats in Bhayander East & West with a MahaRERA property consultant—transparent OC checks, conveyance verification & price analysis.',
     quickAnswer:
@@ -380,7 +380,7 @@ export const AREAS = [
     name: 'Andheri West',
     corridor: 'Premium Corridor',
     tagline: 'Prime lifestyle, media & commercial hub linking Versova, Lokhandwala & DN Nagar',
-    metaTitle: 'Real Estate Agent & Flats in Andheri West, Mumbai',
+    metaTitle: 'Real Estate Agent & Flats in Andheri West',
     metaDescription:
       'Buyer-side real estate consultant for flats in Andheri West (Lokhandwala, Versova, DN Nagar) covering redevelopment audits, carpet efficiency & pricing.',
     quickAnswer:

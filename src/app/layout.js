@@ -10,11 +10,11 @@ export const metadata = {
     canonical: '/',
   },
   title: {
-    default: 'Real Estate Consultant & Agent in Dahisar, Borivali, Mumbai | MM Properties',
+    default: 'Real Estate Agent in Dahisar & Mumbai | MM Properties',
     template: '%s | MM Properties',
   },
   description:
-    'MahaRERA-registered real estate agent & buyer-side property consultant in Dahisar (E), Borivali, Kandivali, Malad & Goregaon. Compare flats, fair price checks & legal verification.',
+    'MahaRERA real estate agent & property consultant in Dahisar (E), Borivali, Kandivali, Malad & Goregaon. Compare flats, fair price checks & legal reviews.',
   keywords: [
     'property consultant Mumbai',
     'real estate agent Western Suburbs Mumbai',
@@ -36,9 +36,9 @@ export const metadata = {
     locale: 'en_IN',
     url: SITE_CONFIG.url,
     siteName: SITE_CONFIG.brandName,
-    title: 'Real Estate Consultant & Agent in Dahisar, Borivali, Mumbai | MM Properties',
+    title: 'Real Estate Agent in Dahisar & Mumbai | MM Properties',
     description:
-      'MahaRERA-registered real estate agent & buyer-side property consultant in Dahisar (E), Borivali, Kandivali, Malad & Goregaon. Compare flats, fair price checks & legal verification.',
+      'MahaRERA real estate agent & property consultant in Dahisar (E), Borivali, Kandivali, Malad & Goregaon. Compare flats, fair price checks & legal reviews.',
     images: [
       {
         url: SITE_CONFIG.ogImage,
@@ -50,9 +50,9 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Real Estate Consultant & Agent in Dahisar, Borivali, Mumbai | MM Properties',
+    title: 'Real Estate Agent in Dahisar & Mumbai | MM Properties',
     description:
-      'MahaRERA-registered real estate agent & property consultant across Dahisar, Borivali, Kandivali, Malad & Goregaon.',
+      'MahaRERA real estate agent & property consultant across Dahisar, Borivali, Kandivali, Malad & Goregaon.',
     images: [SITE_CONFIG.ogImage],
   },
   robots: {

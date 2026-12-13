@@ -185,7 +185,7 @@ export default function AreaPage({ params }) {
               <p>Get 3–5 handpicked options, carpet-area comparison, and MahaRERA due diligence from one dedicated advisor.</p>
             </div>
             <div className="cta-panel-actions">
-              <Link href={`/contact?area=${encodeURIComponent(area.name)}`} className="btn-primary">
+              <Link href={`/contact#area=${encodeURIComponent(area.name)}`} className="btn-primary">
                 Book {area.name} Consultation
               </Link>
               <a

@@ -6,9 +6,9 @@ import EmiCalculator from './EmiCalculator';
 import { buildWebApplicationJsonLd, buildFaqJsonLd } from '@/lib/seo/schema';
 
 export const metadata = {
-  title: 'Mumbai Home Loan EMI & Down Payment Calculator',
+  title: 'Mumbai EMI & Down Payment Calculator',
   description:
-    'Free home loan down payment and EMI calculator for Mumbai homebuyers. Estimate 10%–25% minimum down payment by RBI LTV slab, monthly EMI, and total interest.',
+    'Free Mumbai home loan down payment and EMI calculator. Estimate 10%–25% RBI LTV down payment slabs, monthly EMI, and total interest outflow.',
   alternates: { canonical: '/tools/home-loan-emi-calculator' },
 };
 
