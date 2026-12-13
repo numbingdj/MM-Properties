@@ -1,7 +1,7 @@
-import Link from 'next/link';
 import PageShell from '../components/PageShell';
 import Breadcrumbs from '../components/Breadcrumbs';
 import JsonLd from '../components/JsonLd';
+import GuidesCatalogClient from './GuidesCatalogClient';
 import { getAllGuidesAndBlogs } from '@/lib/store';
 import { buildCollectionPageJsonLd } from '@/lib/seo/schema';
 
@@ -37,22 +37,7 @@ export default async function GuidesHubPage() {
             </p>
           </div>
 
-          <div className="content-grid-2">
-            {guides.map((guide) => (
-              <article key={guide.slug} className="content-card">
-                <span className="section-badge" style={{ padding: 0, marginBottom: 0 }}>
-                  {guide.category} &bull; {guide.readTime}
-                </span>
-                <h2>{guide.title}</h2>
-                <p>{guide.metaDescription}</p>
-                <div style={{ marginTop: 'auto', paddingTop: '10px' }}>
-                  <Link href={`/guides/${guide.slug}`} className="btn-outline">
-                    Read Guide &rarr;
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
+          <GuidesCatalogClient guides={guides} />
         </div>
       </section>
     </PageShell>

@@ -8,8 +8,9 @@ import ConsultationForm from '@/app/components/ConsultationForm';
 import JsonLd from '@/app/components/JsonLd';
 import SharePropertyBar from '@/app/components/SharePropertyBar';
 import PropertyGallery from '@/app/flats/PropertyGallery';
+import FlatCostEstimator from '@/app/flats/FlatCostEstimator';
 import styles from '@/app/flats/flats.module.css';
-import { getFlatBySlug } from '@/lib/store';
+import { getFlatBySlug, getFlats } from '@/lib/store';
 import { SITE_CONFIG, absoluteUrl, buildOpenGraph, getWhatsAppUrl } from '@/lib/site-config';
 
 export const dynamic = 'force-dynamic';
@@ -44,8 +45,13 @@ export async function generateMetadata({ params }) {
 
 export default async function FlatDetailPage({ params }) {
   const { slug } = await params;
-  const flat = await getFlatBySlug(slug, { includeDrafts: false });
+  const [flat, allFlats] = await Promise.all([
+    getFlatBySlug(slug, { includeDrafts: false }),
+    getFlats({ includeDrafts: false }).catch(() => []),
+  ]);
   if (!flat) notFound();
+
+  const similarFlats = allFlats.filter((f) => f.slug !== flat.slug).slice(0, 3);
 
   const cover = flat.imageUrl || flat.galleryImages?.[0] || '';
   const allImages = Array.from(
@@ -227,6 +233,8 @@ export default async function FlatDetailPage({ params }) {
                 </div>
               </div>
 
+              <FlatCostEstimator priceLakhs={flat.priceLakhs} status={flat.status} />
+
               {/* Overview */}
               {flat.description && (
                 <div className="content-card">
@@ -294,7 +302,7 @@ export default async function FlatDetailPage({ params }) {
             </div>
 
             {/* Sidebar Enquiry Form */}
-            <div className="content-card" style={{ position: 'sticky', top: '96px' }}>
+            <div id="flat-enquiry-form" className="content-card" style={{ position: 'sticky', top: '96px' }}>
               <h2 style={{ fontSize: '22px', color: 'var(--primary)', marginBottom: '6px' }}>
                 Book a Site Visit or Price Check
               </h2>
@@ -307,6 +315,40 @@ export default async function FlatDetailPage({ params }) {
               />
             </div>
           </div>
+
+          {similarFlats.length > 0 && (
+            <div style={{ marginTop: '48px', paddingTop: '36px', borderTop: '1px solid var(--border)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
+                <h2 style={{ fontSize: '26px', color: 'var(--primary)' }}>Compare Other Verified Flats</h2>
+                <Link href="/flats" className="btn-outline" style={{ padding: '10px 18px', fontSize: '14px' }}>
+                  View All Flats &rarr;
+                </Link>
+              </div>
+              <div className="content-grid-3">
+                {similarFlats.map((item) => (
+                  <article key={item.id} className="content-card" style={{ gap: '8px' }}>
+                    <span className="section-badge" style={{ padding: 0, marginBottom: 0 }}>
+                      {item.bhk} &bull; {item.areaName}
+                    </span>
+                    <h3 style={{ fontSize: '18px', color: 'var(--primary)' }}>
+                      <Link href={`/flats/${item.slug}`}>{item.title}</Link>
+                    </h3>
+                    <div style={{ fontSize: '20px', fontWeight: 700, color: 'var(--secondary)' }}>
+                      {item.priceDisplay}
+                      <span style={{ fontSize: '12px', fontWeight: 500, color: 'var(--text-light)', marginLeft: '8px' }}>
+                        {item.carpetAreaSqft} sq.ft
+                      </span>
+                    </div>
+                    <div style={{ marginTop: 'auto', paddingTop: '8px' }}>
+                      <Link href={`/flats/${item.slug}`} style={{ fontSize: '13px', fontWeight: 700, color: 'var(--primary)' }}>
+                        Inspect Listing &rarr;
+                      </Link>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
     </PageShell>

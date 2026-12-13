@@ -6,6 +6,7 @@ import HowItWorks from './components/HowItWorks';
 import InlineCTA from './components/InlineCTA';
 import Services from './components/Services';
 import MumbaiLocations from './components/MumbaiLocations';
+import FeaturedFlats from './components/FeaturedFlats';
 import WhyChooseUs from './components/WhyChooseUs';
 import Testimonials from './components/Testimonials';
 import FAQ from './components/FAQ';
@@ -16,6 +17,8 @@ import WhatsAppFloat from './components/WhatsAppFloat';
 import JsonLd from './components/JsonLd';
 import { HOME_FAQS } from '@/data/areas';
 import { buildFaqJsonLd } from '@/lib/seo/schema';
+
+export const dynamic = 'force-dynamic';
 
 export default function Home() {
   return (
@@ -30,6 +33,7 @@ export default function Home() {
         <InlineCTA headline="Not sure where to begin? Start with a free property consultation" />
         <Services />
         <MumbaiLocations />
+        <FeaturedFlats />
         <WhyChooseUs />
         <InlineCTA headline="Ready to make a considered property decision?" variant="dark" />
         <Testimonials />

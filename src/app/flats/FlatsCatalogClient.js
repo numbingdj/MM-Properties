@@ -1,8 +1,8 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { FiMapPin, FiMaximize2, FiCheckCircle, FiSearch, FiArrowRight } from 'react-icons/fi';
+import { FiMapPin, FiMaximize2, FiCheckCircle, FiSearch, FiArrowRight, FiHeart } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import SharePropertyBar from '@/app/components/SharePropertyBar';
 import { getWhatsAppUrl } from '@/lib/site-config';
@@ -18,8 +18,32 @@ export default function FlatsCatalogClient({ initialFlats }) {
   const [search, setSearch] = useState('');
   const [areaFilter, setAreaFilter] = useState('All');
   const [bhkFilter, setBhkFilter] = useState('All');
+  const [budgetFilter, setBudgetFilter] = useState('All');
   const [statusFilter, setStatusFilter] = useState('All');
   const [sortBy, setSortBy] = useState('newest');
+  const [shortlistIds, setShortlistIds] = useState([]);
+  const [showShortlistOnly, setShowShortlistOnly] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('mm_shortlist') || '[]');
+      if (Array.isArray(saved)) setShortlistIds(saved);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const toggleShortlist = (id) => {
+    setShortlistIds((prev) => {
+      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
+      try {
+        localStorage.setItem('mm_shortlist', JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
 
   const areas = useMemo(() => {
     const set = new Set(initialFlats.map((f) => f.areaName).filter(Boolean));
@@ -27,13 +51,23 @@ export default function FlatsCatalogClient({ initialFlats }) {
   }, [initialFlats]);
 
   const bhkOptions = ['All', '1 BHK', '2 BHK', '3 BHK', '4 BHK'];
+  const budgetOptions = [
+    { value: 'All', label: 'Any Budget' },
+    { value: 'under-120', label: 'Under ₹1.20 Cr' },
+    { value: '120-180', label: '₹1.20 Cr – ₹1.80 Cr' },
+    { value: '180-plus', label: '₹1.80 Cr+' },
+  ];
   const statusOptions = ['All', 'Ready to Move', 'Under Construction', 'Resale'];
 
   const filtered = useMemo(() => {
     const list = initialFlats.filter((flat) => {
+      if (showShortlistOnly && !shortlistIds.includes(flat.id)) return false;
       if (areaFilter !== 'All' && flat.areaName !== areaFilter) return false;
       if (bhkFilter !== 'All' && flat.bhk !== bhkFilter) return false;
       if (statusFilter !== 'All' && flat.status !== statusFilter) return false;
+      if (budgetFilter === 'under-120' && (flat.priceLakhs || 0) >= 120) return false;
+      if (budgetFilter === '120-180' && ((flat.priceLakhs || 0) < 120 || (flat.priceLakhs || 0) > 180)) return false;
+      if (budgetFilter === '180-plus' && (flat.priceLakhs || 0) <= 180) return false;
       if (search.trim()) {
         const q = search.toLowerCase();
         const hay = `${flat.title} ${flat.locality} ${flat.areaName} ${flat.bhk} ${flat.reraId}`.toLowerCase();
@@ -52,7 +86,19 @@ export default function FlatsCatalogClient({ initialFlats }) {
       return [...list].sort((a, b) => (b.carpetAreaSqft || 0) - (a.carpetAreaSqft || 0));
     }
     return list;
-  }, [initialFlats, areaFilter, bhkFilter, statusFilter, search, sortBy]);
+  }, [initialFlats, areaFilter, bhkFilter, budgetFilter, statusFilter, search, sortBy, showShortlistOnly, shortlistIds]);
+
+  const shortlistedFlats = useMemo(
+    () => initialFlats.filter((f) => shortlistIds.includes(f.id)),
+    [initialFlats, shortlistIds]
+  );
+
+  const shortlistWhatsAppMsg =
+    shortlistedFlats.length > 0
+      ? `Hi MM Properties! Here is my shortlisted flats list:\n${shortlistedFlats
+          .map((f, i) => `${i + 1}. ${f.title} (${f.priceDisplay}, ${f.carpetAreaSqft} sq.ft)`)
+          .join('\n')}\nPlease share floor plans and site visit availability.`
+      : '';
 
   return (
     <div>
@@ -115,6 +161,22 @@ export default function FlatsCatalogClient({ initialFlats }) {
         </div>
 
         <div>
+          <label htmlFor="flat-budget" className={styles.filterLabel}>
+            Budget
+          </label>
+          <select
+            id="flat-budget"
+            value={budgetFilter}
+            onChange={(e) => setBudgetFilter(e.target.value)}
+            className={styles.filterSelect}
+          >
+            {budgetOptions.map((b) => (
+              <option key={b.value} value={b.value}>{b.label}</option>
+            ))}
+          </select>
+        </div>
+
+        <div>
           <label htmlFor="flat-status" className={styles.filterLabel}>
             Possession Status
           </label>
@@ -148,10 +210,44 @@ export default function FlatsCatalogClient({ initialFlats }) {
         </div>
       </div>
 
-      {/* Results Count */}
-      <p style={{ fontSize: '14px', color: 'var(--text-light)', marginBottom: '20px' }}>
-        Showing <strong>{filtered.length}</strong> MahaRERA-screened {filtered.length === 1 ? 'listing' : 'listings'}
-      </p>
+      {/* Results & Shortlist Strip */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '20px' }}>
+        <p style={{ fontSize: '14px', color: 'var(--text-light)' }}>
+          Showing <strong>{filtered.length}</strong> MahaRERA-screened {filtered.length === 1 ? 'listing' : 'listings'}
+        </p>
+
+        {shortlistedFlats.length > 0 && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={() => setShowShortlistOnly((s) => !s)}
+              className={styles.areaChip}
+              style={showShortlistOnly ? { background: 'var(--secondary)', borderColor: 'var(--secondary)', color: '#fff' } : undefined}
+            >
+              <FiHeart style={{ display: 'inline', marginRight: '5px' }} />
+              {showShortlistOnly ? `Showing Shortlist (${shortlistedFlats.length})` : `Shortlisted (${shortlistedFlats.length})`}
+            </button>
+            <a
+              href={getWhatsAppUrl(shortlistWhatsAppMsg)}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '8px 14px',
+                borderRadius: '999px',
+                background: '#25d366',
+                color: '#fff',
+                fontSize: '13px',
+                fontWeight: 700,
+              }}
+            >
+              <FaWhatsapp size={15} /> Send Shortlist on WhatsApp
+            </a>
+          </div>
+        )}
+      </div>
 
       {filtered.length === 0 ? (
         <div className="content-card" style={{ textAlign: 'center', padding: '52px 24px' }}>
@@ -168,7 +264,9 @@ export default function FlatsCatalogClient({ initialFlats }) {
               setSearch('');
               setAreaFilter('All');
               setBhkFilter('All');
+              setBudgetFilter('All');
               setStatusFilter('All');
+              setShowShortlistOnly(false);
               setSortBy('newest');
             }}
           >
@@ -225,12 +323,33 @@ export default function FlatsCatalogClient({ initialFlats }) {
                       )}
                     </div>
 
-                    <SharePropertyBar
-                      variant="compact"
-                      title={flat.title}
-                      path={`/flats/${flat.slug}`}
-                      summary={`${flat.bhk} in ${flat.locality || flat.areaName} (${flat.carpetAreaSqft} sq.ft) — ${flat.priceDisplay}`}
-                    />
+                    <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+                      <button
+                        type="button"
+                        onClick={() => toggleShortlist(flat.id)}
+                        aria-label={shortlistIds.includes(flat.id) ? `Remove ${flat.title} from shortlist` : `Save ${flat.title} to shortlist`}
+                        title={shortlistIds.includes(flat.id) ? 'Saved to shortlist' : 'Save to shortlist'}
+                        style={{
+                          width: '34px',
+                          height: '34px',
+                          borderRadius: '999px',
+                          background: shortlistIds.includes(flat.id) ? '#c86440' : 'rgba(255, 255, 255, 0.92)',
+                          color: shortlistIds.includes(flat.id) ? '#fff' : '#18312d',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          boxShadow: '0 2px 10px rgba(0,0,0,0.16)',
+                        }}
+                      >
+                        <FiHeart size={15} fill={shortlistIds.includes(flat.id) ? '#fff' : 'none'} />
+                      </button>
+                      <SharePropertyBar
+                        variant="compact"
+                        title={flat.title}
+                        path={`/flats/${flat.slug}`}
+                        summary={`${flat.bhk} in ${flat.locality || flat.areaName} (${flat.carpetAreaSqft} sq.ft) — ${flat.priceDisplay}`}
+                      />
+                    </div>
                   </div>
 
                   <div className={styles.cardMediaBottom}>

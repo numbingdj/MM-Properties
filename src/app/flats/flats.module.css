@@ -35,7 +35,7 @@
   padding: 18px 20px;
   margin-bottom: 24px;
   display: grid;
-  grid-template-columns: 1.4fr repeat(3, minmax(150px, 1fr));
+  grid-template-columns: 1.4fr repeat(4, minmax(135px, 1fr));
   gap: 12px;
   align-items: end;
 }
