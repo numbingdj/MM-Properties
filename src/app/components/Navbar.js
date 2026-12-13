@@ -9,6 +9,7 @@ import { SITE_CONFIG, getWhatsAppUrl } from '@/lib/site-config';
 import styles from './Navbar.module.css';
 
 const navLinks = [
+  { label: 'Flats', href: '/flats' },
   { label: 'Areas', href: '/areas' },
   { label: 'Services', href: '/services' },
   { label: 'Tools', href: '/tools' },

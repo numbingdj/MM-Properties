@@ -2,8 +2,10 @@ import Link from 'next/link';
 import PageShell from '../components/PageShell';
 import Breadcrumbs from '../components/Breadcrumbs';
 import JsonLd from '../components/JsonLd';
-import { GUIDES } from '@/data/guides';
+import { getAllGuidesAndBlogs } from '@/lib/store';
 import { buildCollectionPageJsonLd } from '@/lib/seo/schema';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: 'Mumbai Home-Buying Guides & Checklists',
@@ -12,12 +14,13 @@ export const metadata = {
   alternates: { canonical: '/guides' },
 };
 
-export default function GuidesHubPage() {
+export default async function GuidesHubPage() {
+  const guides = await getAllGuidesAndBlogs();
   const schema = buildCollectionPageJsonLd({
     name: 'Mumbai Home-Buying Guides',
     description: metadata.description,
     path: '/guides',
-    items: GUIDES.map((g) => ({ name: g.title, path: `/guides/${g.slug}` })),
+    items: guides.map((g) => ({ name: g.title, path: `/guides/${g.slug}` })),
   });
 
   return (
@@ -35,7 +38,7 @@ export default function GuidesHubPage() {
           </div>
 
           <div className="content-grid-2">
-            {GUIDES.map((guide) => (
+            {guides.map((guide) => (
               <article key={guide.slug} className="content-card">
                 <span className="section-badge" style={{ padding: 0, marginBottom: 0 }}>
                   {guide.category} &bull; {guide.readTime}

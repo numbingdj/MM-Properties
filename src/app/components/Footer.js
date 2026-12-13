@@ -51,6 +51,9 @@ export default function Footer() {
           <div className={styles.linksCol}>
             <h3 className={styles.linksTitle}>Advisory &amp; Tools</h3>
             <ul className={styles.linksList}>
+              <li>
+                <Link href="/flats">Curated Flats</Link>
+              </li>
               {SERVICES.map((service) => (
                 <li key={service.slug}>
                   <Link href={`/services/${service.slug}`}>{service.title}</Link>

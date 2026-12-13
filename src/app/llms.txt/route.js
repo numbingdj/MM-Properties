@@ -24,6 +24,7 @@ export function GET() {
     '',
     '## Core Pages',
     `- [Home](${SITE_CONFIG.url}/)`,
+    `- [Curated Flats](${SITE_CONFIG.url}/flats)`,
     `- [About & MahaRERA Verification](${SITE_CONFIG.url}/about)`,
     `- [Book a Consultation](${SITE_CONFIG.url}/contact)`,
     '',

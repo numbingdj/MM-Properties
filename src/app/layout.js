@@ -67,7 +67,14 @@ export const metadata = {
     },
   },
   icons: {
-    icon: SITE_CONFIG.logoPath,
+    icon: [
+      { url: '/favicon.ico', sizes: '32x32' },
+      { url: SITE_CONFIG.logoPath, type: 'image/svg+xml' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: [
+      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
   },
 };
 

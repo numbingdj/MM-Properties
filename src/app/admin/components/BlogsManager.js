@@ -1,0 +1,357 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import { FiPlus, FiEdit2, FiTrash2, FiExternalLink, FiEye, FiEyeOff } from 'react-icons/fi';
+import ImageUploader from './ImageUploader';
+import styles from '../admin.module.css';
+
+const CATEGORIES = [
+  'Market Insights',
+  'Legal & Compliance',
+  'Costs & Finance',
+  'Locality Guide',
+  'Buyer Checklist',
+  'Redevelopment',
+];
+
+const EMPTY_BLOG = {
+  title: '',
+  shortTitle: '',
+  category: 'Market Insights',
+  readTime: '5 min read',
+  quickAnswer: '',
+  metaDescription: '',
+  keywordsText: '',
+  coverImage: '',
+  body: `## Key Takeaways for Mumbai Homebuyers\n\nWrite your main analysis here.\n\n- First actionable point\n- Second actionable point\n\n## What to Check Before Booking\n\nAdd legal, RERA, or pricing verification steps.`,
+  published: true,
+};
+
+export default function BlogsManager({ blogs, onRefresh }) {
+  const [showForm, setShowForm] = useState(false);
+  const [editingId, setEditingId] = useState(null);
+  const [form, setForm] = useState(EMPTY_BLOG);
+  const [preview, setPreview] = useState(false);
+  const [search, setSearch] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [feedback, setFeedback] = useState('');
+
+  const openCreate = () => {
+    setEditingId(null);
+    setForm(EMPTY_BLOG);
+    setPreview(false);
+    setShowForm(true);
+    setFeedback('');
+  };
+
+  const openEdit = (blog) => {
+    setEditingId(blog.id);
+    setForm({
+      title: blog.title || '',
+      shortTitle: blog.shortTitle || '',
+      category: blog.category || 'Market Insights',
+      readTime: blog.readTime || '5 min read',
+      quickAnswer: blog.quickAnswer || '',
+      metaDescription: blog.metaDescription || '',
+      keywordsText: (blog.keywords || []).join(', '),
+      coverImage: blog.coverImage || '',
+      body: blog.body || '',
+      published: blog.published !== false,
+    });
+    setPreview(false);
+    setShowForm(true);
+    setFeedback('');
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setSaving(true);
+    setFeedback('');
+
+    const payload = {
+      title: form.title,
+      shortTitle: form.shortTitle || form.title.slice(0, 48),
+      category: form.category,
+      readTime: form.readTime,
+      quickAnswer: form.quickAnswer,
+      metaTitle: form.title.slice(0, 65),
+      metaDescription: form.metaDescription || form.quickAnswer || form.title,
+      keywords: form.keywordsText.split(',').map((s) => s.trim()).filter(Boolean),
+      coverImage: form.coverImage,
+      body: form.body,
+      published: form.published,
+    };
+
+    try {
+      const url = editingId ? `/api/admin/blogs/${editingId}` : '/api/admin/blogs';
+      const method = editingId ? 'PATCH' : 'POST';
+      const res = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setFeedback(data.error || 'Could not save blog post.');
+      } else {
+        setShowForm(false);
+        setEditingId(null);
+        setForm(EMPTY_BLOG);
+        await onRefresh();
+      }
+    } catch {
+      setFeedback('Network error while saving blog.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const togglePublished = async (blog) => {
+    await fetch(`/api/admin/blogs/${blog.id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ published: !(blog.published !== false) }),
+    });
+    await onRefresh();
+  };
+
+  const handleDelete = async (blog) => {
+    if (!window.confirm(`Delete blog "${blog.title}"?`)) return;
+    await fetch(`/api/admin/blogs/${blog.id}`, { method: 'DELETE' });
+    await onRefresh();
+  };
+
+  const filtered = blogs.filter((b) => {
+    if (!search.trim()) return true;
+    const q = search.toLowerCase();
+    return `${b.title} ${b.category}`.toLowerCase().includes(q);
+  });
+
+  return (
+    <div>
+      <div className={styles.headerRow}>
+        <div>
+          <h1 className={styles.pageTitle}>Blogs & Buyer Guides</h1>
+          <p className={styles.pageSub}>
+            Publish SEO-ready articles that appear immediately on /guides alongside core MM Properties guides.
+          </p>
+        </div>
+        <button
+          type="button"
+          className="btn-primary"
+          onClick={showForm ? () => setShowForm(false) : openCreate}
+          style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+        >
+          <FiPlus /> {showForm ? 'Close Editor' : 'Write New Blog'}
+        </button>
+      </div>
+
+      {showForm && (
+        <form onSubmit={handleSubmit} className={styles.panel}>
+          <div className={styles.panelHeader}>
+            <h2 className={styles.panelTitle}>{editingId ? 'Edit Blog Post' : 'Write a New Blog Post'}</h2>
+            <button type="button" className={styles.iconBtn} onClick={() => setPreview(!preview)}>
+              {preview ? 'Back to Editor' : 'Preview Article'}
+            </button>
+          </div>
+
+          {preview ? (
+            <div style={{ padding: '16px', background: 'var(--bg)', borderRadius: '12px', border: '1px solid var(--border-light)' }}>
+              <span className={`${styles.badge} ${styles.badgeGold}`} style={{ marginBottom: '10px' }}>
+                {form.category} &bull; {form.readTime}
+              </span>
+              <h2 style={{ fontSize: '26px', color: 'var(--primary)', marginBottom: '12px' }}>
+                {form.title || 'Untitled Blog Post'}
+              </h2>
+              {form.quickAnswer && (
+                <div className="quick-answer" style={{ marginBottom: '18px' }}>
+                  <span className="quick-answer-label">Quick Answer</span>
+                  <p>{form.quickAnswer}</p>
+                </div>
+              )}
+              <div style={{ display: 'grid', gap: '10px', whiteSpace: 'pre-wrap', lineHeight: 1.7 }}>
+                {form.body}
+              </div>
+            </div>
+          ) : (
+            <div className={styles.formGrid}>
+              <div className={`${styles.field} ${styles.fieldFull}`}>
+                <label className={styles.label}>Blog Title *</label>
+                <input
+                  className={styles.input}
+                  required
+                  value={form.title}
+                  onChange={(e) => setForm({ ...form, title: e.target.value })}
+                  placeholder="e.g., Borivali West vs Kandivali West: Where Should Families Buy in 2026?"
+                />
+              </div>
+
+              <div className={styles.field}>
+                <label className={styles.label}>Category</label>
+                <select className={styles.select} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>
+                  {CATEGORIES.map((c) => (
+                    <option key={c} value={c}>{c}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div className={styles.field}>
+                <label className={styles.label}>Read Time</label>
+                <input
+                  className={styles.input}
+                  value={form.readTime}
+                  onChange={(e) => setForm({ ...form, readTime: e.target.value })}
+                  placeholder="e.g., 5 min read"
+                />
+              </div>
+
+              <div className={styles.field}>
+                <label className={styles.label}>Keywords (comma-separated)</label>
+                <input
+                  className={styles.input}
+                  value={form.keywordsText}
+                  onChange={(e) => setForm({ ...form, keywordsText: e.target.value })}
+                  placeholder="Borivali flats, Kandivali real estate"
+                />
+              </div>
+
+              <div className={`${styles.field} ${styles.fieldFull}`}>
+                <label className={styles.label}>Quick Answer (Highlighted Summary Box)</label>
+                <textarea
+                  className={styles.textarea}
+                  style={{ minHeight: '72px' }}
+                  value={form.quickAnswer}
+                  onChange={(e) => setForm({ ...form, quickAnswer: e.target.value })}
+                  placeholder="2–3 sentence direct summary shown at the top of the article..."
+                />
+              </div>
+
+              <div className={`${styles.field} ${styles.fieldFull}`}>
+                <label className={styles.label}>SEO Meta Description</label>
+                <input
+                  className={styles.input}
+                  value={form.metaDescription}
+                  onChange={(e) => setForm({ ...form, metaDescription: e.target.value })}
+                  placeholder="140–160 char description for Google search results"
+                />
+              </div>
+
+              <div className={`${styles.field} ${styles.fieldFull}`}>
+                <ImageUploader
+                  label="Blog Cover Image (optional)"
+                  images={form.coverImage ? [form.coverImage] : []}
+                  multiple={false}
+                  onChange={(imgs) => setForm({ ...form, coverImage: imgs[0] || '' })}
+                />
+              </div>
+
+              <div className={`${styles.field} ${styles.fieldFull}`}>
+                <label className={styles.label}>Article Body * (Use ## for Headings and - for Bullet Lists)</label>
+                <textarea
+                  className={styles.textarea}
+                  required
+                  style={{ minHeight: '240px', fontFamily: 'monospace', fontSize: '13px' }}
+                  value={form.body}
+                  onChange={(e) => setForm({ ...form, body: e.target.value })}
+                />
+              </div>
+
+              <div className={styles.field} style={{ flexDirection: 'row', alignItems: 'center', gap: '10px' }}>
+                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '14px', fontWeight: 600 }}>
+                  <input
+                    type="checkbox"
+                    checked={form.published}
+                    onChange={(e) => setForm({ ...form, published: e.target.checked })}
+                  />
+                  Publish immediately to /guides
+                </label>
+              </div>
+            </div>
+          )}
+
+          {feedback && <p style={{ color: '#b42318', fontSize: '13px', marginTop: '12px' }}>{feedback}</p>}
+
+          <div style={{ display: 'flex', gap: '10px', marginTop: '18px' }}>
+            <button type="submit" disabled={saving} className="btn-primary">
+              {saving ? 'Saving...' : editingId ? 'Update Blog' : 'Publish Blog'}
+            </button>
+            <button type="button" className="btn-outline" onClick={() => setShowForm(false)}>
+              Cancel
+            </button>
+          </div>
+        </form>
+      )}
+
+      {/* Blogs List */}
+      <div className={styles.panel}>
+        <div className={styles.panelHeader}>
+          <h2 className={styles.panelTitle}>Published & Draft Blog Posts ({filtered.length})</h2>
+          <input
+            className={styles.input}
+            style={{ maxWidth: '280px' }}
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search blogs..."
+          />
+        </div>
+
+        <div className={styles.tableWrap}>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Views</th>
+                <th>Updated</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filtered.length === 0 ? (
+                <tr>
+                  <td colSpan={6} style={{ color: 'var(--text-light)' }}>No blog posts found.</td>
+                </tr>
+              ) : (
+                filtered.map((blog) => (
+                  <tr key={blog.id}>
+                    <td>
+                      <div style={{ fontWeight: 600, color: 'var(--primary)' }}>{blog.title}</div>
+                      <div style={{ fontSize: '12px', color: 'var(--text-light)' }}>/guides/{blog.slug}</div>
+                    </td>
+                    <td>{blog.category}</td>
+                    <td>
+                      <span className={`${styles.badge} ${blog.published !== false ? styles.badgeGreen : styles.badgeMuted}`}>
+                        {blog.published !== false ? 'Published' : 'Draft'}
+                      </span>
+                    </td>
+                    <td><strong>{blog.views || 0}</strong></td>
+                    <td style={{ fontSize: '13px', color: 'var(--text-light)' }}>{blog.dateModified || blog.datePublished}</td>
+                    <td>
+                      <div className={styles.actionRow}>
+                        <Link href={`/guides/${blog.slug}`} target="_blank" className={styles.iconBtn}>
+                          <FiExternalLink /> View
+                        </Link>
+                        <button type="button" className={styles.iconBtn} onClick={() => openEdit(blog)}>
+                          <FiEdit2 /> Edit
+                        </button>
+                        <button type="button" className={styles.iconBtn} onClick={() => togglePublished(blog)}>
+                          {blog.published !== false ? <FiEyeOff /> : <FiEye />}
+                          {blog.published !== false ? 'Unpublish' : 'Publish'}
+                        </button>
+                        <button type="button" className={`${styles.iconBtn} ${styles.iconBtnDanger}`} onClick={() => handleDelete(blog)}>
+                          <FiTrash2 />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}

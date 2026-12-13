@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { SITE_CONFIG } from '@/lib/site-config';
+import { recordLead } from '@/lib/store';
 
 const MAX_BODY_SIZE = 16 * 1024;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
@@ -98,8 +99,20 @@ export async function POST(request) {
     const recipient = process.env.LEAD_NOTIFICATION_EMAIL || SITE_CONFIG.email;
     const fromEmail = process.env.RESEND_FROM_EMAIL || `${SITE_CONFIG.brandName} <leads@mmproperty.in>`;
 
+    await recordLead({
+      name,
+      phone,
+      email,
+      location,
+      budget,
+      bhk,
+      timeline,
+      source,
+      flatSlug: cleanField(body.flatSlug, 120),
+    }).catch((err) => console.error('Failed to record lead in store:', err));
+
     if (!apiKey) {
-      return NextResponse.json({ error: 'Email notifications are not configured yet.' }, { status: 503 });
+      return NextResponse.json({ ok: true, stored: true });
     }
 
     const submittedAt = new Date().toISOString();

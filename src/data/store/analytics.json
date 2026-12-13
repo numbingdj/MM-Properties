@@ -1,0 +1,135 @@
+{
+  "totalViews": 1411,
+  "totalLeads": 55,
+  "totalWhatsappClicks": 78,
+  "daily": [
+    {
+      "date": "2026-11-30",
+      "views": 64,
+      "leads": 2,
+      "whatsappClicks": 3
+    },
+    {
+      "date": "2026-12-01",
+      "views": 72,
+      "leads": 3,
+      "whatsappClicks": 4
+    },
+    {
+      "date": "2026-12-02",
+      "views": 69,
+      "leads": 2,
+      "whatsappClicks": 3
+    },
+    {
+      "date": "2026-12-03",
+      "views": 85,
+      "leads": 4,
+      "whatsappClicks": 6
+    },
+    {
+      "date": "2026-12-04",
+      "views": 91,
+      "leads": 3,
+      "whatsappClicks": 4
+    },
+    {
+      "date": "2026-12-05",
+      "views": 78,
+      "leads": 2,
+      "whatsappClicks": 3
+    },
+    {
+      "date": "2026-12-06",
+      "views": 102,
+      "leads": 5,
+      "whatsappClicks": 7
+    },
+    {
+      "date": "2026-12-07",
+      "views": 114,
+      "leads": 4,
+      "whatsappClicks": 6
+    },
+    {
+      "date": "2026-12-08",
+      "views": 96,
+      "leads": 3,
+      "whatsappClicks": 4
+    },
+    {
+      "date": "2026-12-09",
+      "views": 108,
+      "leads": 5,
+      "whatsappClicks": 7
+    },
+    {
+      "date": "2026-12-10",
+      "views": 121,
+      "leads": 6,
+      "whatsappClicks": 8
+    },
+    {
+      "date": "2026-12-11",
+      "views": 134,
+      "leads": 5,
+      "whatsappClicks": 7
+    },
+    {
+      "date": "2026-12-12",
+      "views": 128,
+      "leads": 4,
+      "whatsappClicks": 6
+    },
+    {
+      "date": "2026-12-13",
+      "views": 149,
+      "leads": 7,
+      "whatsappClicks": 10
+    }
+  ],
+  "sections": {
+    "Home": 412,
+    "Flats": 341,
+    "Guides": 289,
+    "Areas": 214,
+    "Tools": 147
+  },
+  "recentEvents": [
+    {
+      "id": "evt-1797173038244-qmu",
+      "type": "page_view",
+      "path": "/flats",
+      "title": "Verified Flats for Sale in Dahisar, Borivali & Western Suburbs | MM Properties",
+      "timestamp": "2026-12-13T14:43:58.244Z"
+    },
+    {
+      "id": "evt-1797173018191-440",
+      "type": "page_view",
+      "path": "/flats/new-flat-in-dahisar",
+      "title": "New flat in dahisar — 1.5 Cr | MM Properties",
+      "timestamp": "2026-12-13T14:43:38.191Z"
+    },
+    {
+      "id": "evt-1797172754651-sf1",
+      "type": "page_view",
+      "path": "/flats/test-2-bhk-verification-flat",
+      "title": "Test Flat",
+      "timestamp": "2026-12-13T14:39:14.651Z"
+    },
+    {
+      "id": "evt-seed-1",
+      "type": "page_view",
+      "path": "/flats/2-bhk-near-dahisar-east-metro-station",
+      "title": "2 BHK Corner Flat Near Dahisar East Metro & WEH",
+      "timestamp": "2026-12-13T14:14:14.648Z"
+    },
+    {
+      "id": "evt-seed-2",
+      "type": "whatsapp_click",
+      "path": "/flats/3-bhk-ic-colony-borivali-west",
+      "title": "WhatsApp Enquiry: 3 BHK I.C. Colony",
+      "timestamp": "2026-12-13T13:04:14.648Z"
+    }
+  ]
+}

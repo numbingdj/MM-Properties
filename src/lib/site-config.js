@@ -43,7 +43,16 @@ export function absoluteUrl(path = '/') {
   return `${SITE_CONFIG.url}${path.startsWith('/') ? path : `/${path}`}`;
 }
 
-export function buildOpenGraph({ title, description, path, type = 'website', publishedTime, modifiedTime }) {
+export function buildOpenGraph({
+  title,
+  description,
+  path,
+  type = 'website',
+  publishedTime,
+  modifiedTime,
+  image,
+}) {
+  const ogImageUrl = image ? absoluteUrl(image) : absoluteUrl(SITE_CONFIG.ogImage);
   const og = {
     type,
     locale: 'en_IN',
@@ -53,7 +62,7 @@ export function buildOpenGraph({ title, description, path, type = 'website', pub
     description,
     images: [
       {
-        url: SITE_CONFIG.ogImage,
+        url: ogImageUrl,
         width: 1200,
         height: 630,
         alt: title,

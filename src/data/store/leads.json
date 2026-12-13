@@ -1,0 +1,26 @@
+[
+  {
+    "id": "lead-seed-1",
+    "name": "Rohan Deshmukh",
+    "phone": "9820411223",
+    "email": "rohan.d@example.com",
+    "location": "Dahisar",
+    "budget": "₹1.2 Cr – ₹1.5 Cr",
+    "bhk": "2 BHK",
+    "timeline": "Within 3 months",
+    "source": "flat-detail",
+    "createdAt": "2026-12-13T10:39:14.679Z"
+  },
+  {
+    "id": "lead-seed-2",
+    "name": "Sneha Kulkarni",
+    "phone": "9819554321",
+    "email": "sneha.k@example.com",
+    "location": "Borivali",
+    "budget": "₹2.0 Cr – ₹2.5 Cr",
+    "bhk": "3 BHK",
+    "timeline": "Immediate",
+    "source": "home-hero",
+    "createdAt": "2026-12-12T16:39:14.679Z"
+  }
+]

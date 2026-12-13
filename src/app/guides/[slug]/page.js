@@ -3,18 +3,18 @@ import { notFound } from 'next/navigation';
 import PageShell from '@/app/components/PageShell';
 import Breadcrumbs from '@/app/components/Breadcrumbs';
 import JsonLd from '@/app/components/JsonLd';
-import { GUIDES, GUIDES_BY_SLUG } from '@/data/guides';
+import SharePropertyBar from '@/app/components/SharePropertyBar';
+import { getGuideOrBlogBySlug } from '@/lib/store';
 import { AREAS_BY_SLUG } from '@/data/areas';
 import { SERVICES_BY_SLUG } from '@/data/services';
 import { buildArticleJsonLd, buildFaqJsonLd } from '@/lib/seo/schema';
 import { SITE_CONFIG, buildOpenGraph, getWhatsAppUrl } from '@/lib/site-config';
 
-export function generateStaticParams() {
-  return GUIDES.map((guide) => ({ slug: guide.slug }));
-}
+export const dynamic = 'force-dynamic';
 
-export function generateMetadata({ params }) {
-  const guide = GUIDES_BY_SLUG[params.slug];
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const guide = await getGuideOrBlogBySlug(slug);
   if (!guide) return {};
   return {
     title: guide.metaTitle,
@@ -28,12 +28,14 @@ export function generateMetadata({ params }) {
       type: 'article',
       publishedTime: guide.datePublished,
       modifiedTime: guide.dateModified,
+      image: guide.coverImage || SITE_CONFIG.ogImage,
     }),
   };
 }
 
-export default function GuideDetailPage({ params }) {
-  const guide = GUIDES_BY_SLUG[params.slug];
+export default async function GuideDetailPage({ params }) {
+  const { slug } = await params;
+  const guide = await getGuideOrBlogBySlug(slug);
   if (!guide) notFound();
 
   const relatedAreas = guide.relatedAreas.map((slug) => AREAS_BY_SLUG[slug]).filter(Boolean);
@@ -73,12 +75,31 @@ export default function GuideDetailPage({ params }) {
             <p className="section-subtitle" style={{ maxWidth: '100%' }}>
               Prepared by {SITE_CONFIG.brandName} ({SITE_CONFIG.mahareraLabel}) &bull; Updated {guide.dateModified}
             </p>
+            <div style={{ marginTop: '14px' }}>
+              <SharePropertyBar
+                variant="bar"
+                title={guide.title}
+                path={`/guides/${guide.slug}`}
+                summary={guide.metaDescription}
+              />
+            </div>
           </header>
 
           <div className="quick-answer">
             <span className="quick-answer-label">Quick Answer</span>
             <p>{guide.quickAnswer}</p>
           </div>
+
+          {guide.coverImage && (
+            <div style={{ borderRadius: '14px', overflow: 'hidden', marginBottom: '28px', maxHeight: '380px' }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={guide.coverImage}
+                alt={guide.title}
+                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              />
+            </div>
+          )}
 
           <article style={{ display: 'grid', gap: '32px' }}>
             {guide.sections.map((section) => (
