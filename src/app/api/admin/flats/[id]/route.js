@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { isAdminAuthenticated } from '@/lib/admin-auth';
 import { deleteFlat, updateFlat } from '@/lib/store';
 
@@ -14,6 +15,11 @@ export async function PATCH(request, { params }) {
     if (!flat) {
       return NextResponse.json({ error: 'Flat not found.' }, { status: 404 });
     }
+    revalidatePath('/');
+    revalidatePath('/flats');
+    revalidatePath(`/flats/${flat.slug}`);
+    revalidatePath(`/areas/${flat.areaSlug}`);
+    revalidatePath('/sitemap.xml');
     return NextResponse.json({ flat });
   } catch (error) {
     console.error('Failed to update flat:', error);
@@ -31,5 +37,9 @@ export async function DELETE(_request, { params }) {
   if (!deleted) {
     return NextResponse.json({ error: 'Flat not found.' }, { status: 404 });
   }
+  revalidatePath('/');
+  revalidatePath('/flats');
+  revalidatePath('/areas/[slug]', 'page');
+  revalidatePath('/sitemap.xml');
   return NextResponse.json({ ok: true });
 }

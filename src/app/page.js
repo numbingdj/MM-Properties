@@ -18,7 +18,7 @@ import JsonLd from './components/JsonLd';
 import { HOME_FAQS } from '@/data/areas';
 import { buildFaqJsonLd } from '@/lib/seo/schema';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export default function Home() {
   return (

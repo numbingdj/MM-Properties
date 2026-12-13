@@ -63,9 +63,9 @@ export const GUIDES = [
     readTime: '6 min read',
     datePublished: '2026-12-12',
     dateModified: '2026-12-12',
-    metaTitle: 'Mumbai Stamp Duty & GST Rates (2026)',
+    metaTitle: 'Mumbai Stamp Duty & Registration Charges 2026 (5% vs 6% + GST)',
     metaDescription:
-      'Check 2026 Mumbai stamp duty (6% male/joint vs 5% sole female), ₹30,000 registration cap, ₹1 Cr–₹1.5 Cr cost examples, and GST rules.',
+      '2026 Mumbai stamp duty rates (6% male/joint, 5% sole female), ₹30,000 registration cap, 0% GST on OC flats, and ₹1 Cr–₹1.5 Cr examples.',
     quickAnswer:
       'In Mumbai (BMC jurisdiction), residential property purchases attract Maharashtra Stamp Duty (typically 6% for male buyers and 5% for sole female buyers, subject to prevailing state notifications and surcharges), a registration fee capped at ₹30,000 for properties above ₹30 lakh, and GST (1% affordable / 5% non-affordable without ITC) only on under-construction units without an Occupation Certificate.',
     keywords: ['Mumbai stamp duty 2026', 'Maharashtra registration fee Mumbai', 'GST on under construction flat Mumbai'],

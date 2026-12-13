@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { isAdminAuthenticated } from '@/lib/admin-auth';
 import { createBlog, getBlogs } from '@/lib/store';
 
@@ -25,6 +26,9 @@ export async function POST(request) {
     }
 
     const blog = await createBlog(body);
+    revalidatePath('/guides');
+    revalidatePath(`/guides/${blog.slug}`);
+    revalidatePath('/sitemap.xml');
     return NextResponse.json({ blog }, { status: 201 });
   } catch (error) {
     console.error('Failed to create blog:', error);

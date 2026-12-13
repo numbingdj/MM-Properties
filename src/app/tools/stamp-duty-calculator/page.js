@@ -6,9 +6,9 @@ import StampDutyCalculator from './StampDutyCalculator';
 import { buildWebApplicationJsonLd, buildFaqJsonLd } from '@/lib/seo/schema';
 
 export const metadata = {
-  title: 'Mumbai Stamp Duty & GST Calculator 2026',
+  title: 'Mumbai Stamp Duty & Registration Calculator 2026 (5% vs 6% + GST)',
   description:
-    'Calculate Mumbai stamp duty (6% standard vs 5% sole female), ₹30,000 registration cap, and GST on under-construction or OC-ready flats.',
+    'Calculate exact 2026 Mumbai stamp duty (6% male/joint vs 5% sole female), ₹30,000 registration fee cap, and 0%–5% GST on ready or under-construction flats.',
   alternates: { canonical: '/tools/stamp-duty-calculator' },
 };
 

@@ -4,7 +4,10 @@ import PageShell from '@/app/components/PageShell';
 import Breadcrumbs from '@/app/components/Breadcrumbs';
 import JsonLd from '@/app/components/JsonLd';
 import { AREAS, AREAS_BY_SLUG } from '@/data/areas';
+import { getFlats } from '@/lib/store';
 import { buildServiceJsonLd, buildFaqJsonLd } from '@/lib/seo/schema';
+
+export const revalidate = 60;
 import { buildOpenGraph, getWhatsAppUrl } from '@/lib/site-config';
 
 export function generateStaticParams() {
@@ -26,10 +29,12 @@ export function generateMetadata({ params }) {
   };
 }
 
-export default function AreaPage({ params }) {
+export default async function AreaPage({ params }) {
   const area = AREAS_BY_SLUG[params.slug];
   if (!area) notFound();
 
+  const allFlats = await getFlats({ includeDrafts: false }).catch(() => []);
+  const areaFlats = allFlats.filter((f) => f.areaSlug === area.slug).slice(0, 3);
   const nearbyAreas = area.nearbySlugs.map((slug) => AREAS_BY_SLUG[slug]).filter(Boolean);
 
   return (
@@ -96,6 +101,42 @@ export default function AreaPage({ params }) {
             </table>
           </div>
 
+          {areaFlats.length > 0 && (
+            <section style={{ marginBottom: '40px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '16px' }}>
+                <h2 style={{ fontSize: '28px', color: 'var(--primary)' }}>
+                  Available Verified Flats in {area.name}
+                </h2>
+                <Link href="/flats" className="btn-outline" style={{ padding: '10px 18px', fontSize: '14px' }}>
+                  Browse All Flats &rarr;
+                </Link>
+              </div>
+              <div className="content-grid-3">
+                {areaFlats.map((flat) => (
+                  <article key={flat.id} className="content-card" style={{ gap: '8px' }}>
+                    <span className="section-badge" style={{ padding: 0, marginBottom: 0 }}>
+                      {flat.bhk} &bull; {flat.status}
+                    </span>
+                    <h3 style={{ fontSize: '18px', color: 'var(--primary)' }}>
+                      <Link href={`/flats/${flat.slug}`}>{flat.title}</Link>
+                    </h3>
+                    <div style={{ fontSize: '20px', fontWeight: 700, color: 'var(--secondary)' }}>
+                      {flat.priceDisplay}{' '}
+                      <span style={{ fontSize: '12px', fontWeight: 500, color: 'var(--text-light)' }}>
+                        ({flat.carpetAreaSqft} sq.ft RERA carpet)
+                      </span>
+                    </div>
+                    <div style={{ marginTop: 'auto', paddingTop: '8px' }}>
+                      <Link href={`/flats/${flat.slug}`} style={{ fontSize: '13px', fontWeight: 700, color: 'var(--primary)' }}>
+                        View Flat &amp; Cost Sheet &rarr;
+                      </Link>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+
           <div className="content-grid-2">
             <div className="content-card">
               <h2>Why Buyers Shortlist {area.name}</h2>
@@ -139,6 +180,42 @@ export default function AreaPage({ params }) {
               </article>
             ))}
           </div>
+
+          {areaFlats.length > 0 && (
+            <section style={{ marginBottom: '40px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '16px' }}>
+                <h2 style={{ fontSize: '28px', color: 'var(--primary)' }}>
+                  Available Verified Flats in {area.name}
+                </h2>
+                <Link href="/flats" className="btn-outline" style={{ padding: '10px 18px', fontSize: '14px' }}>
+                  Browse All Flats &rarr;
+                </Link>
+              </div>
+              <div className="content-grid-3">
+                {areaFlats.map((flat) => (
+                  <article key={flat.id} className="content-card" style={{ gap: '8px' }}>
+                    <span className="section-badge" style={{ padding: 0, marginBottom: 0 }}>
+                      {flat.bhk} &bull; {flat.status}
+                    </span>
+                    <h3 style={{ fontSize: '18px', color: 'var(--primary)' }}>
+                      <Link href={`/flats/${flat.slug}`}>{flat.title}</Link>
+                    </h3>
+                    <div style={{ fontSize: '20px', fontWeight: 700, color: 'var(--secondary)' }}>
+                      {flat.priceDisplay}{' '}
+                      <span style={{ fontSize: '12px', fontWeight: 500, color: 'var(--text-light)' }}>
+                        ({flat.carpetAreaSqft} sq.ft RERA carpet)
+                      </span>
+                    </div>
+                    <div style={{ marginTop: 'auto', paddingTop: '8px' }}>
+                      <Link href={`/flats/${flat.slug}`} style={{ fontSize: '13px', fontWeight: 700, color: 'var(--primary)' }}>
+                        View Flat &amp; Cost Sheet &rarr;
+                      </Link>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
 
           <div className="content-grid-2">
             <div className="content-card">

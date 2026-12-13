@@ -5,7 +5,7 @@ import FlatsCatalogClient from './FlatsCatalogClient';
 import { getFlats } from '@/lib/store';
 import { buildCollectionPageJsonLd } from '@/lib/seo/schema';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export const metadata = {
   title: 'Verified Flats for Sale in Dahisar, Borivali & Western Suburbs',

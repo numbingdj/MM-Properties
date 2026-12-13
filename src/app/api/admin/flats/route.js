@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { isAdminAuthenticated } from '@/lib/admin-auth';
 import { createFlat, getFlats } from '@/lib/store';
 
@@ -25,6 +26,10 @@ export async function POST(request) {
     }
 
     const flat = await createFlat(body);
+    revalidatePath('/');
+    revalidatePath('/flats');
+    revalidatePath(`/areas/${flat.areaSlug}`);
+    revalidatePath('/sitemap.xml');
     return NextResponse.json({ flat }, { status: 201 });
   } catch (error) {
     console.error('Failed to create flat:', error);

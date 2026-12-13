@@ -176,8 +176,17 @@ export default async function GuideDetailPage({ params }) {
               </div>
             </div>
             <div className="content-card">
-              <h3>Related Advisory Services</h3>
+              <h3>Related Tools &amp; Services</h3>
               <div className="tag-pills" style={{ marginBottom: 0 }}>
+                <Link href="/flats" className="tag-pill">
+                  Browse Verified Flats
+                </Link>
+                <Link href="/tools/stamp-duty-calculator" className="tag-pill">
+                  Stamp Duty Calculator
+                </Link>
+                <Link href="/tools/home-loan-emi-calculator" className="tag-pill">
+                  Home Loan EMI Calculator
+                </Link>
                 {relatedServices.map((service) => (
                   <Link key={service.slug} href={`/services/${service.slug}`} className="tag-pill">
                     {service.title}

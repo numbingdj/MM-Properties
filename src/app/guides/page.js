@@ -5,7 +5,7 @@ import GuidesCatalogClient from './GuidesCatalogClient';
 import { getAllGuidesAndBlogs } from '@/lib/store';
 import { buildCollectionPageJsonLd } from '@/lib/seo/schema';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export const metadata = {
   title: 'Mumbai Home-Buying Guides & Checklists',

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { isAdminAuthenticated } from '@/lib/admin-auth';
 import { deleteBlog, updateBlog } from '@/lib/store';
 
@@ -14,6 +15,9 @@ export async function PATCH(request, { params }) {
     if (!blog) {
       return NextResponse.json({ error: 'Blog post not found.' }, { status: 404 });
     }
+    revalidatePath('/guides');
+    revalidatePath(`/guides/${blog.slug}`);
+    revalidatePath('/sitemap.xml');
     return NextResponse.json({ blog });
   } catch (error) {
     console.error('Failed to update blog:', error);
@@ -31,5 +35,7 @@ export async function DELETE(_request, { params }) {
   if (!deleted) {
     return NextResponse.json({ error: 'Blog post not found.' }, { status: 404 });
   }
+  revalidatePath('/guides');
+  revalidatePath('/sitemap.xml');
   return NextResponse.json({ ok: true });
 }

@@ -4,7 +4,7 @@ import { GUIDES } from '@/data/guides';
 import { getAllGuidesAndBlogs, getFlats } from '@/lib/store';
 import { SITE_CONFIG } from '@/lib/site-config';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
 export default async function sitemap() {
   const coreDate = new Date('2026-12-12');
