@@ -1,6 +1,8 @@
 import Link from 'next/link';
-import { FiArrowRight, FiMapPin, FiMaximize2, FiCheckCircle } from 'react-icons/fi';
+import { FiArrowRight, FiMapPin, FiMaximize2, FiCheckCircle, FiCamera } from 'react-icons/fi';
+import { FaWhatsapp } from 'react-icons/fa';
 import { getFlats } from '@/lib/store';
+import { getWhatsAppUrl } from '@/lib/site-config';
 
 export default async function FeaturedFlats() {
   const allFlats = await getFlats({ includeDrafts: false }).catch(() => []);
@@ -84,7 +86,36 @@ export default async function FeaturedFlats() {
                     </span>
                   </div>
 
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginTop: '36px' }}>
+                  {!cover && (
+                    <div style={{ display: 'flex', justifyContent: 'center', margin: '14px 0 4px' }}>
+                      <a
+                        href={getWhatsAppUrl(
+                          `Hi MM Properties! Please share actual photos & floor plan for "${flat.title}" (${flat.bhk}, ${flat.priceDisplay}) in ${flat.locality || flat.areaName}.`
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-track-whatsapp="true"
+                        data-track-slug={flat.slug}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '7px',
+                          padding: '7px 14px',
+                          borderRadius: '999px',
+                          background: 'rgba(255,255,255,0.14)',
+                          border: '1px solid rgba(255,255,255,0.32)',
+                          color: '#fff',
+                          fontSize: '12px',
+                          fontWeight: 600,
+                          backdropFilter: 'blur(6px)',
+                        }}
+                      >
+                        <FiCamera size={13} /> Request Photos <FaWhatsapp size={13} style={{ color: '#4ade80' }} />
+                      </a>
+                    </div>
+                  )}
+
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginTop: cover ? '36px' : '12px' }}>
                     <div style={{ fontSize: '24px', fontWeight: 700, fontFamily: 'var(--font-heading)' }}>
                       {flat.priceDisplay}
                     </div>

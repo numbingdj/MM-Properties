@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { FaWhatsapp } from 'react-icons/fa';
-import { FiCheckCircle, FiMapPin, FiPhone } from 'react-icons/fi';
+import { FiCheckCircle, FiMapPin, FiPhone, FiCamera } from 'react-icons/fi';
 import PageShell from '@/app/components/PageShell';
 import Breadcrumbs from '@/app/components/Breadcrumbs';
 import ConsultationForm from '@/app/components/ConsultationForm';
@@ -215,8 +215,65 @@ export default async function FlatDetailPage({ params }) {
 
           <div className={styles.detailGrid}>
             <div style={{ display: 'grid', gap: '24px' }}>
-              {/* Interactive Photo Gallery */}
-              <PropertyGallery images={allImages} title={flat.title} />
+              {/* Interactive Photo Gallery or Request Image Card */}
+              {allImages.length > 0 ? (
+                <PropertyGallery images={allImages} title={flat.title} />
+              ) : (
+                <div
+                  className="content-card"
+                  style={{
+                    background: 'linear-gradient(135deg, #f4ede1 0%, #faf9f6 100%)',
+                    border: '1px dashed var(--gold)',
+                    textAlign: 'center',
+                    padding: '32px 24px',
+                    alignItems: 'center',
+                  }}
+                >
+                  <div
+                    style={{
+                      width: '52px',
+                      height: '52px',
+                      borderRadius: '999px',
+                      background: 'var(--primary)',
+                      color: '#caa66a',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      marginBottom: '8px',
+                    }}
+                  >
+                    <FiCamera size={22} />
+                  </div>
+                  <h2 style={{ fontSize: '20px', color: 'var(--primary)', marginBottom: '6px' }}>
+                    Property Photos Available on Request
+                  </h2>
+                  <p style={{ fontSize: '14px', color: 'var(--text-light)', maxWidth: '460px', marginBottom: '16px' }}>
+                    Request verified flat photos, sample flat walkthrough video, and the exact RERA floor plan directly on WhatsApp.
+                  </p>
+                  <a
+                    href={getWhatsAppUrl(
+                      `Hi MM Properties! Please share actual flat photos, walkthrough video & floor plan for "${flat.title}" (${flat.bhk}, ${flat.carpetAreaSqft} sq.ft, ${flat.priceDisplay}) in ${flat.locality || flat.areaName}.`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track-whatsapp="true"
+                    data-track-slug={flat.slug}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      padding: '12px 22px',
+                      borderRadius: '8px',
+                      background: '#25d366',
+                      color: '#fff',
+                      fontSize: '14px',
+                      fontWeight: 700,
+                    }}
+                  >
+                    <FaWhatsapp size={18} /> Request Images on WhatsApp
+                  </a>
+                </div>
+              )}
 
               {/* Key Specifications */}
               <div className="content-card">

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { FiMapPin, FiMaximize2, FiCheckCircle, FiSearch, FiArrowRight, FiHeart } from 'react-icons/fi';
+import { FiMapPin, FiMaximize2, FiCheckCircle, FiSearch, FiArrowRight, FiHeart, FiCamera } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import SharePropertyBar from '@/app/components/SharePropertyBar';
 import { getWhatsAppUrl } from '@/lib/site-config';
@@ -369,7 +369,36 @@ export default function FlatsCatalogClient({ initialFlats }) {
                     </div>
                   </div>
 
-                  <div className={styles.cardMediaBottom}>
+                  {!cover && (
+                    <div style={{ position: 'relative', zIndex: 2, display: 'flex', justifyContent: 'center', margin: '18px 0 4px' }}>
+                      <a
+                        href={getWhatsAppUrl(
+                          `Hi MM Properties! Could you please share actual photos & floor plan for "${flat.title}" (${flat.bhk}, ${flat.carpetAreaSqft} sq.ft, ${flat.priceDisplay}) in ${flat.locality || flat.areaName}?`
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-track-whatsapp="true"
+                        data-track-slug={flat.slug}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '7px',
+                          padding: '8px 14px',
+                          borderRadius: '999px',
+                          background: 'rgba(255, 255, 255, 0.14)',
+                          border: '1px solid rgba(255, 255, 255, 0.34)',
+                          color: '#fff',
+                          fontSize: '12px',
+                          fontWeight: 600,
+                          backdropFilter: 'blur(6px)',
+                        }}
+                      >
+                        <FiCamera size={13} /> Request Image <FaWhatsapp size={13} style={{ color: '#4ade80' }} />
+                      </a>
+                    </div>
+                  )}
+
+                  <div className={styles.cardMediaBottom} style={!cover ? { marginTop: '14px' } : undefined}>
                     <div>
                       <div style={{ fontSize: '12px', opacity: 0.9, fontWeight: 500 }}>
                         {flat.bhk} &bull; {flat.areaName}
