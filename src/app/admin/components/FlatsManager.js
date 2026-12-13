@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { FiPlus, FiEdit2, FiTrash2, FiExternalLink, FiStar, FiEye, FiEyeOff, FiCopy, FiCheck } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
@@ -42,7 +42,7 @@ const EMPTY_FORM = {
   published: true,
 };
 
-export default function FlatsManager({ flats, onRefresh }) {
+export default function FlatsManager({ flats, onRefresh, notify, openTrigger = 0 }) {
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
@@ -51,11 +51,22 @@ export default function FlatsManager({ flats, onRefresh }) {
   const [feedback, setFeedback] = useState('');
   const [aiHighlight, setAiHighlight] = useState(false);
   const [copiedId, setCopiedId] = useState(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState(null);
+
+  useEffect(() => {
+    if (openTrigger > 0) {
+      setEditingId(null);
+      setForm(EMPTY_FORM);
+      setShowForm(true);
+      setFeedback('');
+    }
+  }, [openTrigger]);
 
   const copyShareUrl = async (flat) => {
     const url = `${window.location.origin}/flats/${flat.slug}`;
     await navigator.clipboard.writeText(url).catch(() => {});
     setCopiedId(flat.id);
+    notify?.('Copied flat listing link to clipboard.');
     setTimeout(() => setCopiedId(null), 2000);
   };
 
@@ -171,10 +182,12 @@ export default function FlatsManager({ flats, onRefresh }) {
       const data = await res.json();
       if (!res.ok) {
         setFeedback(data.error || 'Could not save flat.');
+        notify?.(data.error || 'Could not save flat.', 'error');
       } else {
         setShowForm(false);
         setEditingId(null);
         setForm(EMPTY_FORM);
+        notify?.(editingId ? 'Flat listing updated.' : 'New flat published!');
         await onRefresh();
       }
     } catch {
@@ -190,12 +203,22 @@ export default function FlatsManager({ flats, onRefresh }) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ [field]: !flat[field] }),
     });
+    notify?.(
+      field === 'published'
+        ? flat.published !== false
+          ? 'Flat hidden from public catalog.'
+          : 'Flat published live.'
+        : flat.featured
+        ? 'Removed from featured.'
+        : 'Marked as featured!'
+    );
     await onRefresh();
   };
 
   const handleDelete = async (flat) => {
-    if (!window.confirm(`Delete "${flat.title}"? This cannot be undone.`)) return;
     await fetch(`/api/admin/flats/${flat.id}`, { method: 'DELETE' });
+    setConfirmDeleteId(null);
+    notify?.(`Deleted "${flat.title}".`);
     await onRefresh();
   };
 
@@ -540,9 +563,20 @@ export default function FlatsManager({ flats, onRefresh }) {
                       <button type="button" className={styles.iconBtn} onClick={() => toggleField(flat, 'featured')}>
                         <FiStar /> {flat.featured ? 'Unfeature' : 'Feature'}
                       </button>
-                      <button type="button" className={`${styles.iconBtn} ${styles.iconBtnDanger}`} onClick={() => handleDelete(flat)}>
-                        <FiTrash2 />
-                      </button>
+                      {confirmDeleteId === flat.id ? (
+                        <>
+                          <button type="button" className={`${styles.iconBtn} ${styles.iconBtnDanger}`} onClick={() => handleDelete(flat)}>
+                            Confirm Delete
+                          </button>
+                          <button type="button" className={styles.iconBtn} onClick={() => setConfirmDeleteId(null)}>
+                            Cancel
+                          </button>
+                        </>
+                      ) : (
+                        <button type="button" className={`${styles.iconBtn} ${styles.iconBtnDanger}`} onClick={() => setConfirmDeleteId(flat.id)} title="Delete flat">
+                          <FiTrash2 />
+                        </button>
+                      )}
                     </div>
                   </td>
                 </tr>

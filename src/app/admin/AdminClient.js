@@ -9,6 +9,9 @@ import {
   FiUsers,
   FiLogOut,
   FiExternalLink,
+  FiCheckCircle,
+  FiAlertCircle,
+  FiPlus,
 } from 'react-icons/fi';
 import AdminLogin from './components/AdminLogin';
 import AnalyticsPanel from './components/AnalyticsPanel';
@@ -31,6 +34,17 @@ export default function AdminClient({ initialAuthenticated, usingDefaultCredenti
   const [analytics, setAnalytics] = useState(null);
   const [flats, setFlats] = useState([]);
   const [blogs, setBlogs] = useState([]);
+  const [toasts, setToasts] = useState([]);
+  const [flatCreateTrigger, setFlatCreateTrigger] = useState(0);
+  const [blogCreateTrigger, setBlogCreateTrigger] = useState(0);
+
+  const notify = useCallback((message, type = 'success') => {
+    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    setToasts((prev) => [...prev, { id, message, type }]);
+    setTimeout(() => {
+      setToasts((prev) => prev.filter((t) => t.id !== id));
+    }, 3500);
+  }, []);
 
   const fetchAll = useCallback(async (selectedDays = days) => {
     const [aRes, fRes, bRes] = await Promise.all([
@@ -70,6 +84,12 @@ export default function AdminClient({ initialAuthenticated, usingDefaultCredenti
     );
   }
 
+  const counts = {
+    flats: flats.length,
+    blogs: blogs.length,
+    leads: analytics?.recentLeads?.length || 0,
+  };
+
   return (
     <div className={styles.adminShell}>
       {/* Mobile Top Nav */}
@@ -86,6 +106,9 @@ export default function AdminClient({ initialAuthenticated, usingDefaultCredenti
               style={{ width: 'auto', whiteSpace: 'nowrap' }}
             >
               <Icon size={15} /> {tab.label}
+              {counts[tab.id] !== undefined && (
+                <span style={{ opacity: 0.78, fontSize: '11px' }}>({counts[tab.id]})</span>
+              )}
             </button>
           );
         })}
@@ -114,12 +137,75 @@ export default function AdminClient({ initialAuthenticated, usingDefaultCredenti
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
                 className={`${styles.navBtn} ${active ? styles.navBtnActive : ''}`}
+                style={{ justifyContent: 'space-between' }}
               >
-                <Icon size={17} /> {tab.label}
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
+                  <Icon size={17} /> {tab.label}
+                </span>
+                {counts[tab.id] !== undefined && (
+                  <span
+                    style={{
+                      fontSize: '11px',
+                      fontWeight: 700,
+                      padding: '2px 8px',
+                      borderRadius: '999px',
+                      background: active ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.1)',
+                    }}
+                  >
+                    {counts[tab.id]}
+                  </span>
+                )}
               </button>
             );
           })}
         </nav>
+
+        <div style={{ display: 'grid', gap: '8px' }}>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('flats');
+              setFlatCreateTrigger((n) => n + 1);
+            }}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '6px',
+              padding: '9px 12px',
+              borderRadius: '8px',
+              background: 'rgba(202, 166, 106, 0.2)',
+              border: '1px solid rgba(202, 166, 106, 0.4)',
+              color: '#f4ede1',
+              fontSize: '12px',
+              fontWeight: 700,
+            }}
+          >
+            <FiPlus size={14} /> Quick Post Flat
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('blogs');
+              setBlogCreateTrigger((n) => n + 1);
+            }}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '6px',
+              padding: '9px 12px',
+              borderRadius: '8px',
+              background: 'rgba(255, 255, 255, 0.1)',
+              border: '1px solid rgba(255, 255, 255, 0.2)',
+              color: '#fff',
+              fontSize: '12px',
+              fontWeight: 700,
+            }}
+          >
+            <FiPlus size={14} /> Quick Write Blog
+          </button>
+        </div>
 
         <div className={styles.sidebarFooter}>
           <Link href="/flats" target="_blank" className={styles.extLink}>
@@ -145,18 +231,75 @@ export default function AdminClient({ initialAuthenticated, usingDefaultCredenti
             days={days}
             onChangeDays={(d) => setDays(d)}
             onRefresh={() => fetchAll(days)}
+            notify={notify}
           />
         )}
         {activeTab === 'flats' && (
-          <FlatsManager flats={flats} onRefresh={() => fetchAll(days)} />
+          <FlatsManager
+            flats={flats}
+            onRefresh={() => fetchAll(days)}
+            notify={notify}
+            openTrigger={flatCreateTrigger}
+          />
         )}
         {activeTab === 'blogs' && (
-          <BlogsManager blogs={blogs} onRefresh={() => fetchAll(days)} />
+          <BlogsManager
+            blogs={blogs}
+            onRefresh={() => fetchAll(days)}
+            notify={notify}
+            openTrigger={blogCreateTrigger}
+          />
         )}
         {activeTab === 'leads' && (
-          <LeadsPanel leads={analytics?.recentLeads || []} />
+          <LeadsPanel
+            leads={analytics?.recentLeads || []}
+            onRefresh={() => fetchAll(days)}
+            notify={notify}
+          />
         )}
       </main>
+
+      {/* Toast Stack */}
+      {toasts.length > 0 && (
+        <div
+          aria-live="polite"
+          style={{
+            position: 'fixed',
+            bottom: '20px',
+            right: '20px',
+            zIndex: 9999,
+            display: 'grid',
+            gap: '8px',
+            maxWidth: '340px',
+          }}
+        >
+          {toasts.map((toast) => (
+            <div
+              key={toast.id}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px',
+                padding: '12px 16px',
+                borderRadius: '10px',
+                background: toast.type === 'error' ? '#912018' : '#18312d',
+                color: '#fff',
+                fontSize: '13px',
+                fontWeight: 600,
+                boxShadow: '0 12px 32px rgba(0,0,0,0.22)',
+                border: '1px solid rgba(255,255,255,0.16)',
+              }}
+            >
+              {toast.type === 'error' ? (
+                <FiAlertCircle size={16} style={{ color: '#fecaca', flexShrink: 0 }} />
+              ) : (
+                <FiCheckCircle size={16} style={{ color: '#6ee7b7', flexShrink: 0 }} />
+              )}
+              <span>{toast.message}</span>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

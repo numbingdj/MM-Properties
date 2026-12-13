@@ -18,12 +18,15 @@ export default function NotFound() {
             Explore Mumbai micro-market guides, our advisory services, interactive calculators, or book a consultation directly.
           </p>
           <div className="tag-pills">
-            <Link href="/" className="tag-pill">Home</Link>
+            <Link href="/flats" className="tag-pill">Browse Verified Flats</Link>
             <Link href="/areas" className="tag-pill">Western Suburbs Areas</Link>
             <Link href="/services" className="tag-pill">Advisory Services</Link>
             <Link href="/tools" className="tag-pill">Buyer Calculators</Link>
             <Link href="/guides" className="tag-pill">Home-Buying Guides</Link>
             <Link href="/contact" className="tag-pill">Book Consultation</Link>
+          </div>
+          <div style={{ marginTop: '24px' }}>
+            <Link href="/flats" className="btn-primary">Explore Curated Flats &rarr;</Link>
           </div>
         </div>
       </section>

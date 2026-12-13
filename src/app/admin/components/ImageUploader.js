@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { upload } from '@vercel/blob/client';
-import { FiUploadCloud, FiX, FiStar } from 'react-icons/fi';
+import { FiUploadCloud, FiX, FiStar, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import styles from '../admin.module.css';
 
 export default function ImageUploader({
@@ -79,6 +79,14 @@ export default function ImageUploader({
   const makeCover = (idx) => {
     if (idx === 0) return;
     const next = [images[idx], ...images.filter((_, i) => i !== idx)];
+    onChange(next);
+  };
+
+  const moveImage = (idx, dir) => {
+    const target = idx + dir;
+    if (target < 0 || target >= images.length) return;
+    const next = [...images];
+    [next[idx], next[target]] = [next[target], next[idx]];
     onChange(next);
   };
 
@@ -169,6 +177,46 @@ export default function ImageUploader({
                 </span>
               )}
               <div style={{ position: 'absolute', right: '6px', top: '6px', display: 'flex', gap: '4px' }}>
+                {multiple && idx > 0 && (
+                  <button
+                    type="button"
+                    title="Move left"
+                    aria-label="Move photo left"
+                    onClick={() => moveImage(idx, -1)}
+                    style={{
+                      width: '24px',
+                      height: '24px',
+                      borderRadius: '6px',
+                      background: 'rgba(24,49,45,0.85)',
+                      color: '#fff',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <FiChevronLeft size={13} />
+                  </button>
+                )}
+                {multiple && idx < images.length - 1 && (
+                  <button
+                    type="button"
+                    title="Move right"
+                    aria-label="Move photo right"
+                    onClick={() => moveImage(idx, 1)}
+                    style={{
+                      width: '24px',
+                      height: '24px',
+                      borderRadius: '6px',
+                      background: 'rgba(24,49,45,0.85)',
+                      color: '#fff',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <FiChevronRight size={13} />
+                  </button>
+                )}
                 {idx > 0 && multiple && (
                   <button
                     type="button"

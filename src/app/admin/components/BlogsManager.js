@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { FiPlus, FiEdit2, FiTrash2, FiExternalLink, FiEye, FiEyeOff, FiImage, FiTrendingUp } from 'react-icons/fi';
 import ImageUploader from './ImageUploader';
@@ -32,7 +32,60 @@ const EMPTY_BLOG = {
   published: true,
 };
 
-export default function BlogsManager({ blogs, onRefresh }) {
+function renderPreviewBlocks(bodyText = '') {
+  const lines = String(bodyText || '').split(/\r?\n/);
+  const out = [];
+  let bullets = [];
+
+  const flushBullets = (keyPrefix) => {
+    if (bullets.length > 0) {
+      out.push(
+        <ul key={`${keyPrefix}-ul`} className="checklist" style={{ marginBottom: '12px' }}>
+          {bullets.map((b, i) => (
+            <li key={i}>{b}</li>
+          ))}
+        </ul>
+      );
+      bullets = [];
+    }
+  };
+
+  lines.forEach((raw, idx) => {
+    const line = raw.trim();
+    if (!line) {
+      flushBullets(idx);
+      return;
+    }
+    if (line.startsWith('## ')) {
+      flushBullets(idx);
+      out.push(
+        <h3 key={idx} style={{ fontSize: '20px', color: 'var(--primary)', margin: '16px 0 8px' }}>
+          {line.replace(/^##\s+/, '')}
+        </h3>
+      );
+    } else if (line.startsWith('### ')) {
+      flushBullets(idx);
+      out.push(
+        <h4 key={idx} style={{ fontSize: '16px', color: 'var(--primary-light)', margin: '12px 0 6px' }}>
+          {line.replace(/^###\s+/, '')}
+        </h4>
+      );
+    } else if (/^([-*]|\d+\.)\s+/.test(line)) {
+      bullets.push(line.replace(/^([-*]|\d+\.)\s+/, '').replace(/^\[[ xX]?\]\s*/, ''));
+    } else {
+      flushBullets(idx);
+      out.push(
+        <p key={idx} style={{ fontSize: '14px', lineHeight: 1.7, marginBottom: '10px' }}>
+          {line.replace(/\*\*/g, '')}
+        </p>
+      );
+    }
+  });
+  flushBullets('end');
+  return out;
+}
+
+export default function BlogsManager({ blogs, onRefresh, notify, openTrigger = 0 }) {
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState(EMPTY_BLOG);
@@ -42,6 +95,17 @@ export default function BlogsManager({ blogs, onRefresh }) {
   const [autoPublishing, setAutoPublishing] = useState(false);
   const [autoMsg, setAutoMsg] = useState('');
   const [feedback, setFeedback] = useState('');
+  const [confirmDeleteId, setConfirmDeleteId] = useState(null);
+
+  useEffect(() => {
+    if (openTrigger > 0) {
+      setEditingId(null);
+      setForm(EMPTY_BLOG);
+      setPreview(false);
+      setShowForm(true);
+      setFeedback('');
+    }
+  }, [openTrigger]);
 
   const handleAutoPublishTrending = async () => {
     setAutoPublishing(true);
@@ -127,10 +191,12 @@ export default function BlogsManager({ blogs, onRefresh }) {
       const data = await res.json();
       if (!res.ok) {
         setFeedback(data.error || 'Could not save blog post.');
+        notify?.(data.error || 'Could not save blog post.', 'error');
       } else {
         setShowForm(false);
         setEditingId(null);
         setForm(EMPTY_BLOG);
+        notify?.(editingId ? 'Blog post updated.' : 'Blog post published!');
         await onRefresh();
       }
     } catch {
@@ -146,12 +212,14 @@ export default function BlogsManager({ blogs, onRefresh }) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ published: !(blog.published !== false) }),
     });
+    notify?.(blog.published !== false ? 'Blog moved to drafts.' : 'Blog published live.');
     await onRefresh();
   };
 
   const handleDelete = async (blog) => {
-    if (!window.confirm(`Delete blog "${blog.title}"?`)) return;
     await fetch(`/api/admin/blogs/${blog.id}`, { method: 'DELETE' });
+    setConfirmDeleteId(null);
+    notify?.(`Deleted "${blog.title}".`);
     await onRefresh();
   };
 
@@ -272,8 +340,8 @@ export default function BlogsManager({ blogs, onRefresh }) {
                   <p>{form.quickAnswer}</p>
                 </div>
               )}
-              <div style={{ display: 'grid', gap: '10px', whiteSpace: 'pre-wrap', lineHeight: 1.7 }}>
-                {form.body}
+              <div style={{ display: 'grid', gap: '4px' }}>
+                {renderPreviewBlocks(form.body)}
               </div>
             </div>
           ) : (
@@ -442,9 +510,20 @@ export default function BlogsManager({ blogs, onRefresh }) {
                           {blog.published !== false ? <FiEyeOff /> : <FiEye />}
                           {blog.published !== false ? 'Unpublish' : 'Publish'}
                         </button>
-                        <button type="button" className={`${styles.iconBtn} ${styles.iconBtnDanger}`} onClick={() => handleDelete(blog)}>
-                          <FiTrash2 />
-                        </button>
+                        {confirmDeleteId === blog.id ? (
+                          <>
+                            <button type="button" className={`${styles.iconBtn} ${styles.iconBtnDanger}`} onClick={() => handleDelete(blog)}>
+                              Confirm Delete
+                            </button>
+                            <button type="button" className={styles.iconBtn} onClick={() => setConfirmDeleteId(null)}>
+                              Cancel
+                            </button>
+                          </>
+                        ) : (
+                          <button type="button" className={`${styles.iconBtn} ${styles.iconBtnDanger}`} onClick={() => setConfirmDeleteId(blog.id)} title="Delete blog">
+                            <FiTrash2 />
+                          </button>
+                        )}
                       </div>
                     </td>
                   </tr>

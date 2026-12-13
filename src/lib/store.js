@@ -946,6 +946,38 @@ export async function getLeads() {
   return [...leads].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 }
 
+export async function updateLead(id, updates) {
+  const cleanUpdates = {};
+  if (updates.status !== undefined) cleanUpdates.status = String(updates.status).trim();
+  if (updates.notes !== undefined) cleanUpdates.notes = String(updates.notes).slice(0, 500);
+  cleanUpdates.updatedAt = new Date().toISOString();
+
+  if (hasDatabase()) {
+    try {
+      await ensureDbSchema(SEED_FNS);
+      const sql = getSql();
+      const rows = await sql`SELECT data FROM leads WHERE id = ${id} LIMIT 1`;
+      if (!rows[0]) return null;
+      const updated = { ...rows[0].data, ...cleanUpdates, id };
+      await sql`
+        UPDATE leads
+        SET data = ${JSON.stringify(updated)}::jsonb
+        WHERE id = ${id}
+      `;
+      return updated;
+    } catch (err) {
+      if (!isLocalNetworkFallback(err)) throw err;
+    }
+  }
+
+  const leads = await readStoreFile('leads.json');
+  const idx = leads.findIndex((l) => l.id === id);
+  if (idx === -1) return null;
+  leads[idx] = { ...leads[idx], ...cleanUpdates, id };
+  await writeStoreFile('leads.json', leads);
+  return leads[idx];
+}
+
 export async function recordLead(leadData) {
   const entry = {
     id: `lead-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { FiPrinter } from 'react-icons/fi';
 
 function formatInr(amount) {
   if (!amount) return '₹0';
@@ -134,6 +135,25 @@ export default function FlatCostEstimator({ priceLakhs, status }) {
           <Link href="/tools/stamp-duty-calculator" style={{ fontSize: '12px', fontWeight: 700, color: 'var(--primary)', textDecoration: 'underline', marginLeft: '6px' }}>
             Full Calculator
           </Link>
+          <button
+            type="button"
+            onClick={() => window.print()}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '5px',
+              padding: '6px 10px',
+              borderRadius: '6px',
+              background: '#fff',
+              border: '1px solid var(--border)',
+              color: 'var(--primary)',
+              fontSize: '12px',
+              fontWeight: 600,
+              marginLeft: '4px',
+            }}
+          >
+            <FiPrinter size={13} /> Print Cost Sheet
+          </button>
         </div>
       </div>
     </div>

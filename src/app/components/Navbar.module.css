@@ -88,11 +88,13 @@
     border-radius: 1px;
 }
 
-.navLink:hover::after {
+.navLink:hover::after,
+.navLink[aria-current='page']::after {
     width: 100%;
 }
 
-.navLink:hover {
+.navLink:hover,
+.navLink[aria-current='page'] {
     color: #fff;
 }
 
@@ -100,8 +102,10 @@
     color: var(--text-light);
 }
 
-.scrolled .navLink:hover {
-    color: var(--text);
+.scrolled .navLink:hover,
+.scrolled .navLink[aria-current='page'] {
+    color: var(--primary);
+    font-weight: 600;
 }
 
 .actions {

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { FiMapPin, FiMaximize2, FiCheckCircle, FiSearch, FiArrowRight, FiHeart, FiCamera } from 'react-icons/fi';
+import { FiMapPin, FiMaximize2, FiCheckCircle, FiSearch, FiArrowRight, FiHeart, FiCamera, FiColumns, FiX } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import SharePropertyBar from '@/app/components/SharePropertyBar';
 import { getWhatsAppUrl } from '@/lib/site-config';
@@ -28,6 +28,7 @@ export default function FlatsCatalogClient({ initialFlats }) {
   const [sortBy, setSortBy] = useState(() => searchParams.get('sort') || 'newest');
   const [shortlistIds, setShortlistIds] = useState([]);
   const [showShortlistOnly, setShowShortlistOnly] = useState(false);
+  const [compareOpen, setCompareOpen] = useState(false);
 
   useEffect(() => {
     const params = new URLSearchParams();
@@ -244,6 +245,17 @@ export default function FlatsCatalogClient({ initialFlats }) {
               <FiHeart style={{ display: 'inline', marginRight: '5px' }} />
               {showShortlistOnly ? `Showing Shortlist (${shortlistedFlats.length})` : `Shortlisted (${shortlistedFlats.length})`}
             </button>
+            {shortlistedFlats.length >= 2 && (
+              <button
+                type="button"
+                onClick={() => setCompareOpen(true)}
+                className={styles.areaChip}
+                style={{ background: 'var(--primary)', borderColor: 'var(--primary)', color: '#fff' }}
+              >
+                <FiColumns style={{ display: 'inline', marginRight: '5px' }} />
+                Compare ({Math.min(shortlistedFlats.length, 3)})
+              </button>
+            )}
             <a
               href={getWhatsAppUrl(shortlistWhatsAppMsg)}
               target="_blank"
@@ -511,6 +523,113 @@ export default function FlatsCatalogClient({ initialFlats }) {
               </article>
             );
           })}
+        </div>
+      )}
+
+      {/* Side-by-Side Comparison Modal */}
+      {compareOpen && shortlistedFlats.length >= 2 && (
+        <div
+          onClick={() => setCompareOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Compare shortlisted flats"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 9999,
+            background: 'rgba(18, 38, 34, 0.72)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '20px',
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="content-card"
+            style={{
+              width: '100%',
+              maxWidth: '920px',
+              maxHeight: '88vh',
+              overflow: 'auto',
+              padding: '24px',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+              <h2 style={{ fontSize: '24px', color: 'var(--primary)' }}>
+                Side-by-Side Flat Comparison
+              </h2>
+              <button
+                type="button"
+                onClick={() => setCompareOpen(false)}
+                aria-label="Close comparison"
+                style={{ width: '36px', height: '36px', borderRadius: '999px', background: 'var(--bg-off)', color: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+              >
+                <FiX size={18} />
+              </button>
+            </div>
+
+            <div className="data-table-wrap">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>Parameter</th>
+                    {shortlistedFlats.slice(0, 3).map((f) => (
+                      <th key={f.id}>
+                        <Link href={`/flats/${f.slug}`} style={{ textDecoration: 'underline' }}>
+                          {f.title}
+                        </Link>
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Price</strong></td>
+                    {shortlistedFlats.slice(0, 3).map((f) => (
+                      <td key={f.id}><strong style={{ color: 'var(--secondary)' }}>{f.priceDisplay}</strong></td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <td><strong>Config &amp; Area</strong></td>
+                    {shortlistedFlats.slice(0, 3).map((f) => (
+                      <td key={f.id}>{f.bhk} &bull; {f.areaName}</td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <td><strong>RERA Carpet</strong></td>
+                    {shortlistedFlats.slice(0, 3).map((f) => (
+                      <td key={f.id}>{f.carpetAreaSqft} sq.ft</td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <td><strong>Eff. Rate</strong></td>
+                    {shortlistedFlats.slice(0, 3).map((f) => (
+                      <td key={f.id}>{calcRatePerSqft(f.priceLakhs, f.carpetAreaSqft) || '—'}</td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <td><strong>Status &amp; Possession</strong></td>
+                    {shortlistedFlats.slice(0, 3).map((f) => (
+                      <td key={f.id}>{f.status} ({f.possession || 'Immediate'})</td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <td><strong>Parking &amp; Facing</strong></td>
+                    {shortlistedFlats.slice(0, 3).map((f) => (
+                      <td key={f.id}>{f.parking || '—'} &bull; {f.facing || '—'}</td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <td><strong>MahaRERA / OC</strong></td>
+                    {shortlistedFlats.slice(0, 3).map((f) => (
+                      <td key={f.id}>{f.reraId || 'On Request'}</td>
+                    ))}
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       )}
     </div>

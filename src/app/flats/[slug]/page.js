@@ -141,6 +141,9 @@ export default async function FlatDetailPage({ params }) {
                   {flat.reraId}
                 </span>
               )}
+              <span style={{ background: 'rgba(255, 255, 255, 0.14)', color: '#f4ede1', padding: '5px 12px', borderRadius: '999px', fontSize: '12px', fontWeight: 600 }}>
+                80-Pt Screened
+              </span>
             </div>
 
             <h1 style={{ fontSize: 'clamp(26px, 4vw, 40px)', marginBottom: '10px', lineHeight: 1.18 }}>
