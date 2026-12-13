@@ -29,23 +29,53 @@ export default function Analytics() {
     }).catch(() => {});
   }, [pathname]);
 
-  // Track WhatsApp CTA clicks across the site
+  // Track WhatsApp, Phone Call & Share CTA clicks across the site
   useEffect(() => {
-    const handleClick = (event) => {
-      const link = event.target?.closest?.('a[href*="wa.me"], [data-track-whatsapp="true"]');
-      if (!link) return;
-      const slug = link.getAttribute('data-track-slug') || '';
+    const sendTrack = (payload) => {
+      const body = JSON.stringify(payload);
+      if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+        const blob = new Blob([body], { type: 'application/json' });
+        if (navigator.sendBeacon('/api/analytics/track', blob)) return;
+      }
       fetch('/api/analytics/track', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+        body,
+        keepalive: true,
+      }).catch(() => {});
+    };
+
+    const handleClick = (event) => {
+      const waLink = event.target?.closest?.('a[href*="wa.me"], [data-track-whatsapp="true"]');
+      if (waLink) {
+        const slug = waLink.getAttribute('data-track-slug') || '';
+        sendTrack({
           type: 'whatsapp_click',
           path: window.location.pathname,
           slug,
           title: slug ? `WhatsApp Enquiry: ${slug}` : `WhatsApp Click on ${window.location.pathname}`,
-        }),
-        keepalive: true,
-      }).catch(() => {});
+        });
+        return;
+      }
+
+      const telLink = event.target?.closest?.('a[href^="tel:"]');
+      if (telLink) {
+        sendTrack({
+          type: 'call_click',
+          path: window.location.pathname,
+          title: `Phone Call Click on ${window.location.pathname}`,
+        });
+        return;
+      }
+
+      const shareBtn = event.target?.closest?.('[data-track-share="true"]');
+      if (shareBtn) {
+        sendTrack({
+          type: 'share_click',
+          path: window.location.pathname,
+          title: `Shared ${window.location.pathname}`,
+        });
+      }
     };
 
     document.addEventListener('click', handleClick);

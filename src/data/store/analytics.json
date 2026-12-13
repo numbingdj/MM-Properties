@@ -1,5 +1,5 @@
 {
-  "totalViews": 1411,
+  "totalViews": 1412,
   "totalLeads": 55,
   "totalWhatsappClicks": 78,
   "daily": [
@@ -83,19 +83,40 @@
     },
     {
       "date": "2026-12-13",
-      "views": 149,
+      "views": 150,
       "leads": 7,
       "whatsappClicks": 10
     }
   ],
   "sections": {
     "Home": 412,
-    "Flats": 341,
+    "Flats": 342,
     "Guides": 289,
     "Areas": 214,
     "Tools": 147
   },
   "recentEvents": [
+    {
+      "id": "evt-1797178309884-peh",
+      "type": "share_click",
+      "path": "/flats",
+      "title": "Share Click",
+      "timestamp": "2026-12-13T16:11:50.042Z"
+    },
+    {
+      "id": "evt-1797178309739-t94",
+      "type": "call_click",
+      "path": "/flats",
+      "title": "Phone Click",
+      "timestamp": "2026-12-13T16:11:49.873Z"
+    },
+    {
+      "id": "evt-1797178309587-0yb",
+      "type": "page_view",
+      "path": "/flats",
+      "title": "Flats Directory",
+      "timestamp": "2026-12-13T16:11:49.729Z"
+    },
     {
       "id": "evt-1797173038244-qmu",
       "type": "page_view",
@@ -131,5 +152,15 @@
       "title": "WhatsApp Enquiry: 3 BHK I.C. Colony",
       "timestamp": "2026-12-13T13:04:14.648Z"
     }
-  ]
+  ],
+  "pages": {
+    "/flats": {
+      "path": "/flats",
+      "title": "Flats Directory",
+      "views": 1,
+      "lastViewed": "2026-12-13T16:11:49.729Z"
+    }
+  },
+  "totalCallClicks": 1,
+  "totalShareClicks": 1
 }

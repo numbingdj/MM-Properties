@@ -197,51 +197,16 @@ function buildSeedBlogs() {
 }
 
 function buildSeedAnalytics() {
-  const days = [];
-  const today = new Date();
-  const baseViews = [64, 72, 69, 85, 91, 78, 102, 114, 96, 108, 121, 134, 128, 146];
-  const baseLeads = [2, 3, 2, 4, 3, 2, 5, 4, 3, 5, 6, 5, 4, 7];
-
-  for (let i = 13; i >= 0; i -= 1) {
-    const d = new Date(today);
-    d.setDate(today.getDate() - i);
-    const idx = 13 - i;
-    days.push({
-      date: formatDateISO(d),
-      views: baseViews[idx],
-      leads: baseLeads[idx],
-      whatsappClicks: Math.max(1, Math.round(baseLeads[idx] * 1.4)),
-    });
-  }
-
   return {
-    totalViews: days.reduce((sum, d) => sum + d.views, 0),
-    totalLeads: days.reduce((sum, d) => sum + d.leads, 0),
-    totalWhatsappClicks: days.reduce((sum, d) => sum + d.whatsappClicks, 0),
-    daily: days,
-    sections: {
-      Home: 412,
-      Flats: 338,
-      Guides: 289,
-      Areas: 214,
-      Tools: 147,
-    },
-    recentEvents: [
-      {
-        id: 'evt-seed-1',
-        type: 'page_view',
-        path: '/flats/2-bhk-near-dahisar-east-metro-station',
-        title: '2 BHK Corner Flat Near Dahisar East Metro & WEH',
-        timestamp: new Date(Date.now() - 25 * 60 * 1000).toISOString(),
-      },
-      {
-        id: 'evt-seed-2',
-        type: 'whatsapp_click',
-        path: '/flats/3-bhk-ic-colony-borivali-west',
-        title: 'WhatsApp Enquiry: 3 BHK I.C. Colony',
-        timestamp: new Date(Date.now() - 95 * 60 * 1000).toISOString(),
-      },
-    ],
+    totalViews: 0,
+    totalLeads: 0,
+    totalWhatsappClicks: 0,
+    totalCallClicks: 0,
+    totalShareClicks: 0,
+    daily: [],
+    sections: {},
+    pages: {},
+    recentEvents: [],
   };
 }
 
@@ -499,13 +464,33 @@ export function parseMarkdownBodyToSections(bodyText = '') {
     heading: 'Overview',
     paragraphs: [],
     bullets: [],
+    tableLines: [],
   };
 
   const pushCurrent = () => {
-    if (current.paragraphs.length > 0 || current.bullets.length > 0) {
+    if (current.paragraphs.length > 0 || current.bullets.length > 0 || current.tableLines.length > 0) {
       const cleaned = { heading: current.heading };
       if (current.paragraphs.length > 0) cleaned.paragraphs = current.paragraphs;
       if (current.bullets.length > 0) cleaned.bullets = current.bullets;
+
+      if (current.tableLines.length >= 2) {
+        const parseRow = (rowStr) =>
+          rowStr
+            .replace(/^\|/, '')
+            .replace(/\|$/, '')
+            .split('|')
+            .map((c) => c.trim());
+
+        const headers = parseRow(current.tableLines[0]);
+        const dataRows = current.tableLines
+          .slice(1)
+          .filter((r) => !/^[\|\s:-]+$/.test(r))
+          .map(parseRow)
+          .filter((r) => r.length > 0);
+        if (headers.length > 0 && dataRows.length > 0) {
+          cleaned.table = { headers, rows: dataRows };
+        }
+      }
       sections.push(cleaned);
     }
   };
@@ -520,7 +505,10 @@ export function parseMarkdownBodyToSections(bodyText = '') {
         heading: line.replace(/^##\s+/, '').trim(),
         paragraphs: [],
         bullets: [],
+        tableLines: [],
       };
+    } else if (line.startsWith('|') && line.endsWith('|')) {
+      current.tableLines.push(line);
     } else if (line.startsWith('- ') || line.startsWith('* ')) {
       current.bullets.push(line.slice(2).trim());
     } else {
@@ -623,6 +611,11 @@ export async function createBlog(input) {
     keywords: Array.isArray(input.keywords) ? input.keywords : [],
     body: String(input.body || '').trim(),
     coverImage: String(input.coverImage || '').trim(),
+    faqs: Array.isArray(input.faqs) ? input.faqs : [],
+    relatedAreas: Array.isArray(input.relatedAreas) ? input.relatedAreas : ['dahisar', 'borivali'],
+    relatedServices: Array.isArray(input.relatedServices)
+      ? input.relatedServices
+      : ['guided-home-buying', 'legal-verification'],
     published: input.published !== false,
     views: 0,
   };
@@ -716,67 +709,79 @@ export async function trackAnalyticsEvent({ type = 'page_view', path: eventPath 
   const evtId = `evt-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`;
 
   if (hasDatabase()) {
-    await ensureDbSchema(SEED_FNS);
-    const sql = getSql();
+    try {
+      await ensureDbSchema(SEED_FNS);
+      const sql = getSql();
 
-    const viewsInc = type === 'page_view' ? 1 : 0;
-    const leadsInc = type === 'lead' ? 1 : 0;
-    const waInc = type === 'whatsapp_click' ? 1 : 0;
+      const viewsInc = type === 'page_view' ? 1 : 0;
+      const leadsInc = type === 'lead' ? 1 : 0;
+      const waInc = type === 'whatsapp_click' ? 1 : 0;
 
-    await sql`
-      INSERT INTO analytics_daily (date, views, leads, whatsapp_clicks)
-      VALUES (${today}, ${viewsInc}, ${leadsInc}, ${waInc})
-      ON CONFLICT (date) DO UPDATE SET
-        views = analytics_daily.views + ${viewsInc},
-        leads = analytics_daily.leads + ${leadsInc},
-        whatsapp_clicks = analytics_daily.whatsapp_clicks + ${waInc}
-    `;
-
-    if (type === 'page_view') {
-      const section = classifySection(eventPath);
       await sql`
-        INSERT INTO analytics_sections (section, count)
-        VALUES (${section}, 1)
-        ON CONFLICT (section) DO UPDATE SET count = analytics_sections.count + 1
+        INSERT INTO analytics_daily (date, views, leads, whatsapp_clicks)
+        VALUES (${today}, ${viewsInc}, ${leadsInc}, ${waInc})
+        ON CONFLICT (date) DO UPDATE SET
+          views = analytics_daily.views + ${viewsInc},
+          leads = analytics_daily.leads + ${leadsInc},
+          whatsapp_clicks = analytics_daily.whatsapp_clicks + ${waInc}
       `;
-    }
 
-    await sql`
-      INSERT INTO analytics_events (id, type, path, title)
-      VALUES (${evtId}, ${type}, ${eventPath}, ${title || eventPath})
-    `;
+      if (type === 'page_view') {
+        const section = classifySection(eventPath);
+        await sql`
+          INSERT INTO analytics_sections (section, count)
+          VALUES (${section}, 1)
+          ON CONFLICT (section) DO UPDATE SET count = analytics_sections.count + 1
+        `;
+        await sql`
+          INSERT INTO analytics_pages (path, title, views, last_viewed)
+          VALUES (${eventPath}, ${title || eventPath}, 1, NOW())
+          ON CONFLICT (path) DO UPDATE SET
+            title = EXCLUDED.title,
+            views = analytics_pages.views + 1,
+            last_viewed = NOW()
+        `;
+      }
 
-    if (eventPath.startsWith('/flats/') || slug) {
-      const flatSlug = slug || eventPath.replace('/flats/', '').split('/')[0];
-      if (flatSlug) {
-        if (type === 'page_view') {
+      await sql`
+        INSERT INTO analytics_events (id, type, path, title)
+        VALUES (${evtId}, ${type}, ${eventPath}, ${title || eventPath})
+      `;
+
+      if (eventPath.startsWith('/flats/') || slug) {
+        const flatSlug = slug || eventPath.replace('/flats/', '').split('/')[0];
+        if (flatSlug) {
+          if (type === 'page_view') {
+            await sql`
+              UPDATE flats
+              SET data = jsonb_set(data, '{views}', to_jsonb(COALESCE((data->>'views')::int, 0) + 1))
+              WHERE slug = ${flatSlug}
+            `;
+          } else if (type === 'whatsapp_click' || type === 'lead') {
+            await sql`
+              UPDATE flats
+              SET data = jsonb_set(data, '{inquiries}', to_jsonb(COALESCE((data->>'inquiries')::int, 0) + 1))
+              WHERE slug = ${flatSlug}
+            `;
+          }
+        }
+      }
+
+      if (eventPath.startsWith('/guides/') && type === 'page_view') {
+        const guideSlug = eventPath.replace('/guides/', '').split('/')[0];
+        if (guideSlug) {
           await sql`
-            UPDATE flats
+            UPDATE blogs
             SET data = jsonb_set(data, '{views}', to_jsonb(COALESCE((data->>'views')::int, 0) + 1))
-            WHERE slug = ${flatSlug}
-          `;
-        } else if (type === 'whatsapp_click' || type === 'lead') {
-          await sql`
-            UPDATE flats
-            SET data = jsonb_set(data, '{inquiries}', to_jsonb(COALESCE((data->>'inquiries')::int, 0) + 1))
-            WHERE slug = ${flatSlug}
+            WHERE slug = ${guideSlug}
           `;
         }
       }
-    }
 
-    if (eventPath.startsWith('/guides/') && type === 'page_view') {
-      const guideSlug = eventPath.replace('/guides/', '').split('/')[0];
-      if (guideSlug) {
-        await sql`
-          UPDATE blogs
-          SET data = jsonb_set(data, '{views}', to_jsonb(COALESCE((data->>'views')::int, 0) + 1))
-          WHERE slug = ${guideSlug}
-        `;
-      }
+      return { ok: true };
+    } catch (err) {
+      if (!isLocalNetworkFallback(err)) throw err;
     }
-
-    return { ok: true };
   }
 
   const analytics = await readStoreFile('analytics.json');
@@ -794,9 +799,19 @@ export async function trackAnalyticsEvent({ type = 'page_view', path: eventPath 
     dayEntry.views += 1;
     const section = classifySection(eventPath);
     analytics.sections[section] = (analytics.sections[section] || 0) + 1;
+    if (!analytics.pages) analytics.pages = {};
+    const existingPage = analytics.pages[eventPath] || { path: eventPath, title: title || eventPath, views: 0 };
+    existingPage.views += 1;
+    if (title) existingPage.title = title;
+    existingPage.lastViewed = new Date().toISOString();
+    analytics.pages[eventPath] = existingPage;
   } else if (type === 'whatsapp_click') {
     analytics.totalWhatsappClicks = (analytics.totalWhatsappClicks || 0) + 1;
     dayEntry.whatsappClicks += 1;
+  } else if (type === 'call_click') {
+    analytics.totalCallClicks = (analytics.totalCallClicks || 0) + 1;
+  } else if (type === 'share_click') {
+    analytics.totalShareClicks = (analytics.totalShareClicks || 0) + 1;
   } else if (type === 'lead') {
     analytics.totalLeads = (analytics.totalLeads || 0) + 1;
     dayEntry.leads += 1;
@@ -875,14 +890,21 @@ export async function recordLead(leadData) {
     createdAt: new Date().toISOString(),
   };
 
+  let savedInDb = false;
   if (hasDatabase()) {
-    await ensureDbSchema(SEED_FNS);
-    const sql = getSql();
-    await sql`
-      INSERT INTO leads (id, data, created_at)
-      VALUES (${entry.id}, ${JSON.stringify(entry)}::jsonb, ${entry.createdAt})
-    `;
-  } else {
+    try {
+      await ensureDbSchema(SEED_FNS);
+      const sql = getSql();
+      await sql`
+        INSERT INTO leads (id, data, created_at)
+        VALUES (${entry.id}, ${JSON.stringify(entry)}::jsonb, ${entry.createdAt})
+      `;
+      savedInDb = true;
+    } catch (err) {
+      if (!isLocalNetworkFallback(err)) throw err;
+    }
+  }
+  if (!savedInDb) {
     const leads = await readStoreFile('leads.json');
     leads.unshift(entry);
     await writeStoreFile('leads.json', leads.slice(0, 200));
@@ -898,20 +920,38 @@ export async function recordLead(leadData) {
   return entry;
 }
 
+export async function resetAnalytics() {
+  if (hasDatabase()) {
+    await ensureDbSchema(SEED_FNS);
+    const sql = getSql();
+    await Promise.all([
+      sql`TRUNCATE TABLE analytics_daily, analytics_sections, analytics_events, analytics_pages`,
+      sql`UPDATE flats SET data = jsonb_set(jsonb_set(data, '{views}', '0'), '{inquiries}', '0')`,
+      sql`UPDATE blogs SET data = jsonb_set(data, '{views}', '0')`,
+    ]);
+    return { ok: true };
+  }
+
+  await writeStoreFile('analytics.json', buildSeedAnalytics());
+  return { ok: true };
+}
+
 export async function getAnalyticsSummary(days = 14) {
   if (hasDatabase()) {
     try {
       await ensureDbSchema(SEED_FNS);
       const sql = getSql();
 
-      const [flats, blogs, leads, dailyRows, totalsRows, sectionRows, eventRows] = await Promise.all([
+      const [flats, blogs, leads, dailyRows, totalsRows, sectionRows, eventRows, pageRows, interactionRows] = await Promise.all([
         getFlats({ includeDrafts: true }),
         getBlogs({ includeDrafts: true }),
         getLeads(),
         sql`SELECT date, views, leads, whatsapp_clicks AS "whatsappClicks" FROM analytics_daily ORDER BY date DESC LIMIT ${days}`,
         sql`SELECT COALESCE(SUM(views), 0)::int AS total_views, COALESCE(SUM(leads), 0)::int AS total_leads, COALESCE(SUM(whatsapp_clicks), 0)::int AS total_wa FROM analytics_daily`,
         sql`SELECT section, count FROM analytics_sections`,
-        sql`SELECT id, type, path, title, created_at AS timestamp FROM analytics_events ORDER BY created_at DESC LIMIT 12`,
+        sql`SELECT id, type, path, title, created_at AS timestamp FROM analytics_events ORDER BY created_at DESC LIMIT 15`,
+        sql`SELECT path, title, views FROM analytics_pages ORDER BY views DESC LIMIT 10`,
+        sql`SELECT COALESCE(SUM(CASE WHEN type = 'call_click' THEN 1 ELSE 0 END), 0)::int AS calls, COALESCE(SUM(CASE WHEN type = 'share_click' THEN 1 ELSE 0 END), 0)::int AS shares FROM analytics_events`,
       ]);
 
       const slicedDaily = [...dailyRows].reverse();
@@ -932,6 +972,8 @@ export async function getAnalyticsSummary(days = 14) {
           totalLeads: totalsRows[0]?.total_leads || leads.length,
           periodLeads,
           totalWhatsappClicks: totalsRows[0]?.total_wa || periodWhatsapp,
+          totalCallClicks: interactionRows[0]?.calls || 0,
+          totalShareClicks: interactionRows[0]?.shares || 0,
           activeFlats: flats.filter((f) => f.published !== false).length,
           totalFlats: flats.length,
           publishedBlogs: blogs.filter((b) => b.published !== false).length + GUIDES.length,
@@ -940,6 +982,7 @@ export async function getAnalyticsSummary(days = 14) {
         },
         daily: slicedDaily,
         sections,
+        topPages: pageRows,
         topFlats: [...flats]
           .sort((a, b) => (b.views || 0) - (a.views || 0))
           .slice(0, 5)
@@ -967,6 +1010,9 @@ export async function getAnalyticsSummary(days = 14) {
   const periodViews = slicedDaily.reduce((s, d) => s + (d.views || 0), 0);
   const periodLeads = slicedDaily.reduce((s, d) => s + (d.leads || 0), 0);
   const periodWhatsapp = slicedDaily.reduce((s, d) => s + (d.whatsappClicks || 0), 0);
+  const topPages = Object.values(analytics.pages || {})
+    .sort((a, b) => (b.views || 0) - (a.views || 0))
+    .slice(0, 10);
 
   return {
     storageMode: 'local-json',
@@ -976,6 +1022,8 @@ export async function getAnalyticsSummary(days = 14) {
       totalLeads: analytics.totalLeads || leads.length,
       periodLeads,
       totalWhatsappClicks: analytics.totalWhatsappClicks || periodWhatsapp,
+      totalCallClicks: analytics.totalCallClicks || 0,
+      totalShareClicks: analytics.totalShareClicks || 0,
       activeFlats: flats.filter((f) => f.published !== false).length,
       totalFlats: flats.length,
       publishedBlogs: blogs.filter((b) => b.published !== false).length + GUIDES.length,
@@ -984,6 +1032,7 @@ export async function getAnalyticsSummary(days = 14) {
     },
     daily: slicedDaily,
     sections: analytics.sections || {},
+    topPages,
     topFlats: [...flats]
       .sort((a, b) => (b.views || 0) - (a.views || 0))
       .slice(0, 5)
@@ -992,7 +1041,7 @@ export async function getAnalyticsSummary(days = 14) {
       .sort((a, b) => (b.views || 0) - (a.views || 0))
       .slice(0, 5)
       .map((b) => ({ id: b.id, slug: b.slug, title: b.title, category: b.category, views: b.views || 0 })),
-    recentEvents: (analytics.recentEvents || []).slice(0, 12),
+    recentEvents: (analytics.recentEvents || []).slice(0, 15),
     recentLeads: leads.slice(0, 15),
   };
 }

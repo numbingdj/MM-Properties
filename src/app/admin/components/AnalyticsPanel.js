@@ -1,17 +1,42 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
-import { FiExternalLink } from 'react-icons/fi';
+import { FiExternalLink, FiRefreshCw, FiTrash2 } from 'react-icons/fi';
 import styles from '../admin.module.css';
 
-export default function AnalyticsPanel({ analytics, days, onChangeDays }) {
+export default function AnalyticsPanel({ analytics, days, onChangeDays, onRefresh }) {
+  const [resetting, setResetting] = useState(false);
+
   if (!analytics) {
     return <div className={styles.panel}>Loading analytics...</div>;
   }
 
-  const { kpis, daily = [], sections = {}, topFlats = [], topBlogs = [], recentEvents = [], storageMode } = analytics;
+  const {
+    kpis,
+    daily = [],
+    sections = {},
+    topPages = [],
+    topFlats = [],
+    topBlogs = [],
+    recentEvents = [],
+    storageMode,
+  } = analytics;
   const maxViews = Math.max(...daily.map((d) => d.views || 0), 10);
   const totalSectionViews = Object.values(sections).reduce((a, b) => a + b, 0) || 1;
+
+  const handleReset = async () => {
+    if (!window.confirm('Clear all analytics counters (including demo seed data) and start fresh real tracking?')) {
+      return;
+    }
+    setResetting(true);
+    try {
+      await fetch('/api/admin/analytics/reset', { method: 'POST' });
+      if (onRefresh) await onRefresh();
+    } finally {
+      setResetting(false);
+    }
+  };
 
   return (
     <div>
@@ -25,7 +50,7 @@ export default function AnalyticsPanel({ analytics, days, onChangeDays }) {
             </span>
           </p>
         </div>
-        <div style={{ display: 'flex', gap: '8px' }}>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
           {[7, 14, 30].map((d) => (
             <button
               key={d}
@@ -41,6 +66,20 @@ export default function AnalyticsPanel({ analytics, days, onChangeDays }) {
               Last {d}d
             </button>
           ))}
+          {onRefresh && (
+            <button type="button" onClick={onRefresh} className={styles.iconBtn} title="Refresh live data">
+              <FiRefreshCw size={13} /> Refresh
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={handleReset}
+            disabled={resetting}
+            className={`${styles.iconBtn} ${styles.iconBtnDanger}`}
+            title="Clear demo/seeded data and start fresh real tracking"
+          >
+            <FiTrash2 size={13} /> {resetting ? 'Clearing...' : 'Reset Data'}
+          </button>
         </div>
       </div>
 
@@ -52,9 +91,11 @@ export default function AnalyticsPanel({ analytics, days, onChangeDays }) {
           <div className={styles.kpiHint}>All-time: {kpis.totalViews.toLocaleString('en-IN')}</div>
         </div>
         <div className={styles.kpiCard}>
-          <div className={styles.kpiLabel}>Lead Enquiries ({days}d)</div>
+          <div className={styles.kpiLabel}>Lead &amp; CTA Clicks ({days}d)</div>
           <div className={styles.kpiValue}>{kpis.periodLeads}</div>
-          <div className={styles.kpiHint}>WhatsApp clicks: {kpis.totalWhatsappClicks}</div>
+          <div className={styles.kpiHint}>
+            WA: {kpis.totalWhatsappClicks} &bull; Calls: {kpis.totalCallClicks || 0} &bull; Shares: {kpis.totalShareClicks || 0}
+          </div>
         </div>
         <div className={styles.kpiCard}>
           <div className={styles.kpiLabel}>Conversion Rate</div>
@@ -195,13 +236,21 @@ export default function AnalyticsPanel({ analytics, days, onChangeDays }) {
                       className={`${styles.badge} ${
                         evt.type === 'lead'
                           ? styles.badgeGreen
-                          : evt.type === 'whatsapp_click'
+                          : evt.type === 'whatsapp_click' || evt.type === 'call_click'
                           ? styles.badgeGold
                           : styles.badgeMuted
                       }`}
                       style={{ marginRight: '8px' }}
                     >
-                      {evt.type === 'lead' ? 'Lead' : evt.type === 'whatsapp_click' ? 'WhatsApp' : 'View'}
+                      {evt.type === 'lead'
+                        ? 'Lead'
+                        : evt.type === 'whatsapp_click'
+                        ? 'WhatsApp'
+                        : evt.type === 'call_click'
+                        ? 'Call'
+                        : evt.type === 'share_click'
+                        ? 'Share'
+                        : 'View'}
                     </span>
                     <span>{evt.title || evt.path}</span>
                   </div>
@@ -212,6 +261,45 @@ export default function AnalyticsPanel({ analytics, days, onChangeDays }) {
               ))
             )}
           </div>
+        </div>
+      </div>
+
+      {/* Top Visited Real Pages */}
+      <div className={styles.panel}>
+        <div className={styles.panelHeader}>
+          <h2 className={styles.panelTitle}>Top Visited Pages (Real Live URLs)</h2>
+        </div>
+        <div className={styles.tableWrap}>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th>Page Path</th>
+                <th>Title</th>
+                <th>Real Views</th>
+              </tr>
+            </thead>
+            <tbody>
+              {topPages.length === 0 ? (
+                <tr>
+                  <td colSpan={3} style={{ color: 'var(--text-light)' }}>
+                    No live page views recorded yet. Visit any public page to see real traffic appear here.
+                  </td>
+                </tr>
+              ) : (
+                topPages.map((pg) => (
+                  <tr key={pg.path}>
+                    <td>
+                      <Link href={pg.path} target="_blank" style={{ fontWeight: 600, color: 'var(--primary)' }}>
+                        {pg.path}
+                      </Link>
+                    </td>
+                    <td style={{ color: 'var(--text-light)' }}>{pg.title}</td>
+                    <td><strong>{pg.views}</strong></td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
         </div>
       </div>
 

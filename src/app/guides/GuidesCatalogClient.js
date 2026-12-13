@@ -86,7 +86,17 @@ export default function GuidesCatalogClient({ guides }) {
       ) : (
         <div className="content-grid-2">
           {filtered.map((guide) => (
-            <article key={guide.slug} className="content-card">
+            <article key={guide.slug} className="content-card" style={{ overflow: 'hidden' }}>
+              {guide.coverImage && (
+                <Link href={`/guides/${guide.slug}`} style={{ display: 'block', margin: '-24px -24px 8px -24px', aspectRatio: '16 / 9', overflow: 'hidden', background: 'var(--bg-off)' }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={guide.coverImage}
+                    alt={guide.title}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                  />
+                </Link>
+              )}
               <span className="section-badge" style={{ padding: 0, marginBottom: 0 }}>
                 {guide.category} &bull; {guide.readTime}
               </span>

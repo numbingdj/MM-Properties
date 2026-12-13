@@ -2,8 +2,9 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { FiPlus, FiEdit2, FiTrash2, FiExternalLink, FiEye, FiEyeOff } from 'react-icons/fi';
+import { FiPlus, FiEdit2, FiTrash2, FiExternalLink, FiEye, FiEyeOff, FiImage } from 'react-icons/fi';
 import ImageUploader from './ImageUploader';
+import AiBlogAssistant from './AiBlogAssistant';
 import styles from '../admin.module.css';
 
 const CATEGORIES = [
@@ -24,6 +25,9 @@ const EMPTY_BLOG = {
   metaDescription: '',
   keywordsText: '',
   coverImage: '',
+  faqs: [],
+  relatedAreas: ['dahisar', 'borivali'],
+  relatedServices: ['guided-home-buying', 'legal-verification'],
   body: `## Key Takeaways for Mumbai Homebuyers\n\nWrite your main analysis here.\n\n- First actionable point\n- Second actionable point\n\n## What to Check Before Booking\n\nAdd legal, RERA, or pricing verification steps.`,
   published: true,
 };
@@ -56,6 +60,11 @@ export default function BlogsManager({ blogs, onRefresh }) {
       metaDescription: blog.metaDescription || '',
       keywordsText: (blog.keywords || []).join(', '),
       coverImage: blog.coverImage || '',
+      faqs: Array.isArray(blog.faqs) ? blog.faqs : [],
+      relatedAreas: Array.isArray(blog.relatedAreas) ? blog.relatedAreas : ['dahisar', 'borivali'],
+      relatedServices: Array.isArray(blog.relatedServices)
+        ? blog.relatedServices
+        : ['guided-home-buying', 'legal-verification'],
       body: blog.body || '',
       published: blog.published !== false,
     });
@@ -79,6 +88,9 @@ export default function BlogsManager({ blogs, onRefresh }) {
       metaDescription: form.metaDescription || form.quickAnswer || form.title,
       keywords: form.keywordsText.split(',').map((s) => s.trim()).filter(Boolean),
       coverImage: form.coverImage,
+      faqs: form.faqs,
+      relatedAreas: form.relatedAreas,
+      relatedServices: form.relatedServices,
       body: form.body,
       published: form.published,
     };
@@ -151,13 +163,55 @@ export default function BlogsManager({ blogs, onRefresh }) {
         <form onSubmit={handleSubmit} className={styles.panel}>
           <div className={styles.panelHeader}>
             <h2 className={styles.panelTitle}>{editingId ? 'Edit Blog Post' : 'Write a New Blog Post'}</h2>
-            <button type="button" className={styles.iconBtn} onClick={() => setPreview(!preview)}>
-              {preview ? 'Back to Editor' : 'Preview Article'}
-            </button>
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+              {form.title && (
+                <button
+                  type="button"
+                  className={styles.iconBtn}
+                  onClick={() =>
+                    setForm((prev) => ({
+                      ...prev,
+                      coverImage: `/api/og/blog?title=${encodeURIComponent(prev.title)}&category=${encodeURIComponent(prev.category)}&readTime=${encodeURIComponent(prev.readTime)}`,
+                    }))
+                  }
+                >
+                  <FiImage /> Generate Branded Cover
+                </button>
+              )}
+              <button type="button" className={styles.iconBtn} onClick={() => setPreview(!preview)}>
+                {preview ? 'Back to Editor' : 'Preview Article'}
+              </button>
+            </div>
           </div>
+
+          <AiBlogAssistant
+            onApply={(gen) =>
+              setForm((prev) => ({
+                ...prev,
+                title: gen.title || prev.title,
+                shortTitle: gen.shortTitle || prev.shortTitle,
+                category: gen.category || prev.category,
+                readTime: gen.readTime || prev.readTime,
+                quickAnswer: gen.quickAnswer || prev.quickAnswer,
+                metaDescription: gen.metaDescription || prev.metaDescription,
+                keywordsText: Array.isArray(gen.keywords) ? gen.keywords.join(', ') : prev.keywordsText,
+                coverImage: gen.coverImage || prev.coverImage,
+                faqs: Array.isArray(gen.faqs) ? gen.faqs : prev.faqs,
+                relatedAreas: Array.isArray(gen.relatedAreas) ? gen.relatedAreas : prev.relatedAreas,
+                relatedServices: Array.isArray(gen.relatedServices) ? gen.relatedServices : prev.relatedServices,
+                body: gen.body || prev.body,
+              }))
+            }
+          />
 
           {preview ? (
             <div style={{ padding: '16px', background: 'var(--bg)', borderRadius: '12px', border: '1px solid var(--border-light)' }}>
+              {form.coverImage && (
+                <div style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '16px', maxHeight: '280px' }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={form.coverImage} alt={form.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                </div>
+              )}
               <span className={`${styles.badge} ${styles.badgeGold}`} style={{ marginBottom: '10px' }}>
                 {form.category} &bull; {form.readTime}
               </span>

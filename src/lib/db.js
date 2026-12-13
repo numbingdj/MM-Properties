@@ -77,6 +77,15 @@ export async function ensureDbSchema(seedFns) {
         )
       `;
 
+      await sql`
+        CREATE TABLE IF NOT EXISTS analytics_pages (
+          path TEXT PRIMARY KEY,
+          title TEXT NOT NULL,
+          views INTEGER NOT NULL DEFAULT 0,
+          last_viewed TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )
+      `;
+
       // Seed initial data if flats table is empty
       if (seedFns) {
         const [{ count }] = await sql`SELECT COUNT(*)::int AS count FROM flats`;

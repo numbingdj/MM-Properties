@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { FiArrowRight, FiBookOpen, FiSliders } from 'react-icons/fi';
+import { getAllGuidesAndBlogs } from '@/lib/store';
 
 const featuredTools = [
   {
@@ -42,7 +43,18 @@ const featuredGuides = [
   },
 ];
 
-export default function ResourcesPreview() {
+export default async function ResourcesPreview() {
+  const allGuides = await getAllGuidesAndBlogs().catch(() => []);
+  const displayGuides =
+    allGuides.length > 0
+      ? allGuides.slice(0, 4).map((g) => ({
+          title: g.title,
+          desc: g.metaDescription,
+          href: `/guides/${g.slug}`,
+          category: g.category || 'Buyer Guide',
+        }))
+      : featuredGuides;
+
   return (
     <section className="section section-alt" id="resources">
       <div className="container">
@@ -72,10 +84,10 @@ export default function ResourcesPreview() {
         </div>
 
         <div className="content-grid-2" style={{ marginBottom: 0 }}>
-          {featuredGuides.map((guide) => (
+          {displayGuides.map((guide) => (
             <article key={guide.href} className="content-card">
               <span className="section-badge" style={{ padding: 0, marginBottom: 0 }}>
-                <FiBookOpen aria-hidden="true" /> Buyer Guide
+                <FiBookOpen aria-hidden="true" /> {guide.category || 'Buyer Guide'}
               </span>
               <h3>{guide.title}</h3>
               <p>{guide.desc}</p>

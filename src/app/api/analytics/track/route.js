@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { trackAnalyticsEvent } from '@/lib/store';
 
-const ALLOWED_TYPES = new Set(['page_view', 'whatsapp_click', 'lead']);
+const ALLOWED_TYPES = new Set(['page_view', 'whatsapp_click', 'call_click', 'share_click', 'lead']);
 
 export async function POST(request) {
   try {

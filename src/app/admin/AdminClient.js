@@ -144,6 +144,7 @@ export default function AdminClient({ initialAuthenticated, usingDefaultCredenti
             analytics={analytics}
             days={days}
             onChangeDays={(d) => setDays(d)}
+            onRefresh={() => fetchAll(days)}
           />
         )}
         {activeTab === 'flats' && (

@@ -4,7 +4,7 @@ import PageShell from '@/app/components/PageShell';
 import Breadcrumbs from '@/app/components/Breadcrumbs';
 import JsonLd from '@/app/components/JsonLd';
 import SharePropertyBar from '@/app/components/SharePropertyBar';
-import { getGuideOrBlogBySlug } from '@/lib/store';
+import { getFlats, getGuideOrBlogBySlug } from '@/lib/store';
 import { AREAS_BY_SLUG } from '@/data/areas';
 import { SERVICES_BY_SLUG } from '@/data/services';
 import { buildArticleJsonLd, buildFaqJsonLd } from '@/lib/seo/schema';
@@ -35,11 +35,17 @@ export async function generateMetadata({ params }) {
 
 export default async function GuideDetailPage({ params }) {
   const { slug } = await params;
-  const guide = await getGuideOrBlogBySlug(slug);
+  const [guide, allFlats] = await Promise.all([
+    getGuideOrBlogBySlug(slug),
+    getFlats({ includeDrafts: false }).catch(() => []),
+  ]);
   if (!guide) notFound();
 
   const relatedAreas = guide.relatedAreas.map((slug) => AREAS_BY_SLUG[slug]).filter(Boolean);
   const relatedServices = guide.relatedServices.map((slug) => SERVICES_BY_SLUG[slug]).filter(Boolean);
+  const matchingFlats = allFlats
+    .filter((f) => guide.relatedAreas.includes(f.areaSlug))
+    .slice(0, 2);
 
   return (
     <PageShell>
@@ -195,6 +201,39 @@ export default async function GuideDetailPage({ params }) {
               </div>
             </div>
           </div>
+
+          {matchingFlats.length > 0 && (
+            <section style={{ marginTop: '36px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '10px' }}>
+                <h2 style={{ fontSize: '24px', color: 'var(--primary)' }}>
+                  Relevant Verified Flats
+                </h2>
+                <Link href="/flats" style={{ fontSize: '14px', fontWeight: 700, color: 'var(--secondary)' }}>
+                  View All Flats &rarr;
+                </Link>
+              </div>
+              <div className="content-grid-2">
+                {matchingFlats.map((flat) => (
+                  <article key={flat.id} className="content-card" style={{ gap: '8px' }}>
+                    <span className="section-badge" style={{ padding: 0, marginBottom: 0 }}>
+                      {flat.bhk} &bull; {flat.areaName} &bull; {flat.status}
+                    </span>
+                    <h3 style={{ fontSize: '18px', color: 'var(--primary)' }}>
+                      <Link href={`/flats/${flat.slug}`}>{flat.title}</Link>
+                    </h3>
+                    <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--secondary)' }}>
+                      {flat.priceDisplay} &middot; {flat.carpetAreaSqft} sq.ft RERA
+                    </div>
+                    <div style={{ marginTop: 'auto', paddingTop: '6px' }}>
+                      <Link href={`/flats/${flat.slug}`} style={{ fontSize: '13px', fontWeight: 700, color: 'var(--primary)' }}>
+                        Inspect Flat &amp; Cost Sheet &rarr;
+                      </Link>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
 
           <div className="cta-panel">
             <div>

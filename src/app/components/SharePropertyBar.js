@@ -185,6 +185,7 @@ export default function SharePropertyBar({
         href={whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
+        data-track-share="true"
         style={{
           ...btnStyle,
           background: '#25d366',
@@ -195,7 +196,7 @@ export default function SharePropertyBar({
         <FaWhatsapp size={15} /> WhatsApp
       </a>
 
-      <button type="button" onClick={handleCopy} style={btnStyle}>
+      <button type="button" data-track-share="true" onClick={handleCopy} style={btnStyle}>
         {copied ? <FiCheck size={14} style={{ color: isDark ? '#a7f3d0' : 'var(--success)' }} /> : <FiCopy size={14} />}
         {copied ? 'Copied!' : 'Copy Link'}
       </button>
