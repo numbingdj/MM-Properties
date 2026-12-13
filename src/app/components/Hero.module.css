@@ -64,8 +64,8 @@
     font-size: clamp(38px, 5vw, 58px);
     line-height: 1.08;
     margin-bottom: 24px;
-    font-weight: 800;
-    letter-spacing: -0.03em;
+    font-weight: 700;
+    letter-spacing: -0.025em;
 }
 
 .highlight {
@@ -76,9 +76,9 @@
 .subtitle {
     font-size: 17px;
     line-height: 1.7;
-    color: rgba(255, 255, 255, 0.65);
+    color: rgba(255, 255, 255, 0.86);
     max-width: 520px;
-    margin-bottom: 40px;
+    margin-bottom: 26px;
 }
 
 /* Stats Grid */

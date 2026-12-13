@@ -1,13 +1,11 @@
-'use client';
-
-import { useState, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
+import { FiExternalLink, FiShield, FiFileText, FiUserCheck } from 'react-icons/fi';
+import { SITE_CONFIG } from '@/lib/site-config';
 import styles from './Testimonials.module.css';
 
 const pillars = [
   {
     id: 1,
+    icon: FiShield,
     name: 'Clear Shortlisting',
     location: 'Options matched to budget, commute & carpet area',
     quote:
@@ -15,6 +13,7 @@ const pillars = [
   },
   {
     id: 2,
+    icon: FiFileText,
     name: 'Document-Led Decisions',
     location: 'MahaRERA, legal & all-inclusive cost checks',
     quote:
@@ -22,6 +21,7 @@ const pillars = [
   },
   {
     id: 3,
+    icon: FiUserCheck,
     name: 'One Dedicated Advisor',
     location: 'Consistent point of contact from search to registration',
     quote:
@@ -30,82 +30,67 @@ const pillars = [
 ];
 
 export default function Testimonials() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  const nextSlide = useCallback(() => {
-    setCurrentIndex((prev) => (prev + 1) % pillars.length);
-  }, []);
-
-  const prevSlide = () => {
-    setCurrentIndex((prev) => (prev - 1 + pillars.length) % pillars.length);
-  };
-
-  useEffect(() => {
-    if (paused) return;
-    const timer = setInterval(nextSlide, 5000);
-    return () => clearInterval(timer);
-  }, [paused, nextSlide]);
-
   return (
     <section className={`section ${styles.section}`} id="testimonials">
       <div className="container">
-        <div className="section-header">
-          <span className="section-badge">Advisory Standard</span>
-          <h2 className="section-title">What Working With Us Looks Like</h2>
-          <p className="section-subtitle">
-            A clear, document-led process at every stage of your Mumbai property search.
-          </p>
-        </div>
-
         <div
-          className={styles.sliderContainer}
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
+          className="section-header"
+          style={{
+            maxWidth: '100%',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'flex-end',
+            gap: '20px',
+            flexWrap: 'wrap',
+          }}
         >
-          <button onClick={prevSlide} className={styles.navBtn} aria-label="Previous advisory standard" type="button">
-            <FiChevronLeft />
-          </button>
-
-          <div className={styles.testimonialWrapper}>
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentIndex}
-                initial={{ opacity: 0, x: 50 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -50 }}
-                transition={{ duration: 0.4 }}
-                className={styles.testimonialCard}
-              >
-                <p className={styles.quote}>&ldquo;{pillars[currentIndex].quote}&rdquo;</p>
-                <div className={styles.authorInfo}>
-                  <div className={styles.authorAvatar} aria-hidden="true">
-                    {pillars[currentIndex].name.charAt(0)}
-                  </div>
-                  <div>
-                    <h3 className={styles.authorName}>{pillars[currentIndex].name}</h3>
-                    <p className={styles.authorRole}>{pillars[currentIndex].location}</p>
-                  </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
+          <div>
+            <span className="section-badge">Advisory Standard</span>
+            <h2 className="section-title">What Working With Us Looks Like</h2>
+            <p className="section-subtitle">
+              A clear, document-led process at every stage of your Mumbai property search.
+            </p>
           </div>
-
-          <button onClick={nextSlide} className={styles.navBtn} aria-label="Next advisory standard" type="button">
-            <FiChevronRight />
-          </button>
+          <a
+            href={SITE_CONFIG.googleProfileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-outline"
+            style={{ whiteSpace: 'nowrap' }}
+          >
+            Verified Google Profile <FiExternalLink />
+          </a>
         </div>
 
-        <div className={styles.dots}>
-          {pillars.map((item, i) => (
-            <button
-              key={item.id}
-              type="button"
-              className={`${styles.dot} ${i === currentIndex ? styles.activeDot : ''}`}
-              onClick={() => setCurrentIndex(i)}
-              aria-label={`View ${item.name}`}
-            />
-          ))}
+        <div className="content-grid-3">
+          {pillars.map((pillar) => {
+            const Icon = pillar.icon;
+            return (
+              <article key={pillar.id} className="content-card">
+                <div
+                  style={{
+                    width: '44px',
+                    height: '44px',
+                    borderRadius: '10px',
+                    background: 'var(--gold-light)',
+                    color: 'var(--primary)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <Icon size={20} />
+                </div>
+                <h3 style={{ fontSize: '21px', color: 'var(--primary)' }}>{pillar.name}</h3>
+                <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--secondary)' }}>
+                  {pillar.location}
+                </p>
+                <p style={{ fontSize: '15px', lineHeight: 1.7, color: 'var(--text)' }}>
+                  &ldquo;{pillar.quote}&rdquo;
+                </p>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

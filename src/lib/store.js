@@ -474,57 +474,103 @@ export function parseMarkdownBodyToSections(bodyText = '') {
   const sections = [];
   let current = {
     heading: 'Overview',
+    blocks: [],
     paragraphs: [],
     bullets: [],
     tableLines: [],
   };
+  let pendingBullets = [];
+
+  const flushBullets = () => {
+    if (pendingBullets.length > 0) {
+      current.blocks.push({ type: 'bullets', items: pendingBullets });
+      current.bullets.push(...pendingBullets);
+      pendingBullets = [];
+    }
+  };
+
+  const flushTable = () => {
+    if (current.tableLines.length >= 2) {
+      const parseRow = (rowStr) =>
+        rowStr
+          .replace(/^\|/, '')
+          .replace(/\|$/, '')
+          .split('|')
+          .map((c) => c.trim());
+
+      const headers = parseRow(current.tableLines[0]);
+      const dataRows = current.tableLines
+        .slice(1)
+        .filter((r) => !/^[\|\s:-]+$/.test(r))
+        .map(parseRow)
+        .filter((r) => r.length > 0);
+      if (headers.length > 0 && dataRows.length > 0) {
+        const tableObj = { headers, rows: dataRows };
+        current.blocks.push({ type: 'table', table: tableObj });
+        current.table = tableObj;
+      }
+    }
+    current.tableLines = [];
+  };
 
   const pushCurrent = () => {
-    if (current.paragraphs.length > 0 || current.bullets.length > 0 || current.tableLines.length > 0) {
-      const cleaned = { heading: current.heading };
+    flushBullets();
+    flushTable();
+    if (current.blocks.length > 0) {
+      const cleaned = { heading: current.heading, blocks: current.blocks };
       if (current.paragraphs.length > 0) cleaned.paragraphs = current.paragraphs;
       if (current.bullets.length > 0) cleaned.bullets = current.bullets;
-
-      if (current.tableLines.length >= 2) {
-        const parseRow = (rowStr) =>
-          rowStr
-            .replace(/^\|/, '')
-            .replace(/\|$/, '')
-            .split('|')
-            .map((c) => c.trim());
-
-        const headers = parseRow(current.tableLines[0]);
-        const dataRows = current.tableLines
-          .slice(1)
-          .filter((r) => !/^[\|\s:-]+$/.test(r))
-          .map(parseRow)
-          .filter((r) => r.length > 0);
-        if (headers.length > 0 && dataRows.length > 0) {
-          cleaned.table = { headers, rows: dataRows };
-        }
-      }
+      if (current.table) cleaned.table = current.table;
       sections.push(cleaned);
     }
   };
 
   for (const rawLine of lines) {
     const line = rawLine.trim();
-    if (!line) continue;
+    if (!line) {
+      flushBullets();
+      flushTable();
+      continue;
+    }
 
     if (line.startsWith('## ')) {
       pushCurrent();
       current = {
         heading: line.replace(/^##\s+/, '').trim(),
+        blocks: [],
         paragraphs: [],
         bullets: [],
         tableLines: [],
       };
+    } else if (line.startsWith('### ') || line.startsWith('#### ')) {
+      flushBullets();
+      flushTable();
+      const sub = line.replace(/^#{3,4}\s+/, '').trim();
+      if (sub) {
+        current.blocks.push({ type: 'subheading', text: sub });
+      }
     } else if (line.startsWith('|') && line.endsWith('|')) {
+      flushBullets();
       current.tableLines.push(line);
-    } else if (line.startsWith('- ') || line.startsWith('* ')) {
-      current.bullets.push(line.slice(2).trim());
+    } else if (/^([-*]|\d+\.)\s+/.test(line)) {
+      flushTable();
+      const item = line
+        .replace(/^([-*]|\d+\.)\s+/, '')
+        .replace(/^\[[ xX]?\]\s*/, '')
+        .trim();
+      if (item) pendingBullets.push(item);
+    } else if (/^\[[ xX]?\]\s+/.test(line)) {
+      flushTable();
+      const item = line.replace(/^\[[ xX]?\]\s+/, '').trim();
+      if (item) pendingBullets.push(item);
     } else {
-      current.paragraphs.push(line);
+      flushBullets();
+      flushTable();
+      const cleanPara = line.replace(/^>\s*/, '').trim();
+      if (cleanPara) {
+        current.blocks.push({ type: 'paragraph', text: cleanPara });
+        current.paragraphs.push(cleanPara);
+      }
     }
   }
 

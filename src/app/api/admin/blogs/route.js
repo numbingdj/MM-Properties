@@ -18,11 +18,29 @@ export async function POST(request) {
 
   try {
     const body = await request.json();
+    const isPublishing = body?.published !== false;
     if (!body?.title || !body?.body) {
       return NextResponse.json(
         { error: 'Blog title and article body are required.' },
         { status: 400 }
       );
+    }
+
+    if (isPublishing) {
+      const missing = [];
+      if (String(body.title).trim().length < 8) missing.push('Title (min 8 chars)');
+      if (String(body.quickAnswer || '').trim().length < 20) missing.push('Quick Answer summary');
+      if (String(body.metaDescription || '').trim().length < 30) missing.push('SEO Meta Description');
+      if (String(body.body).trim().length < 150) missing.push('Article Body (min 150 chars)');
+      if (missing.length > 0) {
+        return NextResponse.json(
+          { error: `Cannot publish with missing fields: ${missing.join(', ')}. Save as draft or complete all required fields.` },
+          { status: 400 }
+        );
+      }
+      if (!body.coverImage) {
+        body.coverImage = `/api/og/blog?title=${encodeURIComponent(body.title)}&category=${encodeURIComponent(body.category || 'Market Insights')}&readTime=${encodeURIComponent(body.readTime || '5 min read')}`;
+      }
     }
 
     const blog = await createBlog(body);

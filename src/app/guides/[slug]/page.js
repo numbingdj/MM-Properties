@@ -12,6 +12,62 @@ import { SITE_CONFIG, buildOpenGraph, getWhatsAppUrl } from '@/lib/site-config';
 
 export const dynamic = 'force-dynamic';
 
+function RichInlineText({ text }) {
+  const str = String(text ?? '');
+  const tokens = str.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g);
+  return (
+    <>
+      {tokens.map((part, idx) => {
+        if (!part) return null;
+        if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+          return <strong key={idx}>{part.slice(2, -2)}</strong>;
+        }
+        if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+          return <em key={idx}>{part.slice(1, -1)}</em>;
+        }
+        if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+          return (
+            <code
+              key={idx}
+              style={{
+                background: 'var(--bg-off)',
+                padding: '1px 5px',
+                borderRadius: '4px',
+                fontSize: '0.9em',
+              }}
+            >
+              {part.slice(1, -1)}
+            </code>
+          );
+        }
+        const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        if (linkMatch) {
+          const [, label, href] = linkMatch;
+          if (href.startsWith('/')) {
+            return (
+              <Link key={idx} href={href} style={{ color: 'var(--secondary)', fontWeight: 600, textDecoration: 'underline' }}>
+                {label}
+              </Link>
+            );
+          }
+          return (
+            <a
+              key={idx}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: 'var(--secondary)', fontWeight: 600, textDecoration: 'underline' }}
+            >
+              {label}
+            </a>
+          );
+        }
+        return <span key={idx}>{part}</span>;
+      })}
+    </>
+  );
+}
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const guide = await getGuideOrBlogBySlug(slug);
@@ -111,44 +167,105 @@ export default async function GuideDetailPage({ params }) {
             {guide.sections.map((section) => (
               <section key={section.heading}>
                 <h2 style={{ fontSize: '28px', color: 'var(--primary)', marginBottom: '12px' }}>
-                  {section.heading}
+                  <RichInlineText text={section.heading} />
                 </h2>
-                {section.paragraphs &&
-                  section.paragraphs.map((text) => (
-                    <p key={text} style={{ fontSize: '16px', lineHeight: 1.75, color: 'var(--text)', marginBottom: '14px' }}>
-                      {text}
-                    </p>
-                  ))}
-                {section.bullets && (
-                  <div className="content-card" style={{ marginTop: '12px' }}>
-                    <ul className="checklist">
-                      {section.bullets.map((bullet) => (
-                        <li key={bullet}>{bullet}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-                {section.table && (
-                  <div className="data-table-wrap">
-                    <table className="data-table">
-                      <thead>
-                        <tr>
-                          {section.table.headers.map((header) => (
-                            <th key={header}>{header}</th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {section.table.rows.map((row, idx) => (
-                          <tr key={idx}>
-                            {row.map((cell, cellIdx) => (
-                              <td key={cellIdx}>{cellIdx === 0 ? <strong>{cell}</strong> : cell}</td>
+                {Array.isArray(section.blocks) && section.blocks.length > 0 ? (
+                  section.blocks.map((block, bIdx) => {
+                    if (block.type === 'subheading') {
+                      return (
+                        <h3 key={bIdx} style={{ fontSize: '20px', color: 'var(--primary-light)', margin: '18px 0 10px' }}>
+                          <RichInlineText text={block.text} />
+                        </h3>
+                      );
+                    }
+                    if (block.type === 'paragraph') {
+                      return (
+                        <p key={bIdx} style={{ fontSize: '16px', lineHeight: 1.75, color: 'var(--text)', marginBottom: '14px' }}>
+                          <RichInlineText text={block.text} />
+                        </p>
+                      );
+                    }
+                    if (block.type === 'bullets') {
+                      return (
+                        <div key={bIdx} className="content-card" style={{ marginTop: '12px', marginBottom: '14px' }}>
+                          <ul className="checklist">
+                            {block.items.map((bullet, idx) => (
+                              <li key={idx}>
+                                <RichInlineText text={bullet} />
+                              </li>
                             ))}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
+                          </ul>
+                        </div>
+                      );
+                    }
+                    if (block.type === 'table' && block.table) {
+                      return (
+                        <div key={bIdx} className="data-table-wrap" style={{ marginBottom: '16px' }}>
+                          <table className="data-table">
+                            <thead>
+                              <tr>
+                                {block.table.headers.map((header) => (
+                                  <th key={header}><RichInlineText text={header} /></th>
+                                ))}
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {block.table.rows.map((row, idx) => (
+                                <tr key={idx}>
+                                  {row.map((cell, cellIdx) => (
+                                    <td key={cellIdx}>
+                                      {cellIdx === 0 ? <strong><RichInlineText text={cell} /></strong> : <RichInlineText text={cell} />}
+                                    </td>
+                                  ))}
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      );
+                    }
+                    return null;
+                  })
+                ) : (
+                  <>
+                    {section.paragraphs &&
+                      section.paragraphs.map((text) => (
+                        <p key={text} style={{ fontSize: '16px', lineHeight: 1.75, color: 'var(--text)', marginBottom: '14px' }}>
+                          <RichInlineText text={text} />
+                        </p>
+                      ))}
+                    {section.bullets && (
+                      <div className="content-card" style={{ marginTop: '12px' }}>
+                        <ul className="checklist">
+                          {section.bullets.map((bullet) => (
+                            <li key={bullet}><RichInlineText text={bullet} /></li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                    {section.table && (
+                      <div className="data-table-wrap">
+                        <table className="data-table">
+                          <thead>
+                            <tr>
+                              {section.table.headers.map((header) => (
+                                <th key={header}>{header}</th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {section.table.rows.map((row, idx) => (
+                              <tr key={idx}>
+                                {row.map((cell, cellIdx) => (
+                                  <td key={cellIdx}>{cellIdx === 0 ? <strong>{cell}</strong> : cell}</td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+                  </>
                 )}
               </section>
             ))}

@@ -1,6 +1,8 @@
 'use client';
 
+import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { FiArrowRight } from 'react-icons/fi';
 import { HiOutlineShieldCheck } from 'react-icons/hi';
 import ConsultationForm from './ConsultationForm';
 import styles from './Hero.module.css';
@@ -35,6 +37,41 @@ export default function Hero() {
           <p className={styles.subtitle}>
             Independent real estate guidance across Dahisar, Borivali, Kandivali, Malad, Goregaon, and Andheri West. Compare, verify, and negotiate with a specialist beside you.
           </p>
+
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginBottom: '28px' }}>
+            <Link
+              href="/flats"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '12px 20px',
+                borderRadius: '8px',
+                background: 'rgba(255, 255, 255, 0.12)',
+                border: '1px solid rgba(255, 255, 255, 0.28)',
+                color: '#fff',
+                fontSize: '14px',
+                fontWeight: 700,
+              }}
+            >
+              Browse Verified Flats <FiArrowRight />
+            </Link>
+            <Link
+              href="/tools/stamp-duty-calculator"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '12px 18px',
+                borderRadius: '8px',
+                color: '#caa66a',
+                fontSize: '14px',
+                fontWeight: 600,
+              }}
+            >
+              Stamp Duty Calculator <FiArrowRight />
+            </Link>
+          </div>
 
           <div className={styles.statsGrid}>
             {stats.map((stat) => (

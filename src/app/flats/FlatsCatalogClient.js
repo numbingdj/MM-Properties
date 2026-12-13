@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { FiMapPin, FiMaximize2, FiCheckCircle, FiSearch, FiArrowRight, FiHeart } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import SharePropertyBar from '@/app/components/SharePropertyBar';
@@ -15,14 +16,30 @@ function calcRatePerSqft(priceLakhs, carpetSqft) {
 }
 
 export default function FlatsCatalogClient({ initialFlats }) {
-  const [search, setSearch] = useState('');
-  const [areaFilter, setAreaFilter] = useState('All');
-  const [bhkFilter, setBhkFilter] = useState('All');
-  const [budgetFilter, setBudgetFilter] = useState('All');
-  const [statusFilter, setStatusFilter] = useState('All');
-  const [sortBy, setSortBy] = useState('newest');
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const [search, setSearch] = useState(() => searchParams.get('q') || '');
+  const [areaFilter, setAreaFilter] = useState(() => searchParams.get('area') || 'All');
+  const [bhkFilter, setBhkFilter] = useState(() => searchParams.get('bhk') || 'All');
+  const [budgetFilter, setBudgetFilter] = useState(() => searchParams.get('budget') || 'All');
+  const [statusFilter, setStatusFilter] = useState(() => searchParams.get('status') || 'All');
+  const [sortBy, setSortBy] = useState(() => searchParams.get('sort') || 'newest');
   const [shortlistIds, setShortlistIds] = useState([]);
   const [showShortlistOnly, setShowShortlistOnly] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams();
+    if (search.trim()) params.set('q', search.trim());
+    if (areaFilter !== 'All') params.set('area', areaFilter);
+    if (bhkFilter !== 'All') params.set('bhk', bhkFilter);
+    if (budgetFilter !== 'All') params.set('budget', budgetFilter);
+    if (statusFilter !== 'All') params.set('status', statusFilter);
+    if (sortBy !== 'newest') params.set('sort', sortBy);
+    const qs = params.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  }, [search, areaFilter, bhkFilter, budgetFilter, statusFilter, sortBy, pathname, router]);
 
   useEffect(() => {
     try {

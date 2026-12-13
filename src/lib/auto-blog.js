@@ -87,11 +87,12 @@ Requirements:
 - relatedAreas MUST be 2–3 slugs from: ${VALID_AREAS.join(', ')}.
 - relatedServices MUST be 2 slugs from: ${VALID_SERVICES.join(', ')}.
 - body MUST be rich Markdown containing:
-  - 3 to 4 "## Section Heading" sections
+  - 3 to 4 "## Section Heading" sections (use ### for subheadings only when needed)
   - Informative paragraphs
-  - At least one "- bullet point" checklist
+  - Clean "- bullet point" lists (NEVER put "[ ]" or "[x]" checkboxes inside bullets)
   - At least one Markdown pipe table ("| Header 1 | Header 2 | Header 3 |" with "| --- | --- | --- |" separator row and 3–4 data rows) comparing costs, timelines, pockets, or checks.
 - faqs MUST be an array of 3 realistic { "question": string, "answer": string } objects.
+- ALL fields (title, shortTitle, category, readTime, quickAnswer, metaTitle, metaDescription, keywords, body, faqs, relatedAreas, relatedServices) MUST be non-empty.
 
 Return ONLY valid JSON matching:
 {
@@ -111,65 +112,98 @@ Return ONLY valid JSON matching:
 
   const userPrompt = `Title: ${inputTitle}${preferredCategory ? `\nPreferred Category: ${preferredCategory}` : ''}${notes ? `\nExtra Notes/Focus: ${notes}` : ''}`;
 
-  const res = await fetch(GROQ_CHAT_URL, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${apiKey}`,
-    },
-    body: JSON.stringify({
-      model: MODEL,
-      temperature: 0.35,
-      response_format: { type: 'json_object' },
-      messages: [
-        { role: 'system', content: systemPrompt },
-        { role: 'user', content: userPrompt },
-      ],
-    }),
-  });
+  const validateBlogFields = (blog) => {
+    const missing = [];
+    if (!blog.title || blog.title.length < 10) missing.push('title');
+    if (!blog.quickAnswer || blog.quickAnswer.length < 25) missing.push('quickAnswer');
+    if (!blog.metaDescription || blog.metaDescription.length < 40) missing.push('metaDescription');
+    if (!blog.body || blog.body.length < 300 || (blog.body.match(/^##\s+/gm) || []).length < 2) {
+      missing.push('body (with at least 2 ## sections)');
+    }
+    if (!blog.faqs || blog.faqs.length < 1) missing.push('faqs');
+    if (!blog.coverImage) missing.push('coverImage');
+    return missing;
+  };
 
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`Groq blog generation failed (${res.status}): ${errText.slice(0, 200)}`);
+  const callGroqAndFormat = async (extraInstruction = '') => {
+    const res = await fetch(GROQ_CHAT_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model: MODEL,
+        temperature: 0.35,
+        response_format: { type: 'json_object' },
+        messages: [
+          { role: 'system', content: systemPrompt },
+          {
+            role: 'user',
+            content: extraInstruction ? `${userPrompt}\n\nIMPORTANT: ${extraInstruction}` : userPrompt,
+          },
+        ],
+      }),
+    });
+
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error(`Groq blog generation failed (${res.status}): ${errText.slice(0, 200)}`);
+    }
+
+    const data = await res.json();
+    const raw = JSON.parse(data?.choices?.[0]?.message?.content || '{}');
+
+    const title = String(raw.title || inputTitle).trim();
+    const category = VALID_CATEGORIES.includes(raw.category)
+      ? raw.category
+      : VALID_CATEGORIES.includes(preferredCategory)
+      ? preferredCategory
+      : 'Market Insights';
+    const readTime = String(raw.readTime || '5 min read').trim();
+
+    const coverImage = `/api/og/blog?title=${encodeURIComponent(title)}&category=${encodeURIComponent(category)}&readTime=${encodeURIComponent(readTime)}`;
+
+    return {
+      title,
+      shortTitle: String(raw.shortTitle || title).trim().slice(0, 48),
+      category,
+      readTime,
+      quickAnswer: String(raw.quickAnswer || '').trim(),
+      metaTitle: String(raw.metaTitle || title).trim().slice(0, 65),
+      metaDescription: String(raw.metaDescription || raw.quickAnswer || title).trim().slice(0, 165),
+      keywords: Array.isArray(raw.keywords) ? raw.keywords.map((k) => String(k).trim()).filter(Boolean).slice(0, 8) : [],
+      body: String(raw.body || '').trim(),
+      faqs: Array.isArray(raw.faqs)
+        ? raw.faqs
+            .filter((f) => f?.question && f?.answer)
+            .map((f) => ({ question: String(f.question).trim(), answer: String(f.answer).trim() }))
+            .slice(0, 4)
+        : [],
+      relatedAreas: Array.isArray(raw.relatedAreas)
+        ? raw.relatedAreas.filter((a) => VALID_AREAS.includes(a)).slice(0, 3)
+        : ['dahisar', 'borivali'],
+      relatedServices: Array.isArray(raw.relatedServices)
+        ? raw.relatedServices.filter((s) => VALID_SERVICES.includes(s)).slice(0, 2)
+        : ['guided-home-buying', 'legal-verification'],
+      coverImage,
+    };
+  };
+
+  let formatted = await callGroqAndFormat();
+  let missing = validateBlogFields(formatted);
+
+  if (missing.length > 0) {
+    formatted = await callGroqAndFormat(
+      `Your previous output was missing or too short on: ${missing.join(', ')}. Ensure every required field is complete.`
+    );
+    missing = validateBlogFields(formatted);
+    if (missing.length > 0) {
+      throw new Error(`Generated blog was incomplete (missing: ${missing.join(', ')}). Aborted publishing.`);
+    }
   }
 
-  const data = await res.json();
-  const raw = JSON.parse(data?.choices?.[0]?.message?.content || '{}');
-
-  const title = String(raw.title || inputTitle).trim();
-  const category = VALID_CATEGORIES.includes(raw.category)
-    ? raw.category
-    : VALID_CATEGORIES.includes(preferredCategory)
-    ? preferredCategory
-    : 'Market Insights';
-  const readTime = String(raw.readTime || '5 min read').trim();
-
-  const coverImage = `/api/og/blog?title=${encodeURIComponent(title)}&category=${encodeURIComponent(category)}&readTime=${encodeURIComponent(readTime)}`;
-
-  return {
-    title,
-    shortTitle: String(raw.shortTitle || title).trim().slice(0, 48),
-    category,
-    readTime,
-    quickAnswer: String(raw.quickAnswer || '').trim(),
-    metaTitle: String(raw.metaTitle || title).trim().slice(0, 65),
-    metaDescription: String(raw.metaDescription || raw.quickAnswer || title).trim().slice(0, 165),
-    keywords: Array.isArray(raw.keywords) ? raw.keywords.map((k) => String(k).trim()).filter(Boolean).slice(0, 8) : [],
-    body: String(raw.body || '').trim(),
-    faqs: Array.isArray(raw.faqs)
-      ? raw.faqs
-          .filter((f) => f?.question && f?.answer)
-          .map((f) => ({ question: String(f.question).trim(), answer: String(f.answer).trim() }))
-          .slice(0, 4)
-      : [],
-    relatedAreas: Array.isArray(raw.relatedAreas)
-      ? raw.relatedAreas.filter((a) => VALID_AREAS.includes(a)).slice(0, 3)
-      : ['dahisar', 'borivali'],
-    relatedServices: Array.isArray(raw.relatedServices)
-      ? raw.relatedServices.filter((s) => VALID_SERVICES.includes(s)).slice(0, 2)
-      : ['guided-home-buying', 'legal-verification'],
-    coverImage,
-  };
+  return formatted;
 }
 
 async function selectTrendingTopicWithGroq({ keywords, newsHeadlines, existingTitles }) {

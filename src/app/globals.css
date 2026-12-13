@@ -291,6 +291,21 @@ ol {
   box-shadow: 0 6px 24px rgba(37, 211, 102, 0.45);
 }
 
+@media (max-width: 768px) {
+  .whatsapp-float {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 @keyframes pulse-whatsapp {
 
   0%,

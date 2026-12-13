@@ -7,6 +7,8 @@ import styles from '../admin.module.css';
 
 export default function AnalyticsPanel({ analytics, days, onChangeDays, onRefresh }) {
   const [resetting, setResetting] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [confirmText, setConfirmText] = useState('');
 
   if (!analytics) {
     return <div className={styles.panel}>Loading analytics...</div>;
@@ -26,12 +28,12 @@ export default function AnalyticsPanel({ analytics, days, onChangeDays, onRefres
   const totalSectionViews = Object.values(sections).reduce((a, b) => a + b, 0) || 1;
 
   const handleReset = async () => {
-    if (!window.confirm('Clear all analytics counters (including demo seed data) and start fresh real tracking?')) {
-      return;
-    }
+    if (confirmText.trim() !== 'RESET') return;
     setResetting(true);
     try {
       await fetch('/api/admin/analytics/reset', { method: 'POST' });
+      setConfirmOpen(false);
+      setConfirmText('');
       if (onRefresh) await onRefresh();
     } finally {
       setResetting(false);
@@ -73,15 +75,69 @@ export default function AnalyticsPanel({ analytics, days, onChangeDays, onRefres
           )}
           <button
             type="button"
-            onClick={handleReset}
+            onClick={() => {
+              setConfirmOpen((prev) => !prev);
+              setConfirmText('');
+            }}
             disabled={resetting}
             className={`${styles.iconBtn} ${styles.iconBtnDanger}`}
             title="Clear demo/seeded data and start fresh real tracking"
           >
-            <FiTrash2 size={13} /> {resetting ? 'Clearing...' : 'Reset Data'}
+            <FiTrash2 size={13} /> Reset Data
           </button>
         </div>
       </div>
+
+      {confirmOpen && (
+        <div
+          className={styles.panel}
+          role="alertdialog"
+          aria-label="Confirm analytics reset"
+          style={{
+            background: '#fef3f2',
+            borderColor: '#fecdca',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '12px',
+            flexWrap: 'wrap',
+          }}
+        >
+          <div style={{ fontSize: '13px', color: '#912018' }}>
+            <strong>Permanent Action:</strong> Type <code>RESET</code> below to clear all analytics counters and start fresh.
+          </div>
+          <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
+            <input
+              type="text"
+              value={confirmText}
+              onChange={(e) => setConfirmText(e.target.value)}
+              placeholder="Type RESET"
+              aria-label="Type RESET to confirm"
+              className={styles.input}
+              style={{ width: '130px', background: '#fff' }}
+            />
+            <button
+              type="button"
+              onClick={handleReset}
+              disabled={resetting || confirmText.trim() !== 'RESET'}
+              className={`${styles.iconBtn} ${styles.iconBtnDanger}`}
+              style={{ opacity: confirmText.trim() === 'RESET' ? 1 : 0.5 }}
+            >
+              {resetting ? 'Resetting...' : 'Confirm Reset'}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setConfirmOpen(false);
+                setConfirmText('');
+              }}
+              className={styles.iconBtn}
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* KPI Cards */}
       <div className={styles.kpiGrid}>
